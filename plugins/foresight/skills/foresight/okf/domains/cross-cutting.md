@@ -102,3 +102,8 @@ patterns (most frequent first):
 - [FS-104](../patterns/fs-104.md) Smoke or verification write run against a live production target (1)
 - [FS-110](../patterns/fs-110.md) Admission gate decides on a load sample that lags admitted work (1)
 - [FS-111](../patterns/fs-111.md) Branches merged inside a worktree that a running dev stack serves (1)
+- [FS-125](../patterns/fs-125.md) Merge-order constraint on a lane that has not started holds a finished lane (1)
+- [FS-126](../patterns/fs-126.md) Merge gate's scope map has no rule for a test kind, so a lane's new tests never run before merge (1)
+- [FS-127](../patterns/fs-127.md) Parallel dependency installs in sibling worktrees race on the shared git config (1)
+- [FS-128](../patterns/fs-128.md) Watchdog classifies processes by command-line text and flags a waiting agent as a hung test (1)
+- [FS-129](../patterns/fs-129.md) Status board parses the orchestrator's control file differently from the orchestrator (1)

@@ -1,0 +1,173 @@
+{
+ "generated": "2026-11-29",
+ "patterns": {
+  "L-merge-order-constraint-on-a-lane-that-has-not-started-holds-": {
+   "name": "Merge-order constraint on a lane that has not started holds a finished lane",
+   "family": "agent-orchestration",
+   "moment": "merge",
+   "mechanism": "A plan chains lanes with merge-after ordering (A before B before C) to avoid conflicts. A lane at the end of the chain finishes early, but its predecessor has not even started, so the finished lane sits ready-to-merge for an hour while downstream work waits. The order was added for lanes that share files; the waiting lane shares none with its predecessor. The status board shows it as ready, so nobody sees why it is not merging.",
+   "trigger_signals": [
+    "a merge_after / merge-order chain written once for a whole group of lanes",
+    "lanes in the chain that run in parallel and finish in a different order than planned",
+    "a status page that shows 'ready to merge' without the blocking reason"
+   ],
+   "preventive_checks": [
+    "Add a merge-order edge only between lanes that edit the same files, never for a whole group; re-check the edges when a lane's file list changes",
+    "Show every wait reason on the board ('merges after X', 'starts when Y merges') and alert when a ready lane waits more than ~15 min"
+   ],
+   "portable": true,
+   "count": 1,
+   "n_projects": 1,
+   "domains": {
+    "cross-cutting": 1
+   },
+   "related": [
+    "FS-101",
+    "FS-39"
+   ]
+  },
+  "L-merge-gate-s-scope-map-has-no-rule-for-a-test-kind-so-a-lane": {
+   "name": "Merge gate's scope map has no rule for a test kind, so a lane's new tests never run before merge",
+   "family": "agent-orchestration",
+   "moment": "verify",
+   "mechanism": "An orchestrator's merge gate picks tests from the changed files with a hand-written map (e2e specs, pytest apps, guard tests). A lane adds tests of a kind the map does not cover (a node unit-test folder, a new runner). The gate logs 'the change reaches no spec', stays green, and the lane merges with its own acceptance tests never run by the gate. It only looks fine because the lane's reviewer happened to run them.",
+   "trigger_signals": [
+    "a scoped gate whose file-to-test map is a list of path prefixes",
+    "a lane that adds tests in a folder or runner the gate never mentions",
+    "a gate log line saying it skipped tests because nothing matched"
+   ],
+   "preventive_checks": [
+    "Treat 'the change reaches no test' as suspicious when the lane added test files: fail the gate if any changed test file is not run by some step",
+    "Map every test runner in package.json / pyproject to a gate rule, with a guard test that a sample change under each test folder selects a step"
+   ],
+   "portable": true,
+   "count": 1,
+   "n_projects": 1,
+   "domains": {
+    "cross-cutting": 1
+   },
+   "related": [
+    "FS-101",
+    "FS-39"
+   ]
+  },
+  "L-parallel-dependency-installs-in-sibling-worktrees-race-on-th": {
+   "name": "Parallel dependency installs in sibling worktrees race on the shared git config",
+   "family": "agent-orchestration",
+   "moment": "dispatch",
+   "mechanism": "Several lanes are launched within seconds, each creating a git worktree and running `npm ci`. The package's prepare script writes git config (for example a hooks path). All worktrees share one `.git/config`, so the writes race on its lock: one install fails with 'could not lock config file ... File exists' and the lane dies with zero commits before the agent starts.",
+   "trigger_signals": [
+    "two or more worktrees of one repo installing dependencies at the same moment",
+    "a prepare / postinstall script that runs `git config`",
+    "a launcher that starts lanes back to back"
+   ],
+   "preventive_checks": [
+    "Serialise installs per repository with a file lock (`lockf -k <lock> npm ci`) and retry once",
+    "Or skip lifecycle scripts in lane worktrees and run the one-time git setup once in the main checkout"
+   ],
+   "portable": true,
+   "count": 1,
+   "n_projects": 1,
+   "domains": {
+    "cross-cutting": 1
+   },
+   "related": [
+    "FS-101",
+    "FS-39"
+   ]
+  },
+  "L-watchdog-classifies-processes-by-command-line-text-and-flags": {
+   "name": "Watchdog classifies processes by command-line text and flags a waiting agent as a hung test",
+   "family": "agent-orchestration",
+   "moment": "verify",
+   "mechanism": "A doctor or watchdog finds hung test runs by matching command lines against a test-runner pattern and checking CPU and log output. An AI agent process carries its whole prompt in argv; the prompt mentions tests, so the agent matches. An agent waiting on a remote model uses no CPU and writes nothing for minutes, so it is reported as a hung test every few minutes, outside any lane. The false alarms wake the supervisor and hide real stalls.",
+   "trigger_signals": [
+    "a stall detector that greps process command lines for test-runner words",
+    "agents launched with the prompt as a command-line argument",
+    "agents that legitimately wait at ~0 CPU (remote model, read-only review)"
+   ],
+   "preventive_checks": [
+    "Exclude agent binaries from the test-process scan and watch agents by their own lane state and output file instead",
+    "Match test runners by executable and arguments position (node .../playwright test, -m pytest), never by free text anywhere in argv"
+   ],
+   "portable": true,
+   "count": 1,
+   "n_projects": 1,
+   "domains": {
+    "cross-cutting": 1
+   },
+   "related": [
+    "FS-101",
+    "FS-39"
+   ]
+  },
+  "L-status-board-parses-the-orchestrator-s-control-file-differen": {
+   "name": "Status board parses the orchestrator's control file differently from the orchestrator",
+   "family": "agent-orchestration",
+   "moment": "verify",
+   "mechanism": "The orchestrator reads a control file (holds, waits) with one grammar, and the status board reads it with an older one. After the grammar grows (for example `LANE until DEP  # why`), the board no longer recognises the lines: held lanes show as plain queued with no reason, and the owner asks why work is not running.",
+   "trigger_signals": [
+    "a status page and a daemon that each parse the same control file",
+    "a control-file syntax extended after the board was written"
+   ],
+   "preventive_checks": [
+    "Have the board import the orchestrator's parser (one function), not a copy",
+    "Add a guard test that every line form the orchestrator accepts renders a non-empty reason on the board"
+   ],
+   "portable": true,
+   "count": 1,
+   "n_projects": 1,
+   "domains": {
+    "cross-cutting": 1
+   },
+   "related": [
+    "FS-101",
+    "FS-39"
+   ]
+  },
+  "FS-39": {
+   "count": 1,
+   "n_projects": 1,
+   "domains": {
+    "cross-cutting": 1
+   },
+   "related": [
+    "FS-101"
+   ]
+  },
+  "FS-101": {
+   "count": 1,
+   "n_projects": 1,
+   "domains": {
+    "cross-cutting": 1
+   },
+   "related": [
+    "FS-39"
+   ]
+  }
+ },
+ "tasks": {
+  "dispatch-parallel-agents": {
+   "predicts": {
+    "L-merge-order-constraint-on-a-lane-that-has-not-started-holds-": 1,
+    "L-merge-gate-s-scope-map-has-no-rule-for-a-test-kind-so-a-lane": 1,
+    "L-parallel-dependency-installs-in-sibling-worktrees-race-on-th": 1,
+    "L-watchdog-classifies-processes-by-command-line-text-and-flags": 1,
+    "L-status-board-parses-the-orchestrator-s-control-file-differen": 1,
+    "FS-39": 1,
+    "FS-101": 1
+   }
+  },
+  "agent-fleet-lanes": {
+   "predicts": {
+    "L-merge-order-constraint-on-a-lane-that-has-not-started-holds-": 1,
+    "L-merge-gate-s-scope-map-has-no-rule-for-a-test-kind-so-a-lane": 1,
+    "L-parallel-dependency-installs-in-sibling-worktrees-race-on-th": 1,
+    "L-watchdog-classifies-processes-by-command-line-text-and-flags": 1,
+    "L-status-board-parses-the-orchestrator-s-control-file-differen": 1,
+    "FS-39": 1,
+    "FS-101": 1
+   }
+  }
+ }
+}
