@@ -353,13 +353,16 @@ def close(root: Path, reason: str, force: bool) -> dict:
 
 def owed(data: dict, lane: str | None = None) -> list[dict]:
     """The current task's flags a brief carries: one lane's plus the lane-less ones (all, with no
-    lane), minus flags whose pattern domains miss the work's domains, one row per id."""
+    lane), minus flags resolved n/a and flags whose pattern domains miss the work's domains,
+    one row per id."""
     work = set(((data.get("lanes") or {}).get(lane) or {}).get("domains") or data.get("task_domains") or []) \
         if lane else set(data.get("task_domains") or [])
     rows, seen = [], set()
     for f in sorted(task_flags(data), key=lambda f: f.get("lane", "") != (lane or "")):
         if lane is not None and f.get("lane", "") not in ("", lane):
             continue
+        if f.get("status") == "na":
+            continue  # disposed of as not applying to this task: an agent has nothing to apply
         doms = set(f.get("domains") or [])
         if work and doms and not doms & work:
             continue

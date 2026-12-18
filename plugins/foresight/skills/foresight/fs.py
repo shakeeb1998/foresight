@@ -3,7 +3,7 @@
 
   fs.py match "add paginated endpoint with per-member counts"   # best task nodes + their patterns
   fs.py show FS-06 FS-16                                        # full pattern nodes
-  fs.py moment deploy                                           # tripwire node
+  fs.py moment deploy                                           # tripwire node (opens it; --no-record only prints)
   fs.py index                                                   # entry node
 
 Binding guards (the ledger; see ledger.py / gates.py):
@@ -98,8 +98,17 @@ def front(path: Path) -> tuple[dict[str, str], str]:
     return meta, text
 
 
+def _singular(w: str) -> str:
+    """Fold a plain English plural, so "databases" meets a "database" tag (status, class keep)."""
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    return w
+
+
 def words(s: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP and len(w) > 2}
+    return {_singular(w) for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP and len(w) > 2}
 
 
 def match(query: str, lane: str = "", record: bool = True, root: Path | None = None, branch: str = "",
@@ -127,7 +136,15 @@ def match(query: str, lane: str = "", record: bool = True, root: Path | None = N
     if not scored:
         print("no task node matched - open index.md and pick by domain")
         return
-    top = sorted(scored, key=lambda x: -x[0])[:3]
+    # One row per task: the same task node in the overlay, private and shared bundles would
+    # otherwise fill the top 3 with copies. Ties keep bundle order (overlay, private, shared).
+    top, seen = [], set()
+    for row in sorted(scored, key=lambda x: -x[0]):
+        if row[2].stem not in seen:
+            seen.add(row[2].stem)
+            top.append(row)
+        if len(top) == 3:
+            break
     flags: list[dict] = []
     for rank, (score, src, t, body) in enumerate(top):
         print(f"## {t.stem}  (score {score}, {src})")
@@ -312,7 +329,7 @@ def main() -> None:
         for b in bundles():
             if (b / name).exists():
                 print((b / name).read_text())
-                if cmd == "moment" and args:
+                if cmd == "moment" and args and "--no-record" not in args:
                     ack, _ = _opt(args[1:], "--ack")
                     ledger.visit(root, args[0], ack)
                 break

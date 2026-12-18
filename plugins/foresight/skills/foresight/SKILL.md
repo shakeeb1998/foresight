@@ -42,8 +42,15 @@ Fastest path:
 ```bash
 python3 <this skill dir>/fs.py match "<one line describing the work>"   # top task nodes + guards
 python3 <this skill dir>/fs.py show FS-06 FS-16                         # full pattern nodes
-python3 <this skill dir>/fs.py moment verify                            # tripwire node
+python3 <this skill dir>/fs.py moment verify                            # tripwire node (opens it)
+python3 <this skill dir>/fs.py moment verify --no-record                # read the node only
 ```
+
+Every call is cheap (about 60 ms; `match` prints 3-6 KB, a moment node about 1.5 KB). The
+cost that adds up is agent turns, so batch: chain several `resolve` calls with `&&` in one shell
+call, and read a node with `show`/`moment --no-record` instead of opening pattern files.
+`match` folds plurals ("databases" meets "database") and lists each task once, even when the
+overlay, private and shared graphs all hold it, so its three slots are three different tasks.
 
 `<this skill dir>` is the folder holding this SKILL.md. Once installed, that is:
 - **Claude Code:** `~/.claude/skills/foresight`
@@ -68,7 +75,10 @@ choose the task.
 1. Run `fs.py match` for each distinct part of the work: backend, web, mobile, tests, deploy.
    Start new work with `--new-task`, so flags left by earlier tasks in this checkout never
    reach its brief. Matching keeps to the repo's domains (`fs.py profile`, auto-created on
-   first use and editable); `--domains web,backend` overrides it.
+   first use and editable); `--domains web,backend` overrides it. A niche domain
+   (accounting, doc-parsing) is inferred from the query only on a strong word (accounting,
+   pdf, docx, ocr) or two weak ones, so "ledger", "parse" or "balance" alone no longer empty
+   the brief. If `match` returns a task with no rows, re-run it with `--domains`.
 2. Open only the pattern nodes it returns. Follow a `related-to` edge only when its title
    plausibly applies.
 3. Turn the brief into a **guard table** per lane (`main` without `--lane`):
@@ -132,7 +142,10 @@ Rules, with no exceptions for small changes or time pressure:
 2. **Agents get the guards verbatim.** Paste the lane's filled guard table, then `fs.py brief`
    (or `fs.py brief --lane <name>`) unchanged, into every subagent, background agent or
    worktree prompt, and require each id's disposition in the agent's final report. Resolve the parent ledger from those reports.
-3. **Tripwires are recorded.** `fs.py moment <name>` marks the moment as opened. Commits,
+   Flags already resolved `na` for the task are not carried; when every flag is `na`, a
+   read-only agent (analysis, mining, review of logs) is dispatched with no brief.
+3. **Tripwires are recorded.** `fs.py moment <name>` marks the moment as opened (`--no-record`
+   only prints it; use that when you are reading, benchmarking or in another session's checkout). Commits,
    pushes and PRs need `verify` and `merge`; a PR merge or deploy also needs `deploy`;
    dispatch needs `dispatch`.
 4. **Abandoning is explicit.** `fs.py close --force "<reason>"` archives open flags on the
@@ -142,6 +155,9 @@ Rules, with no exceptions for small changes or time pressure:
    pass `--root <that checkout>` (or set `FORESIGHT_ROOT`) to every `match`, `brief`,
    `resolve`, `status` and `moment`. The brief then carries `root=`, and the gates check
    that ledger, so unrelated flags from the session's checkout never leak into briefs.
+6. **One checkout, one ledger.** Two sessions in the same checkout share its current task.
+   A session doing unrelated work there starts its own with `match --new-task` or
+   `FORESIGHT_TASK=<name>`, and never opens tripwires or resolves flags of a task it did not start.
 
 With the gates installed (`./install.sh --hooks`, or the plugin's `hooks/hooks.json`),
 Claude Code enforces this:

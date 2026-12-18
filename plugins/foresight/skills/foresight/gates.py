@@ -374,6 +374,8 @@ def gate_dispatch(payload: dict) -> None:
     # A lane brief (`fs.py brief --lane X`) owes that lane's guards plus the lane-less
     # ones; a plain brief owes every flag of the current task (ledger.owed).
     owed = ledger.owed(data, lane or None)
+    if not owed:
+        return  # every flag of this task was resolved n/a or filtered out: nothing for an agent to carry
     absent = [f for f in owed if f"[{f['id']}]" not in prompt or f["guard"][:60] not in prompt]
     if absent:
         return _deny("foresight gate: dispatch refused, the prompt does not carry these flagged guards verbatim: "

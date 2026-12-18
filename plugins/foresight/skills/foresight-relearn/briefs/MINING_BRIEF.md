@@ -92,6 +92,11 @@ Write JSONL to the output path, one JSON object per line. All fields are strings
   "test more".
 - `rounds`: the extra fix rounds or commits it cost, if visible; otherwise "".
 - `evidence`: a quote from the digest of 25 words or fewer. Never quote secrets or tokens.
+- `rework_minutes` (optional, for `metrics.py`): minutes from the catch to the confirmed fix,
+  from the digest's timestamps; "" if not visible.
+- `foresight` (optional): "flagged" when earlier in the session a foresight brief (`fs.py match`,
+  a Foresight Brief table, an FS-xx id) named this risk, "missed" when foresight ran but did not
+  name it, "not-run" when no foresight activity precedes the catch.
 
 Rules:
 - Write one line per distinct occurrence. If the same class recurs in different places, log
