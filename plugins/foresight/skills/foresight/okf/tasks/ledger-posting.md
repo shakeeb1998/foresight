@@ -2,6 +2,7 @@
 type: task
 title: Edit ledger / money posting logic (double-entry legs, credit polarity, amounts)
 tags: [backend, ledger, posting, debit, credit, leg, account, transaction, expense, check, deposit]
+domains: [accounting]
 resource: ledger-posting
 timestamp: 2026-10-14
 ---

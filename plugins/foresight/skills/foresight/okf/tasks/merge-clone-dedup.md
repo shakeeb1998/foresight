@@ -2,6 +2,7 @@
 type: task
 title: Write a merge, dedup, clone or copy routine over related records
 tags: [backend, merge, dedup, duplicate, clone, copy, consolidate, remap, heal, group, key]
+domains: [backend]
 resource: merge-clone-dedup
 timestamp: 2026-10-14
 ---

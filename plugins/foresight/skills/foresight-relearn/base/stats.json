@@ -27,13 +27,14 @@
     "Keep column defs and cell renderers stable (volatile values via table meta/refs) and lift dialog open state above data-conditional branches; test by opening the overlay, triggering the data change, and asserting it stays open"
    ],
    "portable": true,
-   "count": 55,
+   "count": 60,
    "domains": {
-    "web-frontend": 49,
+    "web-frontend": 53,
     "cross-cutting": 2,
-    "backend": 4
+    "backend": 4,
+    "mobile": 1
    },
-   "n_projects": 4,
+   "n_projects": 5,
    "related": [
     "FS-31",
     "FS-10",
@@ -65,13 +66,13 @@
     "Launch servers from the worktree cwd and assert `python -c 'import pkg; print(pkg.__file__)'` points into it"
    ],
    "portable": true,
-   "count": 59,
+   "count": 66,
    "domains": {
-    "cross-cutting": 53,
-    "web-frontend": 1,
-    "backend": 5
+    "cross-cutting": 58,
+    "web-frontend": 2,
+    "backend": 6
    },
-   "n_projects": 4,
+   "n_projects": 6,
    "related": [
     "FS-08",
     "FS-31",
@@ -110,14 +111,14 @@
     "Treat plan code as a draft: grep each cited hook, type and API in the real codebase, run the RED test first, and apply the repo's size, tenancy and lock-order rules before pasting"
    ],
    "portable": true,
-   "count": 84,
+   "count": 113,
    "domains": {
-    "backend": 41,
-    "cross-cutting": 30,
-    "web-frontend": 11,
-    "mobile": 2
+    "backend": 55,
+    "cross-cutting": 36,
+    "web-frontend": 17,
+    "mobile": 5
    },
-   "n_projects": 7,
+   "n_projects": 11,
    "related": [
     "FS-15",
     "FS-59",
@@ -163,13 +164,13 @@
     "Assert every copy of a duplicated rule (or derive one from the other) and mutation-probe by rewording each copy"
    ],
    "portable": true,
-   "count": 74,
+   "count": 89,
    "domains": {
-    "cross-cutting": 43,
-    "backend": 24,
-    "web-frontend": 7
+    "cross-cutting": 47,
+    "backend": 27,
+    "web-frontend": 15
    },
-   "n_projects": 8,
+   "n_projects": 11,
    "related": [
     "FS-54",
     "FS-01",
@@ -212,15 +213,18 @@
     "Brief every lane with an explicit ban on pkill -f / killall by script name; kill only PIDs recorded in the lane's own pidfile",
     "Write trap-based teardown (TERM, grace, KILL) with wait $pid from the start and test it by interrupting a run and checking ports are freed",
     "Run df -h before fan-out and budget about 2 GB per worktree; between waves delete merged lanes' worktrees and node_modules and drop their test DBs",
-    "Enforce per-lane worker caps in the launcher's environment or wrapper (PYTEST_ADDOPTS with -n, a Playwright workers variable), not only as brief text, and refuse runs that exceed them"
+    "Enforce per-lane worker caps in the launcher's environment or wrapper (PYTEST_ADDOPTS with -n, a Playwright workers variable), not only as brief text, and refuse runs that exceed them",
+    "Select drop, delete and kill targets from the run's own manifest (created database names, pidfiles, exact absolute paths), never from LIKE, a glob or a name substring; print the target list and count and compare it to the manifest before acting",
+    "Before purging versioned caches or toolchains shared by several projects on one machine, check every project's lockfile for pinned versions"
    ],
    "portable": true,
-   "count": 59,
+   "count": 73,
    "domains": {
-    "cross-cutting": 58,
-    "mobile": 1
+    "cross-cutting": 70,
+    "mobile": 1,
+    "backend": 2
    },
-   "n_projects": 5,
+   "n_projects": 11,
    "related": [
     "FS-10",
     "FS-01",
@@ -257,13 +261,13 @@
     "Run EXPLAIN / explain() on the real table and check join strategy, partition pruning and shard fan-out before claiming the job scales"
    ],
    "portable": true,
-   "count": 82,
+   "count": 88,
    "domains": {
-    "backend": 72,
+    "backend": 77,
     "cross-cutting": 7,
-    "web-frontend": 3
+    "web-frontend": 4
    },
-   "n_projects": 3,
+   "n_projects": 5,
    "related": [
     "FS-57",
     "FS-31",
@@ -305,14 +309,14 @@
     "Grep every writer of the artifact and every argv builder, route them through the one function that applies the scrub or profile, and test each launcher's output"
    ],
    "portable": true,
-   "count": 82,
+   "count": 87,
    "domains": {
-    "backend": 64,
+    "backend": 67,
     "web-frontend": 11,
-    "mobile": 1,
+    "mobile": 3,
     "cross-cutting": 6
    },
-   "n_projects": 6,
+   "n_projects": 10,
    "related": [
     "FS-40",
     "FS-38",
@@ -352,13 +356,13 @@
     "Wait for the new entity's identity marker (its id or tag) before acting, and scope locators to a container keyed by that id"
    ],
    "portable": true,
-   "count": 47,
+   "count": 51,
    "domains": {
     "cross-cutting": 36,
-    "web-frontend": 9,
-    "mobile": 2
+    "web-frontend": 12,
+    "mobile": 3
    },
-   "n_projects": 5,
+   "n_projects": 8,
    "related": [
     "FS-13",
     "FS-02",
@@ -400,17 +404,19 @@
     "Watch timed or staggered animations at runtime (screen-record or slow-mo) and map spec values to perceptible motion tokens before calling them done",
     "Write run screenshots to testInfo.outputPath() and copy into the tracked QA-docs folder only in a deliberate proof step; run git status on that folder after every full run",
     "Strip ANSI escapes first (sed 's/\\x1b\\[[0-9;]*[A-Za-z]//g') or use a machine reporter (JSON/JUnit), then read the list of failed specs, not just the count; treat 'no match' as unknown, not green",
-    "Run it once against one real input (or a local build) before handing it over; read-only review is not a green signal"
+    "Run it once against one real input (or a local build) before handing it over; read-only review is not a green signal",
+    "Make a deploy health check a retry loop with a deadline against a readiness endpoint that accepts the documented status codes, and confirm it once by hand on a healthy deploy",
+    "Fix a gate the first time it misfires; never accept a red verdict explained away as the usual false alarm, because an ignored gate also hides real failures"
    ],
    "portable": true,
-   "count": 76,
+   "count": 102,
    "domains": {
-    "cross-cutting": 55,
+    "cross-cutting": 75,
     "backend": 16,
-    "web-frontend": 3,
-    "mobile": 2
+    "web-frontend": 8,
+    "mobile": 3
    },
-   "n_projects": 6,
+   "n_projects": 11,
    "related": [
     "FS-34",
     "FS-40",
@@ -450,13 +456,13 @@
     "After a mutation removes the focused row, move focus to an element in the post-refetch list, and don't add aria-label on top of a self-labelling control"
    ],
    "portable": true,
-   "count": 57,
+   "count": 71,
    "domains": {
     "cross-cutting": 1,
-    "web-frontend": 54,
-    "mobile": 2
+    "web-frontend": 67,
+    "mobile": 3
    },
-   "n_projects": 5,
+   "n_projects": 9,
    "related": [
     "FS-13",
     "FS-01",
@@ -486,14 +492,14 @@
     "Enumerate every asset slot the store console exposes and every static image a template references, check each against the new brand, and bump cache-busters on swapped assets"
    ],
    "portable": true,
-   "count": 53,
+   "count": 69,
    "domains": {
-    "cross-cutting": 25,
-    "web-frontend": 16,
-    "backend": 10,
-    "mobile": 2
+    "cross-cutting": 27,
+    "web-frontend": 26,
+    "backend": 12,
+    "mobile": 4
    },
-   "n_projects": 4,
+   "n_projects": 8,
    "related": [
     "FS-01",
     "FS-13",
@@ -537,12 +543,12 @@
     "Before wiring periodic work, read which scheduler the target hosts actually run (systemctl list-timers, the deploy's unit files) and register the job there; a test or deploy check asserts that scheduler invokes the entrypoint"
    ],
    "portable": true,
-   "count": 53,
+   "count": 58,
    "domains": {
-    "cross-cutting": 41,
-    "backend": 12
+    "cross-cutting": 45,
+    "backend": 13
    },
-   "n_projects": 8,
+   "n_projects": 10,
    "related": [
     "FS-18",
     "FS-66",
@@ -582,12 +588,12 @@
     "Run the sweep again on the merged tree against production-like data before calling it done; a lane-only pass is not evidence for data-only controls"
    ],
    "portable": true,
-   "count": 49,
+   "count": 63,
    "domains": {
-    "web-frontend": 44,
-    "mobile": 5
+    "web-frontend": 57,
+    "mobile": 6
    },
-   "n_projects": 3,
+   "n_projects": 6,
    "related": [
     "FS-10",
     "FS-08",
@@ -626,14 +632,14 @@
     "Measure the user-visible unit (distinct post/message ids, not rows that include edits) and check the source/design string plus scrollWidth > clientWidth before calling a label truncated"
    ],
    "portable": true,
-   "count": 79,
+   "count": 93,
    "domains": {
-    "cross-cutting": 53,
-    "backend": 21,
-    "mobile": 1,
-    "web-frontend": 4
+    "cross-cutting": 62,
+    "backend": 24,
+    "mobile": 2,
+    "web-frontend": 5
    },
-   "n_projects": 6,
+   "n_projects": 11,
    "related": [
     "FS-56",
     "FS-35",
@@ -672,14 +678,14 @@
     "Compute shared figures once on the server and send them; never re-derive with a different rounding rule"
    ],
    "portable": true,
-   "count": 62,
+   "count": 75,
    "domains": {
-    "backend": 41,
-    "cross-cutting": 9,
-    "web-frontend": 11,
+    "backend": 46,
+    "cross-cutting": 10,
+    "web-frontend": 18,
     "mobile": 1
    },
-   "n_projects": 6,
+   "n_projects": 9,
    "related": [
     "FS-37",
     "FS-33",
@@ -712,11 +718,11 @@
     "Give the scoped path its own narrow query and add a repo test asserting the exact columns/row shape it fetches, so PII creeping back fails"
    ],
    "portable": true,
-   "count": 42,
+   "count": 43,
    "domains": {
-    "backend": 42
+    "backend": 43
    },
-   "n_projects": 4,
+   "n_projects": 5,
    "related": [
     "FS-40",
     "FS-38",
@@ -768,13 +774,13 @@
     "Never edit a script a running process executes: check pgrep -f <script> first and put new logic in the orchestrator or a new file swapped in between runs; launch every test runner with < /dev/null, in the foreground, output redirected to a log file"
    ],
    "portable": true,
-   "count": 118,
+   "count": 143,
    "domains": {
-    "cross-cutting": 109,
+    "cross-cutting": 134,
     "backend": 6,
     "mobile": 3
    },
-   "n_projects": 11,
+   "n_projects": 16,
    "related": [
     "FS-71",
     "FS-92",
@@ -806,13 +812,13 @@
     "Grep generated agent system prompts, persona files and run wrappers for the old workflow wording and update them in the same change"
    ],
    "portable": true,
-   "count": 55,
+   "count": 76,
    "domains": {
-    "cross-cutting": 34,
-    "web-frontend": 12,
-    "backend": 9
+    "cross-cutting": 38,
+    "web-frontend": 25,
+    "backend": 13
    },
-   "n_projects": 5,
+   "n_projects": 8,
    "related": [
     "FS-23",
     "FS-08",
@@ -844,12 +850,12 @@
     "Suspect a concurrent writer (pre-commit stashes unstaged files); check git status for files you didn't touch before trusting a build failure, and move the work to a worktree"
    ],
    "portable": true,
-   "count": 36,
+   "count": 42,
    "domains": {
-    "cross-cutting": 34,
+    "cross-cutting": 40,
     "backend": 2
    },
-   "n_projects": 5,
+   "n_projects": 8,
    "related": [
     "FS-36",
     "FS-70",
@@ -889,14 +895,14 @@
     "Cap the body size per endpoint before taking any lock, decode bytes strictly, and validate before the first side effect"
    ],
    "portable": true,
-   "count": 65,
+   "count": 72,
    "domains": {
-    "backend": 61,
+    "backend": 67,
     "cross-cutting": 1,
-    "web-frontend": 2,
+    "web-frontend": 3,
     "mobile": 1
    },
-   "n_projects": 6,
+   "n_projects": 8,
    "related": [
     "FS-58",
     "FS-40",
@@ -923,14 +929,14 @@
     "Add a render test asserting that the formatted value of every new sort/business field appears on the card"
    ],
    "portable": true,
-   "count": 33,
+   "count": 39,
    "domains": {
-    "web-frontend": 18,
-    "backend": 9,
+    "web-frontend": 20,
+    "backend": 13,
     "cross-cutting": 5,
     "mobile": 1
    },
-   "n_projects": 5,
+   "n_projects": 6,
    "related": [
     "FS-31",
     "FS-10",
@@ -962,16 +968,16 @@
     "Before merging a helper contract change, grep every call site across open branches and add a characterization test per consumer"
    ],
    "portable": true,
-   "count": 51,
+   "count": 61,
    "domains": {
-    "web-frontend": 19,
-    "cross-cutting": 10,
-    "backend": 22
+    "web-frontend": 22,
+    "cross-cutting": 13,
+    "backend": 26
    },
-   "n_projects": 6,
+   "n_projects": 9,
    "related": [
-    "FS-40",
     "FS-19",
+    "FS-40",
     "FS-01",
     "FS-58"
    ]
@@ -996,12 +1002,13 @@
     "Run git branch -r --contains <sha> on every promoted branch; check the environment's CI build history and the deploy system's deployment log, not process uptime"
    ],
    "portable": true,
-   "count": 25,
+   "count": 30,
    "domains": {
-    "cross-cutting": 23,
-    "web-frontend": 2
+    "cross-cutting": 27,
+    "web-frontend": 2,
+    "mobile": 1
    },
-   "n_projects": 2,
+   "n_projects": 6,
    "related": [
     "FS-02",
     "FS-08",
@@ -1034,14 +1041,14 @@
     "Read and assert every API write response (id, status, changed field) and print it; a write whose response was not read did not happen"
    ],
    "portable": true,
-   "count": 49,
+   "count": 51,
    "domains": {
-    "backend": 27,
+    "backend": 29,
     "cross-cutting": 8,
     "web-frontend": 12,
     "mobile": 2
    },
-   "n_projects": 6,
+   "n_projects": 8,
    "related": [
     "FS-32",
     "FS-44",
@@ -1077,14 +1084,14 @@
     "Redact by secret-marked key with a minimum value length, and test with a 1-character value"
    ],
    "portable": true,
-   "count": 82,
+   "count": 90,
    "domains": {
-    "web-frontend": 16,
-    "backend": 58,
+    "web-frontend": 19,
+    "backend": 60,
     "cross-cutting": 6,
-    "mobile": 2
+    "mobile": 5
    },
-   "n_projects": 6,
+   "n_projects": 11,
    "related": [
     "FS-58",
     "FS-61",
@@ -1115,14 +1122,14 @@
     "Copy the permissions: block and PR-creation action from sibling workflows; match the non-obvious fields of sibling fixtures, not only the literal expected value"
    ],
    "portable": true,
-   "count": 59,
+   "count": 64,
    "domains": {
     "backend": 31,
-    "web-frontend": 15,
+    "web-frontend": 19,
     "cross-cutting": 12,
-    "mobile": 1
+    "mobile": 2
    },
-   "n_projects": 7,
+   "n_projects": 9,
    "related": [
     "FS-32",
     "FS-40",
@@ -1167,14 +1174,14 @@
     "Name the executing runtime, engine and pinned library version before writing code, and run one representative job or query there before handing over"
    ],
    "portable": true,
-   "count": 85,
+   "count": 95,
    "domains": {
-    "cross-cutting": 51,
-    "backend": 31,
+    "cross-cutting": 60,
+    "backend": 32,
     "web-frontend": 2,
     "mobile": 1
    },
-   "n_projects": 9,
+   "n_projects": 12,
    "related": [
     "FS-18",
     "FS-21",
@@ -1205,13 +1212,14 @@
     "After any scripted per-hunk ours/theirs resolution run eslint and tsc on every resolved file; prefer whole-file theirs for rewritten specs"
    ],
    "portable": true,
-   "count": 37,
+   "count": 43,
    "domains": {
-    "cross-cutting": 33,
+    "cross-cutting": 38,
     "backend": 3,
-    "web-frontend": 1
+    "web-frontend": 1,
+    "mobile": 1
    },
-   "n_projects": 6,
+   "n_projects": 10,
    "related": [
     "FS-05",
     "FS-14",
@@ -1243,13 +1251,14 @@
     "For lists written by other actors, refetch on mount/focus or push invalidation; test by creating a row out-of-band and reopening the page"
    ],
    "portable": true,
-   "count": 35,
+   "count": 39,
    "domains": {
-    "web-frontend": 16,
-    "backend": 14,
-    "cross-cutting": 5
+    "web-frontend": 18,
+    "backend": 15,
+    "cross-cutting": 5,
+    "mobile": 1
    },
-   "n_projects": 4,
+   "n_projects": 8,
    "related": [
     "FS-01",
     "FS-22",
@@ -1309,13 +1318,13 @@
     "Make fakes reproduce the real input-dependent behavior; grep the suite for reliance on excluded dirs (git rev-parse) and compare harness pass counts with a full checkout"
    ],
    "portable": true,
-   "count": 28,
+   "count": 31,
    "domains": {
     "backend": 6,
     "cross-cutting": 17,
-    "web-frontend": 5
+    "web-frontend": 8
    },
-   "n_projects": 4,
+   "n_projects": 5,
    "related": [
     "FS-15",
     "FS-38",
@@ -1352,13 +1361,13 @@
     "Make one untimed warm-up request with the same URL shape on the same data before counting, and run every new test alone in a fresh process as well as in the parallel full run"
    ],
    "portable": true,
-   "count": 51,
+   "count": 65,
    "domains": {
-    "cross-cutting": 29,
-    "web-frontend": 15,
+    "cross-cutting": 32,
+    "web-frontend": 26,
     "backend": 7
    },
-   "n_projects": 5,
+   "n_projects": 8,
    "related": [
     "FS-09",
     "FS-08",
@@ -1396,13 +1405,14 @@
     "Create a fresh project per run, or assert the target is empty before starting, and compare the result against the run's own inputs"
    ],
    "portable": true,
-   "count": 38,
+   "count": 45,
    "domains": {
-    "cross-cutting": 27,
-    "backend": 6,
-    "web-frontend": 5
+    "cross-cutting": 29,
+    "backend": 8,
+    "web-frontend": 7,
+    "mobile": 1
    },
-   "n_projects": 5,
+   "n_projects": 9,
    "related": [
     "FS-01",
     "FS-10",
@@ -1434,14 +1444,14 @@
     "Lock design and auth decisions with the user before fanning out lanes; superseded lanes are the cost of skipping this"
    ],
    "portable": true,
-   "count": 34,
+   "count": 49,
    "domains": {
-    "cross-cutting": 20,
-    "web-frontend": 6,
-    "backend": 6,
-    "mobile": 2
+    "cross-cutting": 26,
+    "web-frontend": 9,
+    "backend": 9,
+    "mobile": 5
    },
-   "n_projects": 6,
+   "n_projects": 10,
    "related": [
     "FS-20",
     "FS-44",
@@ -1471,11 +1481,11 @@
     "Check high-privilege service tokens against fresh state per request (or invalidate on deactivation) and test that deactivating the account makes the very next request 401"
    ],
    "portable": true,
-   "count": 24,
+   "count": 25,
    "domains": {
-    "backend": 24
+    "backend": 25
    },
-   "n_projects": 3,
+   "n_projects": 4,
    "related": [
     "FS-32",
     "FS-15",
@@ -1515,11 +1525,11 @@
     "Test each automated assignment with a departed member and decide the fallback (skip, reassign, escalate) instead of letting a validation error roll the transition back"
    ],
    "portable": true,
-   "count": 31,
+   "count": 33,
    "domains": {
-    "backend": 31
+    "backend": 33
    },
-   "n_projects": 4,
+   "n_projects": 5,
    "related": [
     "FS-40",
     "FS-07",
@@ -1558,14 +1568,14 @@
     "Name ONE owner lane for every shared file (shared canvas or layout code, shared test specs and helpers, generated maps) before fan-out; other lanes list their needs instead of editing it. Where several lanes must touch one file, set a merge order and a rule: edit only your own blocks, append helpers at the end, never reformat, so git merges the hunks cleanly"
    ],
    "portable": true,
-   "count": 37,
+   "count": 49,
    "domains": {
-    "cross-cutting": 19,
-    "backend": 15,
-    "web-frontend": 2,
+    "cross-cutting": 24,
+    "backend": 20,
+    "web-frontend": 4,
     "mobile": 1
    },
-   "n_projects": 7,
+   "n_projects": 9,
    "related": [
     "FS-07",
     "FS-32",
@@ -1600,12 +1610,13 @@
     "Read the rows you will write only after the lock is held; allocate per-parent sequences under a locked counter row or retry on IntegrityError"
    ],
    "portable": true,
-   "count": 44,
+   "count": 46,
    "domains": {
-    "backend": 43,
-    "cross-cutting": 1
+    "backend": 44,
+    "cross-cutting": 1,
+    "web-frontend": 1
    },
-   "n_projects": 4,
+   "n_projects": 6,
    "related": [
     "FS-38",
     "FS-16",
@@ -1678,16 +1689,16 @@
     "Size max_tokens to reasoning budget plus worst-case output per item times items, check finish_reason on a sample run, and use temperature 0 for extraction"
    ],
    "portable": true,
-   "count": 63,
+   "count": 71,
    "domains": {
-    "backend": 37,
-    "cross-cutting": 22,
-    "mobile": 4
+    "backend": 40,
+    "cross-cutting": 23,
+    "mobile": 8
    },
-   "n_projects": 9,
+   "n_projects": 13,
    "related": [
-    "FS-18",
     "FS-71",
+    "FS-18",
     "FS-27",
     "FS-25"
    ]
@@ -1711,11 +1722,11 @@
     "Make the deployed code tolerate the new row shape first, or schedule the prod deploy right after staging; test the old code path against new-shape rows"
    ],
    "portable": true,
-   "count": 16,
+   "count": 21,
    "domains": {
-    "backend": 16
+    "backend": 21
    },
-   "n_projects": 3,
+   "n_projects": 5,
    "related": [
     "FS-32",
     "FS-06",
@@ -1763,12 +1774,12 @@
     "Put the dispatch tripwire verbatim in every headless lane prompt: run every validator and test synchronously in the foreground, read the result yourself, never end the turn on a pending background run or watcher; the orchestrator treats an ended run with no test result as failed and resumes it"
    ],
    "portable": true,
-   "count": 46,
+   "count": 56,
    "domains": {
-    "cross-cutting": 44,
+    "cross-cutting": 54,
     "mobile": 2
    },
-   "n_projects": 9,
+   "n_projects": 12,
    "related": [
     "FS-73",
     "FS-64",
@@ -1862,11 +1873,11 @@
     "Store and sum money as Decimal (Cast inside the Sum/Window), start accumulators at Decimal('0'), and treat a legacy-matching polarity defect as blocking"
    ],
    "portable": true,
-   "count": 16,
+   "count": 17,
    "domains": {
-    "backend": 16
+    "backend": 17
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": [
     "FS-45"
    ]
@@ -2024,14 +2035,14 @@
     "Add the learned step to every remaining brief and reviewer checklist in the batch immediately"
    ],
    "portable": true,
-   "count": 22,
+   "count": 31,
    "domains": {
     "backend": 4,
-    "cross-cutting": 14,
-    "mobile": 2,
-    "web-frontend": 2
+    "cross-cutting": 16,
+    "mobile": 5,
+    "web-frontend": 6
    },
-   "n_projects": 6,
+   "n_projects": 9,
    "related": [
     "FS-50",
     "FS-49",
@@ -2094,13 +2105,13 @@
     "Key self-trigger suppression on the actor of the triggering event, not the record's author; test a bot-filed item woken by a human"
    ],
    "portable": true,
-   "count": 33,
+   "count": 38,
    "domains": {
-    "backend": 26,
+    "backend": 28,
     "mobile": 1,
-    "cross-cutting": 6
+    "cross-cutting": 9
    },
-   "n_projects": 7,
+   "n_projects": 9,
    "related": [
     "FS-45",
     "FS-63",
@@ -2269,12 +2280,12 @@
     "Track the leak as a blocking ops item, not a memory note, and scrub secret-shaped strings from output before surfacing it"
    ],
    "portable": true,
-   "count": 10,
+   "count": 11,
    "domains": {
     "backend": 5,
-    "cross-cutting": 5
+    "cross-cutting": 6
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": [
     "FS-26",
     "FS-12",
@@ -2297,13 +2308,13 @@
     "Add one regression test per sibling or subtype, and extract the shared piece into a helper"
    ],
    "portable": true,
-   "count": 12,
+   "count": 15,
    "domains": {
     "backend": 8,
-    "web-frontend": 1,
+    "web-frontend": 4,
     "cross-cutting": 3
    },
-   "n_projects": 3,
+   "n_projects": 4,
    "related": [
     "FS-07",
     "FS-04",
@@ -2334,13 +2345,13 @@
     "Persist ids once into the source records and key outputs on (source, id)"
    ],
    "portable": true,
-   "count": 25,
+   "count": 27,
    "domains": {
     "backend": 19,
     "web-frontend": 2,
-    "cross-cutting": 4
+    "cross-cutting": 6
    },
-   "n_projects": 5,
+   "n_projects": 6,
    "related": [
     "FS-53",
     "FS-55",
@@ -2367,12 +2378,12 @@
     "Make write queues stoppable per item"
    ],
    "portable": true,
-   "count": 7,
+   "count": 8,
    "domains": {
-    "cross-cutting": 6,
+    "cross-cutting": 7,
     "backend": 1
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": [
     "FS-47",
     "FS-50",
@@ -2399,13 +2410,15 @@
     "Pass --settings explicitly and print the resolved settings module and DB host as the first output line of any prod ops command"
    ],
    "portable": true,
-   "count": 11,
+   "count": 16,
    "domains": {
-    "cross-cutting": 9,
-    "backend": 2
+    "cross-cutting": 11,
+    "backend": 5
    },
-   "n_projects": 3,
-   "related": []
+   "n_projects": 6,
+   "related": [
+    "FS-66"
+   ]
   },
   "FS-66": {
    "name": "Session-scoped cloud or CLI credentials assumed still valid",
@@ -2429,16 +2442,17 @@
     "Run gcloud auth print-access-token right before any queued deploy step and use a deploy-scoped service account instead of a personal OAuth session for automated deploys"
    ],
    "portable": true,
-   "count": 16,
+   "count": 28,
    "domains": {
-    "cross-cutting": 13,
-    "backend": 3
+    "cross-cutting": 23,
+    "backend": 5
    },
-   "n_projects": 5,
+   "n_projects": 8,
    "related": [
-    "FS-12",
     "FS-18",
-    "FS-123"
+    "FS-12",
+    "FS-123",
+    "FS-65"
    ]
   },
   "FS-67": {
@@ -2465,12 +2479,12 @@
     "Show a build/commit freshness marker in the UI (or check Metro's request log for this device) as step 1 whenever two edits look identical"
    ],
    "portable": true,
-   "count": 9,
+   "count": 12,
    "domains": {
-    "mobile": 8,
+    "mobile": 11,
     "cross-cutting": 1
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": [
     "FS-79",
     "FS-70"
@@ -2497,12 +2511,12 @@
     "Assert rendered label text, not only testid presence, and lint for translation namespaces with zero matching keys"
    ],
    "portable": true,
-   "count": 9,
+   "count": 10,
    "domains": {
     "mobile": 7,
-    "web-frontend": 2
+    "web-frontend": 3
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": []
   },
   "FS-69": {
@@ -2527,12 +2541,13 @@
     "Ask for a screenshot or WebFetch the platform's current docs before giving console navigation steps; flag region- or config-gated options as unverified"
    ],
    "portable": true,
-   "count": 7,
+   "count": 13,
    "domains": {
-    "mobile": 6,
-    "cross-cutting": 1
+    "mobile": 8,
+    "cross-cutting": 4,
+    "backend": 1
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-70": {
@@ -2557,12 +2572,12 @@
     "Make 'Connect Hardware Keyboard off' step 0 of any keyboard bug checklist; if keyboardDidShow never fires, check the setting before changing code"
    ],
    "portable": true,
-   "count": 8,
+   "count": 10,
    "domains": {
-    "mobile": 5,
+    "mobile": 7,
     "cross-cutting": 3
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": [
     "FS-67",
     "FS-71",
@@ -2589,19 +2604,21 @@
     "Fail the build when EXPO_PUBLIC_API_URL (or any other baked-in env) does not match the production host for a store-bound build",
     "Before saying 'live', confirm the exact build number/commit attached to the live store version",
     "Keep one source for baked-in env and run the placeholder guard on every build path (EAS profiles and local scripts)",
-    "Source the full env file in release scripts and assert after the build that the bundle contains every required EXPO_PUBLIC_* key"
+    "Source the full env file in release scripts and assert after the build that the bundle contains every required EXPO_PUBLIC_* key",
+    "Before submitting, read the live store version record (required declarations, age rating, privacy answers, category, distribution model) and fill gaps; diff the privacy answers against the repo's privacy doc and dependency list, and decide public vs unlisted distribution at planning",
+    "Treat irreversible store actions as user-confirmed: do an app's first release through the store console rather than the API, state the rollout fraction and track in the plan and report it after upload, and before sending a review reply confirm every promised artifact or URL exists"
    ],
    "portable": true,
-   "count": 8,
+   "count": 21,
    "domains": {
-    "mobile": 8
+    "mobile": 21
    },
-   "n_projects": 2,
+   "n_projects": 6,
    "related": [
-    "FS-72",
     "FS-73",
-    "FS-70",
-    "FS-42"
+    "FS-42",
+    "FS-72",
+    "FS-70"
    ]
   },
   "FS-72": {
@@ -2624,11 +2641,11 @@
     "Top-align input forms (top-aligned ScrollView plus KeyboardAvoidingView); a centred layout has no overflow for any avoidance technique to reveal"
    ],
    "portable": true,
-   "count": 6,
+   "count": 7,
    "domains": {
-    "mobile": 6
+    "mobile": 7
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": [
     "FS-71"
    ]
@@ -2653,16 +2670,17 @@
     "Run df -h before each rebuild and clear regenerable caches (DerivedData, Gradle build outputs) between builds, not after a failure"
    ],
    "portable": true,
-   "count": 6,
+   "count": 11,
    "domains": {
-    "mobile": 4,
-    "cross-cutting": 2
+    "mobile": 8,
+    "cross-cutting": 3
    },
-   "n_projects": 2,
+   "n_projects": 4,
    "related": [
     "FS-71",
     "FS-45",
-    "FS-18"
+    "FS-18",
+    "FS-42"
    ]
   },
   "FS-74": {
@@ -2681,11 +2699,11 @@
     "Before changing layout for 'clipping', zoom into the glyphs in Arabic on device to tell vertical font clipping from overflow"
    ],
    "portable": true,
-   "count": 4,
+   "count": 5,
    "domains": {
-    "mobile": 4
+    "mobile": 5
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-75": {
@@ -2705,11 +2723,11 @@
     "Read a release helper's actual body before relying on a runbook's description of it, and correct the runbook"
    ],
    "portable": true,
-   "count": 4,
+   "count": 6,
    "domains": {
-    "mobile": 4
+    "mobile": 6
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-76": {
@@ -2732,12 +2750,12 @@
     "Before every submission diff the live App Store Connect App Privacy labels against the repo's privacy doc field by field and remove declared-but-unused data types"
    ],
    "portable": true,
-   "count": 6,
+   "count": 9,
    "domains": {
-    "mobile": 5,
+    "mobile": 8,
     "cross-cutting": 1
    },
-   "n_projects": 3,
+   "n_projects": 5,
    "related": []
   },
   "FS-77": {
@@ -2758,11 +2776,11 @@
     "Cap restored navigation to [tab, leaf] and suppress persistence listeners while a restore replay runs; test the back-press count after a cold start"
    ],
    "portable": true,
-   "count": 4,
+   "count": 6,
    "domains": {
-    "mobile": 4
+    "mobile": 6
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-78": {
@@ -2808,12 +2826,12 @@
     "Parse strictly (invalid input raises, never returns empty) and refuse a destructive sync on empty input unless it is explicitly confirmed"
    ],
    "portable": true,
-   "count": 5,
+   "count": 6,
    "domains": {
-    "mobile": 4,
+    "mobile": 5,
     "backend": 1
    },
-   "n_projects": 3,
+   "n_projects": 4,
    "related": [
     "FS-67",
     "FS-13",
@@ -2836,11 +2854,11 @@
     "Keep a test asserting the security gate rejects the unverified/unauthorized case"
    ],
    "portable": true,
-   "count": 2,
+   "count": 3,
    "domains": {
-    "mobile": 2
+    "mobile": 3
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-81": {
@@ -2862,13 +2880,17 @@
     "Before blaming the bundler for MODULE_NOT_FOUND/ENOENT, check .next artifact mtimes and which process last wrote them"
    ],
    "portable": true,
-   "count": 4,
+   "count": 11,
    "domains": {
     "web-frontend": 2,
-    "cross-cutting": 2
+    "cross-cutting": 9
    },
-   "n_projects": 1,
-   "related": []
+   "n_projects": 2,
+   "related": [
+    "FS-83",
+    "FS-39",
+    "FS-20"
+   ]
   },
   "FS-82": {
    "name": "Update endpoint assigns raw request data onto the model instead of going through the serializer",
@@ -2886,11 +2908,11 @@
     "Write a mass-assignment test per PATCH endpoint that tries every server-managed/read-only field and asserts it is ignored or rejected; declare read_only_fields explicitly"
    ],
    "portable": true,
-   "count": 3,
+   "count": 4,
    "domains": {
-    "backend": 3
+    "backend": 4
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": []
   },
   "FS-83": {
@@ -2912,12 +2934,16 @@
     "Set align-self or width explicitly for controls inside flex-column rows, and add position/size assertions (not only presence) for ported headers and action rows"
    ],
    "portable": true,
-   "count": 7,
+   "count": 12,
    "domains": {
-    "web-frontend": 7
+    "web-frontend": 12
    },
-   "n_projects": 1,
-   "related": []
+   "n_projects": 2,
+   "related": [
+    "FS-81",
+    "FS-34",
+    "FS-03"
+   ]
   },
   "FS-84": {
    "name": "Dependency or toolchain change not resolved against what actually installs and runs",
@@ -2940,12 +2966,13 @@
     "After removing a dependency, pip show / pip list inside the built image to confirm it is gone and run a bare import smoke test in a throwaway container on the target arch"
    ],
    "portable": true,
-   "count": 28,
+   "count": 35,
    "domains": {
-    "cross-cutting": 21,
-    "backend": 7
+    "cross-cutting": 25,
+    "backend": 9,
+    "web-frontend": 1
    },
-   "n_projects": 5,
+   "n_projects": 8,
    "related": [
     "FS-29"
    ]
@@ -2973,13 +3000,13 @@
     "For each new variant, walk every generic handler of the enum (watchdog timeouts, stale rules, retry budgets, recovery predicates, reverse transitions such as orphaned -> live) and test the variant through each"
    ],
    "portable": true,
-   "count": 17,
+   "count": 22,
    "domains": {
-    "web-frontend": 6,
-    "backend": 10,
-    "mobile": 1
+    "web-frontend": 9,
+    "backend": 11,
+    "mobile": 2
    },
-   "n_projects": 4,
+   "n_projects": 6,
    "related": [
     "FS-10",
     "FS-07",
@@ -3006,12 +3033,17 @@
     "When one pseudo-element draws two lines, override only the specific side (border-top: 0), never the border shorthand"
    ],
    "portable": true,
-   "count": 4,
+   "count": 14,
    "domains": {
-    "web-frontend": 4
+    "web-frontend": 14
    },
-   "n_projects": 1,
-   "related": []
+   "n_projects": 4,
+   "related": [
+    "FS-97",
+    "FS-53",
+    "FS-23",
+    "FS-20"
+   ]
   },
   "FS-87": {
    "name": "Non-standard account persona (store reviewer, shared demo, service) not modelled",
@@ -3031,12 +3063,12 @@
     "Before every store submission walk the login flow on a fresh device as a user with no SSO account and confirm the fallback path is visible without prior knowledge"
    ],
    "portable": true,
-   "count": 3,
+   "count": 5,
    "domains": {
-    "backend": 2,
-    "mobile": 1
+    "backend": 3,
+    "mobile": 2
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-88": {
@@ -3055,11 +3087,11 @@
     "Test sign-in on a build installed from the Play internal track, not only a sideloaded APK, before promoting"
    ],
    "portable": true,
-   "count": 2,
+   "count": 5,
    "domains": {
-    "mobile": 2
+    "mobile": 5
    },
-   "n_projects": 1,
+   "n_projects": 3,
    "related": []
   },
   "FS-89": {
@@ -3080,12 +3112,13 @@
     "Put a local, no-DB check over every derived artifact (pre-push or unit test) so drift fails before CI"
    ],
    "portable": true,
-   "count": 5,
+   "count": 6,
    "domains": {
     "cross-cutting": 3,
-    "backend": 2
+    "backend": 2,
+    "web-frontend": 1
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-90": {
@@ -3112,11 +3145,11 @@
     "At dispatch, have the orchestrator write every git-ignored runtime file the hooks read (e.g. a hook mode file set to unattended) into each lane worktree at creation, and assert it exists before starting the lane"
    ],
    "portable": true,
-   "count": 34,
+   "count": 49,
    "domains": {
-    "cross-cutting": 34
+    "cross-cutting": 49
    },
-   "n_projects": 6,
+   "n_projects": 10,
    "related": [
     "FS-18",
     "FS-115",
@@ -3170,11 +3203,13 @@
     "When extending a hashed model, follow the existing empty-value-drop convention and run the hash-stability regression tests"
    ],
    "portable": true,
-   "count": 4,
+   "count": 6,
    "domains": {
-    "backend": 4
+    "backend": 4,
+    "cross-cutting": 1,
+    "mobile": 1
    },
-   "n_projects": 1,
+   "n_projects": 3,
    "related": [
     "FS-18"
    ]
@@ -3198,13 +3233,16 @@
     "Assert each loaded secret's length/prefix at startup (log the length, never the value) and lint .env files for text after the value before deploying"
    ],
    "portable": true,
-   "count": 5,
+   "count": 10,
    "domains": {
-    "backend": 3,
-    "cross-cutting": 2
+    "backend": 5,
+    "cross-cutting": 5
    },
-   "n_projects": 3,
-   "related": []
+   "n_projects": 7,
+   "related": [
+    "FS-18",
+    "FS-26"
+   ]
   },
   "FS-94": {
    "name": "CI fan-out multiplies load on a shared resource the single job never stressed",
@@ -3223,11 +3261,11 @@
     "At each concurrency increase, re-run the scenario that flaked before, and prefer removing the network dependency (a host-provisioned tool) over tuning action inputs"
    ],
    "portable": true,
-   "count": 3,
+   "count": 4,
    "domains": {
-    "cross-cutting": 3
+    "cross-cutting": 4
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-95": {
@@ -3299,13 +3337,13 @@
     "After the last lane of a wave merges, re-run every touched e2e spec on the merged tree, with layout overflow assertions at the target widths (e.g. 1280), before reporting the build done"
    ],
    "portable": true,
-   "count": 11,
+   "count": 17,
    "domains": {
     "cross-cutting": 6,
     "backend": 3,
-    "web-frontend": 2
+    "web-frontend": 8
    },
-   "n_projects": 3,
+   "n_projects": 6,
    "related": [
     "FS-34",
     "FS-35",
@@ -3334,11 +3372,11 @@
     "For cross-window sync, list every piece of state the secondary window derives from the main one (auth, workspace, dependent pickers) and decide per piece when it follows (sign-in only vs every switch); e2e sign-out/sign-in in window A and assert window B"
    ],
    "portable": true,
-   "count": 13,
+   "count": 15,
    "domains": {
-    "web-frontend": 13
+    "web-frontend": 15
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-99": {
@@ -3384,13 +3422,13 @@
     "Store the base version with a draft and warn or drop it when the server version moved; key trackers by entity id so a resume event applies idempotently"
    ],
    "portable": true,
-   "count": 6,
+   "count": 9,
    "domains": {
-    "backend": 4,
+    "backend": 7,
     "cross-cutting": 1,
     "web-frontend": 1
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-101": {
@@ -3411,11 +3449,13 @@
     "Split the merge gate in two tiers: BLOCKING = typecheck, lint, repo guards, unit tests, the lane's own specs and the lane's own screens in wide specs (a few minutes); NON-BLOCKING post-merge sweep on the integration tip = every broad spec the change reaches, with an alert naming the merge on red; one full scoped run at the end. A change to generated or shared UI files must not widen the blocking tier to every screen"
    ],
    "portable": true,
-   "count": 7,
+   "count": 15,
    "domains": {
-    "cross-cutting": 7
+    "cross-cutting": 12,
+    "web-frontend": 2,
+    "backend": 1
    },
-   "n_projects": 4,
+   "n_projects": 5,
    "related": []
   },
   "FS-102": {
@@ -3516,11 +3556,11 @@
     "Run one supervision loop on a schedule (launchd/systemd or a scheduled agent) that checks every lane's state, heartbeat age and queue, instead of hand-written watchers per incident"
    ],
    "portable": true,
-   "count": 6,
+   "count": 8,
    "domains": {
-    "cross-cutting": 6
+    "cross-cutting": 8
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-106": {
@@ -3544,12 +3584,12 @@
     "After a push, read the run back: totals, executed vs skipped, evidence count, and compare them with the runner's own summary"
    ],
    "portable": true,
-   "count": 4,
+   "count": 5,
    "domains": {
     "backend": 1,
-    "cross-cutting": 3
+    "cross-cutting": 4
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-107": {
@@ -3590,11 +3630,11 @@
     "Bound the first run: dry-run count the rows it would act on, skip items older than a cutoff, and release any backlog deliberately"
    ],
    "portable": true,
-   "count": 1,
+   "count": 2,
    "domains": {
-    "backend": 1
+    "backend": 2
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-109": {
@@ -3612,11 +3652,12 @@
     "Test the resolver never arriving: kill the watcher or drop the callback, advance the clock past the deadline, and assert the state ends and liveness resumes"
    ],
    "portable": true,
-   "count": 2,
+   "count": 3,
    "domains": {
-    "backend": 2
+    "backend": 2,
+    "cross-cutting": 1
    },
-   "n_projects": 2,
+   "n_projects": 3,
    "related": []
   },
   "FS-110": {
@@ -3634,11 +3675,11 @@
     "Admit one job at a time with a cooldown about as long as a job's ramp, decide on a sampled window rather than one reading, and keep a hard cap on concurrent heavy jobs"
    ],
    "portable": true,
-   "count": 1,
+   "count": 3,
    "domains": {
-    "cross-cutting": 1
+    "cross-cutting": 3
    },
-   "n_projects": 1,
+   "n_projects": 2,
    "related": []
   },
   "FS-123": {
@@ -4127,18 +4168,105 @@
     "The tool that creates a resource owns its teardown: the lane end hook drops the slot's DBs itself and skips only a DB with an open connection; a printed hint does not count",
     "Sweep orphans at the end of every wave and before the final report: pool-style DBs that no live slot holds, with zero connections, protected names excluded; report the DB count before and after",
     "Test teardown with a fake psql, and make the test environment unable to reach the real database (an env override set for every test), because a cleanup tool tested against the live DB drops live data",
-    "Before reporting a run done, list databases, worktrees, pool state and listening ports and attach the delta to the report"
+    "Before reporting a run done, list databases, worktrees, pool state and listening ports and attach the delta to the report",
+    "Tag or isolate rows that seed and e2e fixtures insert into a shared dev database, delete them by tracked ids, and compare row counts before and after the run",
+    "When the same kind of leftover is cleaned up by hand a second time, fix the creating harness (exit-trap teardown plus a TTL reaper for crashed runs) instead of doing another one-off cleanup"
    ],
    "portable": true,
-   "count": 3,
-   "n_projects": 1,
+   "count": 15,
+   "n_projects": 4,
    "domains": {
-    "cross-cutting": 3
+    "cross-cutting": 15
    },
    "related": [
     "FS-05",
     "FS-110"
    ]
+  },
+  "FS-130": {
+   "name": "Build, test or review runs write into tracked or unignored paths",
+   "family": "integration-merge",
+   "moment": "merge",
+   "mechanism": "Test and build runs regenerate committed proof screenshots, a non-default build output directory makes the framework rewrite tracked config files (for example Next.js editing tsconfig.json and next-env.d.ts per distDir), new output or scratch directories are not gitignored, and a reviewer or fixer runs a repo-wide formatter. The working tree fills with changes nobody meant to make, so merges are blocked or the churn is swept into a commit.",
+   "trigger_signals": [
+    "a spec or capture script that writes into a tracked documentation or screenshots path",
+    "introducing a new build output directory, distDir or scratch folder inside the repo",
+    "a build with a non-default dist directory in a framework that edits tracked config files per output directory",
+    "a reviewer or fixer brief that lets it run a formatter or codemod without a path scope"
+   ],
+   "preventive_checks": [
+    "Send run outputs to gitignored directories and add the ignore glob in the same change that introduces the directory",
+    "Run git status (or git add -A -n) after every build or e2e run and restore generated tracked files before committing",
+    "Build once with the default output directory before commit and check git diff on the config files the framework rewrites",
+    "Brief reviewers and fixers to format only touched paths, and require a clean-tree check before merge"
+   ],
+   "portable": true,
+   "count": 8,
+   "domains": {
+    "cross-cutting": 7,
+    "web-frontend": 1
+   },
+   "n_projects": 3,
+   "related": [
+    "FS-05",
+    "FS-02",
+    "FS-09",
+    "FS-90"
+   ]
+  },
+  "FS-131": {
+   "name": "Home-grown orchestrator or watchdog daemons mishandle their own lifecycle and state files",
+   "family": "agent-orchestration",
+   "moment": "implement",
+   "mechanism": "Agent orchestration daemons (job runners, watchdogs, supervisors, scheduling watchers) are written for the steady state: state files are written non-atomically and read mid-write, no single-instance lock exists so a restart by relative path or a queued watcher starts a second copy or a second writer in a worktree, job lists are cached at import, by-design exits are restarted every minute, branch lookups run after a merged job's branch is deleted, agent reports are parsed by exact keywords, and state phases are not reset after a successful manual fix. Jobs stall or double-run, and alerts fire on healthy work.",
+   "trigger_signals": [
+    "writing or editing a daemon, watchdog or supervisor that reads files another process writes",
+    "restarting an orchestrator by hand or from a second supervisor",
+    "a job merges, is stopped, switches runner or has its branch deleted while the daemon keeps ticking",
+    "a parser that keys on an exact word in free-text agent output",
+    "a manual fix to a job that the daemon considers in alert"
+   ],
+   "preventive_checks": [
+    "Write state as temp file plus atomic rename (os.replace); treat an empty or partial file as unknown, never as dead",
+    "Take a single-instance lock (pidfile or flock keyed on the absolute path) in every launcher, watcher and supervisor; allow one writer per worktree",
+    "Reload job lists each tick and treat an all-jobs-finished exit as final, not a crash",
+    "Test the tick loop against merged, stopped, deleted-branch and runner-switched jobs before running it for real",
+    "Parse structured status, not prose keywords; after a manual fix reset the job phase explicitly"
+   ],
+   "portable": true,
+   "count": 12,
+   "domains": {
+    "cross-cutting": 12
+   },
+   "n_projects": 1,
+   "related": []
+  },
+  "FS-132": {
+   "name": "Parallel work plan shape: undeclared dependencies, over-splitting and serial tails",
+   "family": "agent-orchestration",
+   "moment": "dispatch",
+   "mechanism": "A build is split into parallel work streams by feature slice rather than by independent file sets and dependency order. Dependencies between streams are left undeclared or form a cycle, a stream is picked whose prerequisite is not on the base yet, one aggregate stream depends on all others and runs alone at the end, many small streams each pay a full review and merge gate, parallel creators invent conflicting shared facts, and fan-out is unbounded. Merge gates go red, streams sit in alert for hours and the wall clock is dominated by the tail.",
+   "trigger_signals": [
+    "a plan with more parallel streams than independent file sets, or a medium feature split into 6 or more streams",
+    "a stream whose specs or code need another stream's output but no dependency is declared",
+    "a design-prototype, docs or integration stream that depends on every other stream",
+    "a ticket picked for a stream whose prerequisite ticket is unmerged",
+    "several creative or design streams writing about the same shared story or facts"
+   ],
+   "preventive_checks": [
+    "Draw the stream dependency graph before launch, run a cycle check, and declare every dependency in the build file",
+    "Split only on independent file sets; prefer fewer, larger streams and cap concurrent streams",
+    "Split aggregate work so it starts early or runs alongside instead of as a serial tail",
+    "Check prerequisite tickets are on the base branch before picking a stream",
+    "Write a canonical fact sheet before fanning out creative streams and check assembly against it"
+   ],
+   "portable": true,
+   "count": 8,
+   "domains": {
+    "cross-cutting": 8
+   },
+   "n_projects": 3,
+   "related": []
   }
  },
  "tasks": {
@@ -4163,7 +4291,7 @@
    ],
    "description": "Read-side API work: list or detail serializers with per-row fields, counts/sums/rollups, dashboard metrics, new filter dimensions on a scoped list, tree/hierarchy payloads, and query-count or perf tuning of those reads.",
    "predicts": {
-    "FS-06": 27,
+    "FS-06": 31,
     "FS-07": 6,
     "FS-03": 4,
     "FS-26": 12,
@@ -4173,10 +4301,10 @@
     "FS-21": 1,
     "FS-41": 2,
     "FS-22": 1,
-    "FS-19": 1,
+    "FS-19": 2,
     "FS-16": 2,
     "FS-60": 1,
-    "FS-55": 2,
+    "FS-55": 3,
     "FS-23": 1,
     "FS-31": 1,
     "FS-63": 1,
@@ -4209,19 +4337,19 @@
     "FS-25": 5,
     "FS-32": 3,
     "FS-06": 5,
-    "FS-82": 2,
+    "FS-82": 3,
     "FS-60": 3,
     "FS-49": 7,
     "FS-54": 1,
-    "FS-07": 14,
-    "FS-26": 4,
+    "FS-07": 15,
+    "FS-26": 5,
     "FS-40": 6,
     "FS-04": 2,
     "FS-16": 1,
     "FS-03": 3,
-    "FS-22": 1,
+    "FS-22": 2,
     "FS-57": 1,
-    "FS-21": 2,
+    "FS-21": 3,
     "FS-59": 2,
     "FS-52": 1,
     "FS-47": 1,
@@ -4230,7 +4358,10 @@
     "FS-55": 2,
     "FS-15": 2,
     "FS-27": 1,
-    "FS-42": 1
+    "FS-42": 1,
+    "FS-100": 1,
+    "FS-48": 1,
+    "FS-69": 1
    }
   },
   "tenant-scoped-ids": {
@@ -4254,7 +4385,7 @@
    ],
    "description": "Any view, nested sub-route, relation/linking endpoint, move/reparent or list-of-ids write that accepts an id from the client and must resolve it inside the caller's workspace/org/location scope.",
    "predicts": {
-    "FS-16": 38,
+    "FS-16": 39,
     "FS-25": 1,
     "FS-41": 1,
     "FS-37": 1,
@@ -4263,7 +4394,9 @@
     "FS-63": 2,
     "FS-38": 4,
     "FS-07": 1,
-    "FS-03": 1
+    "FS-03": 1,
+    "FS-04": 1,
+    "FS-55": 1
    }
   },
   "permissions-auth": {
@@ -4287,18 +4420,18 @@
    ],
    "description": "Adding or narrowing a permission gate, changing a role's codename set, RLS policies, login/session/token-mint endpoints, permission-gated UI, and the tests that enforce them.",
    "predicts": {
-    "FS-37": 19,
+    "FS-37": 20,
     "FS-25": 2,
     "FS-21": 1,
     "FS-04": 5,
     "FS-26": 1,
-    "FS-23": 2,
+    "FS-23": 3,
     "FS-36": 1,
     "FS-35": 2,
     "FS-01": 1,
-    "FS-31": 3,
+    "FS-31": 4,
     "FS-19": 3,
-    "FS-07": 3,
+    "FS-07": 4,
     "FS-16": 1,
     "FS-80": 1,
     "FS-12": 1,
@@ -4308,7 +4441,13 @@
     "FS-116": 7,
     "FS-27": 1,
     "FS-112": 1,
-    "FS-18": 1
+    "FS-18": 1,
+    "FS-03": 2,
+    "FS-38": 2,
+    "FS-101": 1,
+    "FS-87": 1,
+    "FS-06": 1,
+    "FS-11": 1
    }
   },
   "untrusted-input-validation": {
@@ -4332,7 +4471,7 @@
    ],
    "description": "Serializer validators or parsers that ingest client, bot, CSV, HTML or free-form input: type guards, bounds, max_length, sanitization, date sanity checks.",
    "predicts": {
-    "FS-21": 31,
+    "FS-21": 37,
     "FS-15": 3,
     "FS-26": 6,
     "FS-03": 1,
@@ -4374,24 +4513,27 @@
    "predicts": {
     "FS-32": 3,
     "FS-06": 5,
-    "FS-42": 18,
+    "FS-42": 20,
     "FS-55": 2,
     "FS-26": 1,
-    "FS-15": 3,
+    "FS-15": 4,
     "FS-40": 1,
     "FS-37": 3,
     "FS-25": 5,
     "FS-33": 1,
-    "FS-03": 7,
+    "FS-03": 14,
     "FS-09": 2,
-    "FS-22": 2,
+    "FS-22": 3,
     "FS-27": 2,
     "FS-99": 1,
     "FS-07": 1,
     "FS-109": 1,
     "FS-02": 2,
     "FS-113": 2,
-    "FS-31": 1
+    "FS-31": 1,
+    "FS-29": 1,
+    "FS-36": 1,
+    "FS-14": 2
    }
   },
   "side-effects-async": {
@@ -4419,7 +4561,7 @@
     "FS-15": 2,
     "FS-07": 7,
     "FS-27": 2,
-    "FS-25": 5,
+    "FS-25": 6,
     "FS-40": 3,
     "FS-23": 1,
     "FS-06": 2,
@@ -4427,7 +4569,7 @@
     "FS-95": 1,
     "FS-09": 1,
     "FS-59": 2,
-    "FS-03": 1,
+    "FS-03": 2,
     "FS-18": 1,
     "FS-19": 1,
     "FS-85": 1,
@@ -4435,7 +4577,8 @@
     "FS-107": 2,
     "FS-108": 1,
     "FS-121": 1,
-    "FS-11": 1
+    "FS-11": 1,
+    "FS-100": 1
    }
   },
   "schema-model-change": {
@@ -4459,7 +4602,7 @@
    ],
    "description": "Schema-level work: new models or fields, NOT NULL/defaults on a shared DB, uniqueness constraints, soft-delete managers, cascade/restore on self-referential trees.",
    "predicts": {
-    "FS-44": 13,
+    "FS-44": 17,
     "FS-38": 13,
     "FS-40": 3,
     "FS-07": 1,
@@ -4477,14 +4620,15 @@
     "FS-84": 1,
     "FS-121": 1,
     "FS-119": 1,
-    "FS-15": 1,
+    "FS-15": 2,
     "FS-112": 3,
     "FS-123": 4,
     "FS-118": 1,
     "FS-29": 4,
     "FS-02": 1,
     "FS-19": 2,
-    "FS-42": 1
+    "FS-42": 1,
+    "FS-05": 1
    }
   },
   "state-transition-guard": {
@@ -4508,10 +4652,10 @@
    ],
    "description": "State machines and guards: allowed-transition tables, blocked/paused flags, undo/retry windows, review locks, status-gated actions spanning several enum values, concurrency locks.",
    "predicts": {
-    "FS-07": 4,
+    "FS-07": 5,
     "FS-40": 7,
     "FS-36": 2,
-    "FS-85": 9,
+    "FS-85": 11,
     "FS-62": 1,
     "FS-11": 1,
     "FS-22": 1,
@@ -4592,18 +4736,18 @@
    ],
    "description": "Scripts and data migrations that populate or transform rows: seed/demo commands, external-system imports (Jira), backfills, delete-then-recreate migrations, create-or-reuse scripts.",
    "predicts": {
-    "FS-40": 4,
+    "FS-40": 5,
     "FS-07": 8,
     "FS-03": 3,
-    "FS-15": 11,
+    "FS-15": 12,
     "FS-21": 7,
-    "FS-25": 1,
+    "FS-25": 2,
     "FS-49": 1,
     "FS-38": 1,
     "FS-44": 2,
     "FS-19": 1,
-    "FS-35": 3,
-    "FS-26": 9,
+    "FS-35": 5,
+    "FS-26": 10,
     "FS-32": 1,
     "FS-62": 1,
     "FS-52": 2,
@@ -4621,12 +4765,14 @@
     "FS-42": 3,
     "FS-31": 2,
     "FS-51": 2,
-    "FS-09": 1,
+    "FS-09": 2,
     "FS-112": 2,
     "FS-121": 1,
     "FS-27": 1,
     "FS-119": 1,
-    "FS-14": 1
+    "FS-14": 1,
+    "FS-108": 1,
+    "FS-36": 1
    }
   },
   "ledger-posting": {
@@ -4728,7 +4874,7 @@
    ],
    "description": "Operating on real data: one-off cleanup or bulk delete scripts, balance-sheet reconcile and day rebuilds, drift/violation scanners, audit reports over many locations, manage.py against prod.",
    "predicts": {
-    "FS-36": 2,
+    "FS-36": 3,
     "FS-65": 2,
     "FS-09": 7,
     "FS-59": 2,
@@ -4737,7 +4883,7 @@
     "FS-14": 10,
     "FS-50": 16,
     "FS-57": 5,
-    "FS-03": 4,
+    "FS-03": 5,
     "FS-64": 2,
     "FS-27": 2,
     "FS-11": 3,
@@ -4746,7 +4892,7 @@
     "FS-26": 5,
     "FS-49": 1,
     "FS-53": 3,
-    "FS-55": 6,
+    "FS-55": 7,
     "FS-54": 2,
     "FS-51": 3,
     "FS-48": 2,
@@ -4758,9 +4904,11 @@
     "FS-29": 13,
     "FS-123": 15,
     "FS-112": 5,
-    "FS-42": 5,
+    "FS-42": 6,
     "FS-120": 1,
-    "FS-99": 1
+    "FS-99": 1,
+    "FS-66": 5,
+    "FS-05": 1
    }
   },
   "llm-extraction-pipeline": {
@@ -4788,7 +4936,7 @@
     "FS-58": 1,
     "FS-25": 2,
     "FS-96": 1,
-    "FS-15": 1,
+    "FS-15": 2,
     "FS-26": 1,
     "FS-55": 1,
     "FS-11": 1,
@@ -4821,7 +4969,7 @@
    "description": "Client state plumbing in React: useState seeded from async data, useEffect resets, refs and one-shot flags, URL query-state patches, module-level external stores, selection registries.",
    "predicts": {
     "FS-03": 2,
-    "FS-01": 26,
+    "FS-01": 28,
     "FS-22": 2,
     "FS-07": 1,
     "FS-13": 1,
@@ -4830,7 +4978,11 @@
     "FS-32": 1,
     "FS-62": 1,
     "FS-100": 1,
-    "FS-103": 1
+    "FS-103": 1,
+    "FS-40": 1,
+    "FS-10": 1,
+    "FS-68": 1,
+    "FS-26": 2
    }
   },
   "fe-rtk-query": {
@@ -4854,18 +5006,19 @@
    "description": "Frontend data layer: injectEndpoints, tag wiring and invalidation, paginated-envelope transforms, query-arg key names, data vs currentData on arg changes, mutation error toasts.",
    "predicts": {
     "FS-25": 10,
-    "FS-15": 1,
+    "FS-15": 2,
     "FS-27": 2,
     "FS-03": 2,
-    "FS-31": 15,
-    "FS-01": 10,
+    "FS-31": 17,
+    "FS-01": 11,
     "FS-23": 4,
-    "FS-19": 1,
+    "FS-19": 2,
     "FS-22": 4,
     "FS-10": 2,
     "FS-41": 1,
     "FS-07": 2,
-    "FS-32": 2
+    "FS-32": 2,
+    "FS-09": 1
    }
   },
   "fe-list-page": {
@@ -4895,16 +5048,17 @@
     "FS-26": 3,
     "FS-19": 1,
     "FS-23": 1,
-    "FS-11": 1,
-    "FS-06": 2,
+    "FS-11": 2,
+    "FS-06": 3,
     "FS-07": 1,
-    "FS-85": 1,
+    "FS-85": 2,
     "FS-04": 2,
-    "FS-27": 1,
+    "FS-27": 2,
     "FS-01": 1,
     "FS-103": 1,
     "FS-68": 1,
-    "FS-25": 1
+    "FS-25": 1,
+    "FS-101": 1
    }
   },
   "fe-interactive-component": {
@@ -4929,24 +5083,25 @@
    "description": "Interactive UI: overlays and focus management, pickers/multi-selects, form inputs, drag-and-drop, clickable SVG/chart/timeline elements, keyboard activation and accessibility.",
    "predicts": {
     "FS-37": 1,
-    "FS-10": 44,
+    "FS-10": 55,
     "FS-13": 8,
-    "FS-03": 3,
-    "FS-01": 8,
+    "FS-03": 4,
+    "FS-01": 9,
     "FS-25": 1,
-    "FS-26": 6,
-    "FS-27": 8,
-    "FS-36": 3,
+    "FS-26": 7,
+    "FS-27": 10,
+    "FS-36": 4,
     "FS-22": 4,
-    "FS-15": 4,
-    "FS-04": 1,
+    "FS-15": 6,
+    "FS-04": 3,
     "FS-07": 1,
     "FS-08": 2,
-    "FS-11": 2,
-    "FS-85": 2,
+    "FS-11": 4,
+    "FS-85": 3,
     "FS-19": 2,
     "FS-23": 2,
-    "FS-53": 1
+    "FS-53": 1,
+    "FS-34": 1
    }
   },
   "fe-styling-layout": {
@@ -4970,18 +5125,21 @@
    ],
    "description": "Visual work: CSS cascade and shared classes, dark-mode tokens, overlays' stacking, master-detail layouts, hand-rolled CSS geometry, print/PDF layouts, number/date display formatting.",
    "predicts": {
-    "FS-27": 2,
-    "FS-13": 34,
-    "FS-10": 4,
-    "FS-83": 7,
-    "FS-86": 4,
-    "FS-04": 1,
-    "FS-11": 2,
+    "FS-27": 3,
+    "FS-13": 44,
+    "FS-10": 5,
+    "FS-83": 12,
+    "FS-86": 14,
+    "FS-04": 2,
+    "FS-11": 3,
     "FS-07": 1,
     "FS-53": 1,
     "FS-06": 1,
     "FS-85": 1,
-    "FS-09": 1
+    "FS-09": 1,
+    "FS-19": 1,
+    "FS-62": 3,
+    "FS-36": 1
    }
   },
   "fe-routing-navigation": {
@@ -5008,13 +5166,14 @@
     "FS-04": 1,
     "FS-09": 1,
     "FS-51": 2,
-    "FS-22": 2,
+    "FS-22": 3,
     "FS-03": 2,
     "FS-11": 1,
     "FS-10": 2,
     "FS-77": 1,
     "FS-01": 2,
-    "FS-85": 1
+    "FS-85": 1,
+    "FS-15": 1
    }
   },
   "desktop-electron": {
@@ -5049,7 +5208,7 @@
     "FS-42": 1,
     "FS-21": 1,
     "FS-03": 1,
-    "FS-98": 13
+    "FS-98": 15
    }
   },
   "mobile-screen": {
@@ -5073,21 +5232,24 @@
    ],
    "description": "React Native screen work: flex sizing, keyboard avoidance, tab-bar and safe-area clearance, focus-advance chains, loading states on slow taps, retry cards, boot gates, feed ordering, and localized/RTL/Arabic rendering (digits, lineHeight, mirroring).",
    "predicts": {
-    "FS-85": 1,
-    "FS-10": 2,
+    "FS-85": 2,
+    "FS-10": 3,
     "FS-68": 6,
-    "FS-74": 3,
-    "FS-72": 6,
-    "FS-36": 1,
+    "FS-74": 4,
+    "FS-72": 7,
+    "FS-36": 3,
     "FS-03": 1,
     "FS-25": 1,
     "FS-78": 3,
-    "FS-13": 3,
-    "FS-77": 2,
+    "FS-13": 4,
+    "FS-77": 4,
     "FS-14": 1,
-    "FS-70": 2,
-    "FS-26": 1,
-    "FS-08": 1
+    "FS-70": 3,
+    "FS-26": 4,
+    "FS-08": 1,
+    "FS-01": 1,
+    "FS-27": 1,
+    "FS-07": 2
    }
   },
   "mobile-offline-sync": {
@@ -5109,9 +5271,10 @@
    ],
    "description": "Offline-first plumbing: reachability signals, offline banners, pull/prune guards, local SQLite schema versioning across branches.",
    "predicts": {
-    "FS-79": 4,
+    "FS-79": 5,
     "FS-39": 1,
-    "FS-26": 1
+    "FS-26": 1,
+    "FS-35": 1
    }
   },
   "mobile-native-build": {
@@ -5134,12 +5297,14 @@
    ],
    "description": "Local native builds: expo prebuild, pod install, Gradle/Xcode builds, cache wipes, SDK env preflight, disk headroom, regenerating native projects after asset/config changes.",
    "predicts": {
-    "FS-73": 5,
+    "FS-73": 8,
     "FS-05": 1,
-    "FS-75": 3,
+    "FS-75": 5,
     "FS-76": 1,
     "FS-55": 1,
-    "FS-09": 1
+    "FS-09": 2,
+    "FS-71": 1,
+    "FS-45": 2
    }
   },
   "mobile-store-release": {
@@ -5163,19 +5328,26 @@
    ],
    "description": "Anything that goes through App Store Connect / Play Console: store uploads and release scripts, build numbers, signing keys and OAuth SHA-1s, listing assets and privacy labels, offer-code/promo redemption and sandbox vs production purchases.",
    "predicts": {
-    "FS-88": 2,
-    "FS-76": 3,
-    "FS-71": 5,
-    "FS-11": 1,
-    "FS-53": 2,
-    "FS-42": 4,
-    "FS-69": 6,
+    "FS-88": 5,
+    "FS-76": 6,
+    "FS-71": 17,
+    "FS-11": 3,
+    "FS-53": 5,
+    "FS-42": 8,
+    "FS-69": 11,
     "FS-18": 2,
     "FS-27": 1,
     "FS-45": 2,
     "FS-77": 1,
     "FS-75": 1,
-    "FS-87": 1
+    "FS-87": 2,
+    "FS-90": 1,
+    "FS-92": 1,
+    "FS-73": 1,
+    "FS-67": 1,
+    "FS-80": 1,
+    "FS-03": 1,
+    "FS-24": 1
    }
   },
   "mobile-device-verify": {
@@ -5197,11 +5369,17 @@
    ],
    "description": "Checking a mobile fix: simulator vs real device, both OSes, cold vs warm deep links, Metro fast-refresh staleness, simulator keyboard settings.",
    "predicts": {
-    "FS-70": 4,
-    "FS-67": 7,
+    "FS-70": 5,
+    "FS-67": 9,
     "FS-76": 1,
     "FS-13": 1,
-    "FS-09": 1
+    "FS-09": 1,
+    "FS-73": 1,
+    "FS-14": 1,
+    "FS-08": 1,
+    "FS-30": 1,
+    "FS-03": 3,
+    "FS-31": 1
    }
   },
   "full-stack-contract": {
@@ -5225,20 +5403,20 @@
    ],
    "description": "Cross-tier work where producer and consumer must agree: payload field names, list filter params, response shapes, duplicated business rules, UI built for backend capability (or vice versa), markup through sanitizers.",
    "predicts": {
-    "FS-15": 25,
+    "FS-15": 28,
     "FS-22": 5,
-    "FS-19": 7,
+    "FS-19": 8,
     "FS-03": 3,
     "FS-51": 4,
     "FS-11": 2,
     "FS-33": 1,
     "FS-68": 1,
     "FS-26": 1,
-    "FS-23": 1,
+    "FS-23": 2,
     "FS-07": 2,
     "FS-112": 1,
     "FS-120": 1,
-    "FS-36": 1,
+    "FS-36": 2,
     "FS-27": 1,
     "FS-119": 1,
     "FS-123": 1
@@ -5264,17 +5442,19 @@
    ],
    "description": "Changes to something many callers depend on: renaming exports, redesigning a shared component's DOM, adding required fields to shared types, copy/format swaps, extracting modules - and the tests/drivers/mocks that assert the old shape.",
    "predicts": {
-    "FS-19": 18,
-    "FS-23": 14,
+    "FS-19": 20,
+    "FS-23": 17,
     "FS-27": 4,
     "FS-07": 4,
     "FS-09": 2,
-    "FS-11": 3,
+    "FS-11": 4,
     "FS-14": 1,
     "FS-03": 3,
     "FS-13": 1,
     "FS-117": 7,
-    "FS-119": 2
+    "FS-119": 2,
+    "FS-97": 3,
+    "FS-15": 1
    }
   },
   "write-e2e-spec": {
@@ -5297,19 +5477,19 @@
    ],
    "description": "Browser test authoring: locators and testids, driver classes, persistence assertions, stubbed responses and timing, seeded data dependencies, proof screenshots.",
    "predicts": {
-    "FS-08": 40,
-    "FS-34": 31,
+    "FS-08": 43,
+    "FS-34": 41,
     "FS-14": 1,
     "FS-26": 2,
-    "FS-35": 22,
+    "FS-35": 26,
     "FS-27": 2,
-    "FS-03": 13,
-    "FS-09": 11,
-    "FS-04": 20,
-    "FS-23": 9,
+    "FS-03": 16,
+    "FS-09": 13,
+    "FS-04": 23,
+    "FS-23": 10,
     "FS-29": 1,
-    "FS-33": 4,
-    "FS-19": 6,
+    "FS-33": 7,
+    "FS-19": 17,
     "FS-02": 3,
     "FS-15": 1,
     "FS-05": 3,
@@ -5319,8 +5499,14 @@
     "FS-11": 1,
     "FS-90": 1,
     "FS-55": 1,
-    "FS-97": 1,
-    "FS-07": 3
+    "FS-97": 2,
+    "FS-07": 3,
+    "FS-39": 1,
+    "FS-13": 1,
+    "FS-81": 1,
+    "FS-53": 4,
+    "FS-130": 1,
+    "FS-124": 1
    }
   },
   "write-unit-tests": {
@@ -5344,13 +5530,13 @@
    "description": "Backend and FE unit/integration tests: fixtures that reach the branch under test, independent expected values, mocks that match the real call, suite isolation, benchmark cases.",
    "predicts": {
     "FS-06": 4,
-    "FS-04": 37,
-    "FS-34": 11,
+    "FS-04": 43,
+    "FS-34": 13,
     "FS-33": 19,
-    "FS-15": 2,
+    "FS-15": 3,
     "FS-29": 1,
-    "FS-03": 2,
-    "FS-19": 5,
+    "FS-03": 5,
+    "FS-19": 8,
     "FS-08": 4,
     "FS-59": 1,
     "FS-68": 1,
@@ -5372,7 +5558,10 @@
     "FS-90": 2,
     "FS-123": 1,
     "FS-118": 1,
-    "FS-99": 2
+    "FS-99": 2,
+    "FS-23": 1,
+    "FS-11": 1,
+    "FS-22": 1
    }
   },
   "run-local-verification": {
@@ -5396,15 +5585,15 @@
    ],
    "description": "Standing up or reusing a local environment for verification: dev servers and autoreload, shared ports/DBs between sessions, health checks, host/IPv6/CORS bindings, test DB lifecycle.",
    "predicts": {
-    "FS-05": 33,
+    "FS-05": 38,
     "FS-18": 8,
-    "FS-02": 34,
-    "FS-29": 8,
-    "FS-20": 2,
+    "FS-02": 38,
+    "FS-29": 9,
+    "FS-20": 3,
     "FS-35": 5,
-    "FS-81": 4,
+    "FS-81": 10,
     "FS-31": 2,
-    "FS-34": 4,
+    "FS-34": 5,
     "FS-14": 3,
     "FS-45": 8,
     "FS-09": 2,
@@ -5418,8 +5607,10 @@
     "FS-19": 2,
     "FS-101": 1,
     "FS-102": 2,
-    "FS-90": 6,
-    "FS-25": 3
+    "FS-90": 16,
+    "FS-25": 3,
+    "FS-106": 1,
+    "FS-124": 6
    }
   },
   "triage-failure": {
@@ -5442,7 +5633,7 @@
    ],
    "description": "Diagnosing: attributing red tests to the diff vs a pre-existing baseline, confirming root causes with direct evidence, reproducing reported bugs.",
    "predicts": {
-    "FS-14": 45,
+    "FS-14": 54,
     "FS-09": 3,
     "FS-49": 1,
     "FS-34": 5,
@@ -5456,7 +5647,10 @@
     "FS-29": 1,
     "FS-65": 1,
     "FS-55": 1,
-    "FS-19": 1
+    "FS-19": 1,
+    "FS-36": 1,
+    "FS-03": 1,
+    "FS-90": 1
    }
   },
   "start-work-branch": {
@@ -5480,14 +5674,18 @@
    "description": "The opening move of a task: choosing an isolated worktree vs the shared checkout, syncing with the latest base, checking whether the work already exists elsewhere, provisioning deps in a fresh worktree.",
    "predicts": {
     "FS-30": 13,
-    "FS-20": 15,
+    "FS-20": 18,
     "FS-02": 6,
     "FS-90": 4,
     "FS-05": 1,
     "FS-71": 1,
     "FS-25": 1,
     "FS-46": 2,
-    "FS-114": 11
+    "FS-114": 11,
+    "FS-14": 1,
+    "FS-36": 1,
+    "FS-124": 2,
+    "FS-130": 1
    }
   },
   "dispatch-parallel-agents": {
@@ -5509,8 +5707,8 @@
    ],
    "description": "Orchestration: fanning work out to agents/worktrees, allocating shared ids and files, pinning base SHAs, liveness checks on background agents, resuming vs re-dispatching, cleanup.",
    "predicts": {
-    "FS-39": 20,
-    "FS-45": 31,
+    "FS-39": 21,
+    "FS-45": 34,
     "FS-05": 15,
     "FS-20": 3,
     "FS-30": 5,
@@ -5534,7 +5732,10 @@
     "FS-126": 1,
     "FS-127": 1,
     "FS-128": 1,
-    "FS-129": 1
+    "FS-129": 1,
+    "FS-03": 1,
+    "FS-132": 2,
+    "FS-131": 1
    }
   },
   "commit-push": {
@@ -5559,14 +5760,15 @@
    "predicts": {
     "FS-20": 10,
     "FS-24": 7,
-    "FS-09": 3,
+    "FS-09": 4,
     "FS-18": 6,
-    "FS-90": 13,
+    "FS-90": 14,
     "FS-14": 1,
     "FS-64": 1,
     "FS-112": 1,
     "FS-114": 2,
-    "FS-62": 1
+    "FS-62": 1,
+    "FS-130": 3
    }
   },
   "merge-promote-branch": {
@@ -5589,16 +5791,21 @@
    ],
    "description": "Moving work between branches: merging or rebasing onto a moved base, promotion hops (feature to dev/test/staging/main), migration-graph collisions, phantom conflicts, reverts and cherry-picks on shared branches.",
    "predicts": {
-    "FS-39": 10,
-    "FS-30": 14,
-    "FS-09": 4,
-    "FS-20": 2,
+    "FS-39": 17,
+    "FS-30": 17,
+    "FS-09": 5,
+    "FS-20": 3,
     "FS-53": 7,
-    "FS-24": 2,
+    "FS-24": 4,
     "FS-46": 26,
     "FS-97": 9,
     "FS-07": 1,
-    "FS-18": 1
+    "FS-18": 1,
+    "FS-04": 1,
+    "FS-101": 2,
+    "FS-44": 1,
+    "FS-03": 1,
+    "FS-19": 1
    }
   },
   "deploy-release": {
@@ -5622,25 +5829,31 @@
    "description": "Running or changing a deploy: deploy scripts and CI deploy workflows, where the build happens, what the pipeline carries, which checkout it deploys from, and checking the environment actually serves the change.",
    "predicts": {
     "FS-18": 5,
-    "FS-12": 29,
-    "FS-24": 5,
-    "FS-09": 4,
-    "FS-66": 1,
+    "FS-12": 34,
+    "FS-24": 6,
+    "FS-09": 16,
+    "FS-66": 7,
     "FS-14": 2,
     "FS-25": 1,
-    "FS-29": 3,
+    "FS-29": 9,
     "FS-71": 1,
     "FS-23": 1,
     "FS-73": 1,
     "FS-45": 1,
-    "FS-65": 4,
+    "FS-65": 5,
     "FS-05": 1,
     "FS-44": 1,
     "FS-104": 1,
     "FS-62": 1,
     "FS-115": 1,
-    "FS-42": 1,
-    "FS-02": 1
+    "FS-42": 2,
+    "FS-02": 1,
+    "FS-36": 2,
+    "FS-84": 1,
+    "FS-53": 1,
+    "FS-03": 1,
+    "FS-30": 1,
+    "FS-130": 1
    }
   },
   "env-server-config": {
@@ -5664,18 +5877,18 @@
    ],
    "description": "Configuring where code runs: settings that read env/.env files or secret stores, host-dependent URLs and addresses, live service config (Postgres, nginx, systemd), containers/clusters, SSH sessions and cloud CLI credentials on remote boxes.",
    "predicts": {
-    "FS-29": 17,
+    "FS-29": 18,
     "FS-12": 20,
-    "FS-93": 4,
-    "FS-66": 12,
-    "FS-61": 10,
-    "FS-65": 4,
+    "FS-93": 9,
+    "FS-66": 13,
+    "FS-61": 11,
+    "FS-65": 8,
     "FS-42": 9,
     "FS-51": 1,
     "FS-27": 5,
     "FS-14": 2,
     "FS-06": 1,
-    "FS-03": 1,
+    "FS-03": 3,
     "FS-21": 2,
     "FS-80": 1,
     "FS-25": 2,
@@ -5684,13 +5897,15 @@
     "FS-05": 1,
     "FS-102": 2,
     "FS-07": 3,
-    "FS-18": 1,
+    "FS-18": 4,
     "FS-26": 1,
     "FS-113": 8,
     "FS-118": 5,
     "FS-62": 1,
     "FS-116": 3,
-    "FS-09": 1
+    "FS-09": 1,
+    "FS-100": 1,
+    "FS-22": 1
    }
   },
   "ci-pipeline": {
@@ -5713,9 +5928,9 @@
    ],
    "description": "CI configuration: what jobs actually run, sharding and result aggregation, pipefail, queued pipelines, schema/cache snapshots, secret scanning, typecheck coverage.",
    "predicts": {
-    "FS-09": 13,
+    "FS-09": 18,
     "FS-18": 1,
-    "FS-92": 2,
+    "FS-92": 3,
     "FS-53": 1,
     "FS-12": 1,
     "FS-31": 3,
@@ -5724,11 +5939,20 @@
     "FS-89": 1,
     "FS-42": 1,
     "FS-27": 1,
-    "FS-94": 1,
+    "FS-94": 2,
     "FS-25": 1,
     "FS-29": 2,
-    "FS-30": 1,
-    "FS-35": 1
+    "FS-30": 2,
+    "FS-35": 1,
+    "FS-23": 1,
+    "FS-04": 1,
+    "FS-90": 1,
+    "FS-05": 1,
+    "FS-101": 1,
+    "FS-97": 1,
+    "FS-84": 1,
+    "FS-124": 1,
+    "FS-132": 1
    }
   },
   "shell-scripting": {
@@ -5752,11 +5976,11 @@
    ],
    "description": "Shell mechanics: exit codes through pipes, pkill/pgrep self-matches, cwd and relative paths, quoting and word-splitting, bash versions, inline code in commands, gitignore/pathspec semantics.",
    "predicts": {
-    "FS-18": 81,
+    "FS-18": 98,
     "FS-20": 1,
     "FS-06": 3,
-    "FS-29": 6,
-    "FS-05": 3,
+    "FS-29": 7,
+    "FS-05": 6,
     "FS-74": 1,
     "FS-07": 1,
     "FS-63": 2,
@@ -5764,7 +5988,7 @@
     "FS-84": 1,
     "FS-27": 1,
     "FS-03": 5,
-    "FS-09": 2,
+    "FS-09": 3,
     "FS-123": 1,
     "FS-45": 1
    }
@@ -5791,18 +6015,20 @@
    "description": "Closing a task and anything that asserts facts: done/deployed reports, TDD evidence, build checks before claiming green, reference docs and commit prose that cite other artifacts, follow-ups for held-back fixes.",
    "predicts": {
     "FS-03": 1,
-    "FS-24": 9,
-    "FS-09": 11,
+    "FS-24": 10,
+    "FS-09": 12,
     "FS-91": 8,
     "FS-89": 1,
     "FS-53": 2,
     "FS-11": 7,
-    "FS-14": 3,
+    "FS-14": 4,
     "FS-04": 2,
-    "FS-18": 1,
+    "FS-18": 4,
     "FS-45": 1,
     "FS-55": 2,
-    "FS-123": 1
+    "FS-123": 1,
+    "FS-36": 1,
+    "FS-22": 1
    }
   },
   "plan-scope": {
@@ -5825,8 +6051,8 @@
    ],
    "description": "Before building: enumerating the full scope, resolving ambiguous terms or targets by asking, matching a mockup/reference product, modelling unusual personas (review/demo accounts).",
    "predicts": {
-    "FS-36": 16,
-    "FS-11": 23,
+    "FS-36": 18,
+    "FS-11": 29,
     "FS-07": 1,
     "FS-87": 2,
     "FS-27": 9,
@@ -5837,7 +6063,9 @@
     "FS-102": 2,
     "FS-112": 15,
     "FS-30": 1,
-    "FS-63": 1
+    "FS-63": 3,
+    "FS-13": 2,
+    "FS-132": 1
    }
   },
   "tooling-dependency": {
@@ -5860,19 +6088,19 @@
    "description": "Toolchain changes: adding/removing packages and transitive deps, major tool bumps, git/agent hooks, interpreter pinning, shared memory/config files, heavy local tooling jobs.",
    "predicts": {
     "FS-21": 1,
-    "FS-05": 1,
+    "FS-05": 2,
     "FS-90": 5,
     "FS-12": 1,
-    "FS-02": 4,
-    "FS-20": 1,
-    "FS-84": 26,
+    "FS-02": 7,
+    "FS-20": 2,
+    "FS-84": 31,
     "FS-29": 11,
     "FS-36": 1,
     "FS-100": 1,
     "FS-03": 2,
     "FS-14": 1,
     "FS-27": 2,
-    "FS-23": 1,
+    "FS-23": 2,
     "FS-53": 1,
     "FS-66": 1
    }
@@ -5948,32 +6176,45 @@
    ],
    "description": "Autonomous multi-bot delivery: implementer, reviewer and QA bots woken per ticket, parallel PRs merged into a shared dev/integration branch, overnight unattended runs, wake delivery, result callbacks, lane prompts, supervision and recovery.",
    "predicts": {
-    "FS-105": 6,
+    "FS-105": 8,
     "FS-63": 1,
     "FS-25": 1,
     "FS-27": 1,
-    "FS-101": 3,
+    "FS-101": 6,
     "FS-93": 1,
     "FS-19": 1,
-    "FS-45": 2,
-    "FS-03": 3,
+    "FS-45": 7,
+    "FS-03": 4,
     "FS-36": 1,
-    "FS-55": 1,
+    "FS-55": 3,
     "FS-85": 1,
     "FS-38": 1,
     "FS-20": 1,
     "FS-42": 1,
     "FS-07": 1,
     "FS-29": 1,
-    "FS-18": 1,
+    "FS-18": 3,
     "FS-111": 1,
-    "FS-90": 1,
+    "FS-90": 2,
     "FS-125": 1,
     "FS-126": 1,
     "FS-127": 1,
     "FS-128": 1,
     "FS-129": 1,
-    "FS-39": 1
+    "FS-39": 4,
+    "FS-110": 2,
+    "FS-05": 2,
+    "FS-11": 1,
+    "FS-89": 1,
+    "FS-97": 1,
+    "FS-64": 1,
+    "FS-23": 1,
+    "FS-109": 1,
+    "FS-53": 1,
+    "FS-124": 2,
+    "FS-131": 11,
+    "FS-130": 2,
+    "FS-132": 4
    }
   },
   "test-result-reporting": {
