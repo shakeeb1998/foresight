@@ -27,19 +27,14 @@
     "Keep column defs and cell renderers stable (volatile values via table meta/refs) and lift dialog open state above data-conditional branches; test by opening the overlay, triggering the data change, and asserting it stays open"
    ],
    "portable": true,
-   "count": 60,
+   "count": 5,
    "domains": {
-    "web-frontend": 53,
-    "cross-cutting": 2,
-    "backend": 4,
-    "mobile": 1
+    "mobile": 1,
+    "web-frontend": 4
    },
-   "n_projects": 4,
+   "n_projects": 1,
    "related": [
-    "FS-31",
-    "FS-40",
-    "FS-23",
-    "FS-10"
+    "FS-13"
    ]
   },
   "FS-02": {
@@ -66,18 +61,16 @@
     "Launch servers from the worktree cwd and assert `python -c 'import pkg; print(pkg.__file__)'` points into it"
    ],
    "portable": true,
-   "count": 55,
+   "count": 7,
    "domains": {
-    "cross-cutting": 52,
-    "web-frontend": 2,
+    "cross-cutting": 5,
+    "web-frontend": 1,
     "backend": 1
    },
-   "n_projects": 3,
+   "n_projects": 2,
    "related": [
-    "FS-08",
-    "FS-31",
-    "FS-44",
-    "FS-06"
+    "L-run-dirties-tracked-tree",
+    "FS-90"
    ]
   },
   "FS-03": {
@@ -111,19 +104,19 @@
     "Treat plan code as a draft: grep each cited hook, type and API in the real codebase, run the RED test first, and apply the repo's size, tenancy and lock-order rules before pasting"
    ],
    "portable": true,
-   "count": 95,
+   "count": 29,
    "domains": {
-    "backend": 43,
-    "cross-cutting": 30,
-    "web-frontend": 17,
-    "mobile": 5
+    "web-frontend": 6,
+    "backend": 14,
+    "cross-cutting": 6,
+    "mobile": 3
    },
-   "n_projects": 6,
+   "n_projects": 4,
    "related": [
     "FS-86",
-    "FS-62",
-    "FS-15",
-    "FS-07"
+    "FS-97",
+    "FS-30",
+    "FS-04"
    ]
   },
   "FS-04": {
@@ -164,18 +157,18 @@
     "Assert every copy of a duplicated rule (or derive one from the other) and mutation-probe by rewording each copy"
    ],
    "portable": true,
-   "count": 84,
+   "count": 15,
    "domains": {
-    "cross-cutting": 46,
-    "backend": 23,
-    "web-frontend": 15
+    "cross-cutting": 4,
+    "web-frontend": 8,
+    "backend": 3
    },
-   "n_projects": 7,
+   "n_projects": 3,
    "related": [
-    "FS-54",
-    "FS-01",
-    "FS-07",
-    "FS-40"
+    "FS-97",
+    "FS-24",
+    "FS-86",
+    "FS-03"
    ]
   },
   "FS-05": {
@@ -216,18 +209,15 @@
     "Enforce per-lane worker caps in the launcher's environment or wrapper (PYTEST_ADDOPTS with -n, a Playwright workers variable), not only as brief text, and refuse runs that exceed them"
    ],
    "portable": true,
-   "count": 66,
+   "count": 7,
    "domains": {
-    "cross-cutting": 63,
-    "mobile": 1,
+    "cross-cutting": 5,
     "backend": 2
    },
-   "n_projects": 5,
+   "n_projects": 3,
    "related": [
-    "FS-44",
-    "FS-97",
-    "FS-01",
-    "FS-10"
+    "L-run-dirties-tracked-tree",
+    "FS-09"
    ]
   },
   "FS-06": {
@@ -259,18 +249,16 @@
     "Run EXPLAIN / explain() on the real table and check join strategy, partition pruning and shard fan-out before claiming the job scales"
    ],
    "portable": true,
-   "count": 58,
+   "count": 6,
    "domains": {
-    "backend": 50,
-    "cross-cutting": 4,
-    "web-frontend": 4
+    "backend": 5,
+    "web-frontend": 1
    },
-   "n_projects": 3,
+   "n_projects": 2,
    "related": [
-    "FS-44",
-    "FS-64",
-    "FS-59",
-    "FS-57"
+    "FS-10",
+    "FS-13",
+    "FS-11"
    ]
   },
   "FS-07": {
@@ -307,19 +295,17 @@
     "Grep every writer of the artifact and every argv builder, route them through the one function that applies the scrub or profile, and test each launcher's output"
    ],
    "portable": true,
-   "count": 76,
+   "count": 5,
    "domains": {
-    "backend": 58,
-    "web-frontend": 11,
-    "mobile": 3,
-    "cross-cutting": 4
+    "backend": 3,
+    "mobile": 2
    },
-   "n_projects": 6,
+   "n_projects": 4,
    "related": [
-    "FS-102",
-    "FS-40",
-    "FS-38",
-    "FS-26"
+    "FS-26",
+    "FS-34",
+    "FS-11",
+    "FS-03"
    ]
   },
   "FS-08": {
@@ -354,18 +340,15 @@
     "Wait for the new entity's identity marker (its id or tag) before acting, and scope locators to a container keyed by that id"
    ],
    "portable": true,
-   "count": 51,
+   "count": 4,
    "domains": {
-    "cross-cutting": 36,
-    "web-frontend": 12,
-    "mobile": 3
+    "web-frontend": 3,
+    "mobile": 1
    },
-   "n_projects": 5,
+   "n_projects": 3,
    "related": [
-    "FS-68",
-    "FS-02",
-    "FS-10",
-    "FS-13"
+    "L-deploy-script-gate-unreliable",
+    "FS-14"
    ]
   },
   "FS-09": {
@@ -405,19 +388,18 @@
     "Run it once against one real input (or a local build) before handing it over; read-only review is not a green signal"
    ],
    "portable": true,
-   "count": 78,
+   "count": 16,
    "domains": {
-    "cross-cutting": 60,
-    "backend": 8,
-    "web-frontend": 7,
-    "mobile": 3
+    "cross-cutting": 10,
+    "web-frontend": 5,
+    "mobile": 1
    },
-   "n_projects": 5,
+   "n_projects": 3,
    "related": [
-    "FS-34",
-    "FS-102",
-    "FS-07",
-    "FS-19"
+    "FS-05",
+    "FS-42",
+    "FS-39",
+    "L-run-dirties-tracked-tree"
    ]
   },
   "FS-10": {
@@ -452,18 +434,17 @@
     "After a mutation removes the focused row, move focus to an element in the post-refetch list, and don't add aria-label on top of a self-labelling control"
    ],
    "portable": true,
-   "count": 71,
+   "count": 14,
    "domains": {
-    "cross-cutting": 1,
-    "web-frontend": 67,
-    "mobile": 3
+    "mobile": 1,
+    "web-frontend": 13
    },
-   "n_projects": 6,
+   "n_projects": 4,
    "related": [
+    "FS-06",
     "FS-13",
-    "FS-01",
-    "FS-22",
-    "FS-08"
+    "FS-26",
+    "FS-34"
    ]
   },
   "FS-11": {
@@ -488,19 +469,19 @@
     "Enumerate every asset slot the store console exposes and every static image a template references, check each against the new brand, and bump cache-busters on swapped assets"
    ],
    "portable": true,
-   "count": 61,
+   "count": 16,
    "domains": {
-    "cross-cutting": 24,
-    "web-frontend": 26,
-    "backend": 7,
-    "mobile": 4
+    "web-frontend": 10,
+    "backend": 2,
+    "cross-cutting": 2,
+    "mobile": 2
    },
-   "n_projects": 5,
+   "n_projects": 4,
    "related": [
-    "FS-01",
-    "FS-13",
-    "FS-44",
-    "FS-62"
+    "FS-35",
+    "FS-06",
+    "FS-53",
+    "FS-19"
    ]
   },
   "FS-12": {
@@ -539,18 +520,13 @@
     "Before wiring periodic work, read which scheduler the target hosts actually run (systemctl list-timers, the deploy's unit files) and register the job there; a test or deploy check asserts that scheduler invokes the entrypoint"
    ],
    "portable": true,
-   "count": 54,
+   "count": 5,
    "domains": {
-    "cross-cutting": 42,
-    "backend": 12
+    "cross-cutting": 4,
+    "backend": 1
    },
-   "n_projects": 7,
-   "related": [
-    "FS-93",
-    "FS-61",
-    "FS-18",
-    "FS-29"
-   ]
+   "n_projects": 2,
+   "related": []
   },
   "FS-13": {
    "name": "Styling correct only in the context that was eyeballed",
@@ -584,17 +560,17 @@
     "Run the sweep again on the merged tree against production-like data before calling it done; a lane-only pass is not evidence for data-only controls"
    ],
    "portable": true,
-   "count": 63,
+   "count": 14,
    "domains": {
-    "web-frontend": 57,
-    "mobile": 6
+    "web-frontend": 13,
+    "mobile": 1
    },
-   "n_projects": 4,
+   "n_projects": 3,
    "related": [
-    "FS-79",
+    "FS-06",
+    "FS-01",
     "FS-10",
-    "FS-70",
-    "FS-11"
+    "FS-35"
    ]
   },
   "FS-14": {
@@ -628,19 +604,19 @@
     "Measure the user-visible unit (distinct post/message ids, not rows that include edits) and check the source/design string plus scrollWidth > clientWidth before calling a label truncated"
    ],
    "portable": true,
-   "count": 77,
+   "count": 14,
    "domains": {
-    "cross-cutting": 53,
-    "backend": 17,
-    "mobile": 2,
-    "web-frontend": 5
+    "cross-cutting": 9,
+    "web-frontend": 1,
+    "backend": 3,
+    "mobile": 1
    },
-   "n_projects": 7,
+   "n_projects": 5,
    "related": [
-    "FS-56",
     "FS-97",
+    "FS-23",
     "FS-90",
-    "FS-91"
+    "FS-08"
    ]
   },
   "FS-15": {
@@ -674,19 +650,16 @@
     "Compute shared figures once on the server and send them; never re-derive with a different rounding rule"
    ],
    "portable": true,
-   "count": 62,
+   "count": 13,
    "domains": {
-    "backend": 33,
-    "cross-cutting": 10,
-    "web-frontend": 18,
-    "mobile": 1
+    "cross-cutting": 1,
+    "backend": 5,
+    "web-frontend": 7
    },
-   "n_projects": 6,
+   "n_projects": 3,
    "related": [
-    "FS-37",
-    "FS-33",
-    "FS-32",
-    "FS-23"
+    "FS-35",
+    "FS-11"
    ]
   },
   "FS-16": {
@@ -714,17 +687,12 @@
     "Give the scoped path its own narrow query and add a repo test asserting the exact columns/row shape it fetches, so PII creeping back fails"
    ],
    "portable": true,
-   "count": 43,
+   "count": 1,
    "domains": {
-    "backend": 43
+    "backend": 1
    },
-   "n_projects": 5,
-   "related": [
-    "FS-40",
-    "FS-37",
-    "FS-38",
-    "FS-21"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-18": {
    "name": "Shell and CLI step semantics assumed",
@@ -770,18 +738,16 @@
     "Never edit a script a running process executes: check pgrep -f <script> first and put new logic in the orchestrator or a new file swapped in between runs; launch every test runner with < /dev/null, in the foreground, output redirected to a log file"
    ],
    "portable": true,
-   "count": 116,
+   "count": 25,
    "domains": {
-    "cross-cutting": 107,
-    "backend": 6,
-    "mobile": 3
+    "cross-cutting": 25
    },
-   "n_projects": 9,
+   "n_projects": 5,
    "related": [
     "FS-93",
-    "FS-92",
-    "FS-63",
-    "FS-42"
+    "FS-45",
+    "FS-86",
+    "FS-39"
    ]
   },
   "FS-19": {
@@ -808,18 +774,18 @@
     "Grep generated agent system prompts, persona files and run wrappers for the old workflow wording and update them in the same change"
    ],
    "portable": true,
-   "count": 70,
+   "count": 21,
    "domains": {
-    "cross-cutting": 36,
-    "web-frontend": 25,
-    "backend": 9
+    "backend": 4,
+    "cross-cutting": 4,
+    "web-frontend": 13
    },
-   "n_projects": 4,
+   "n_projects": 3,
    "related": [
+    "FS-53",
     "FS-23",
-    "FS-101",
-    "FS-35",
-    "FS-08"
+    "FS-86",
+    "FS-35"
    ]
   },
   "FS-20": {
@@ -846,17 +812,16 @@
     "Suspect a concurrent writer (pre-commit stashes unstaged files); check git status for files you didn't touch before trusting a build failure, and move the work to a worktree"
    ],
    "portable": true,
-   "count": 42,
+   "count": 6,
    "domains": {
-    "cross-cutting": 40,
-    "backend": 2
+    "cross-cutting": 6
    },
-   "n_projects": 4,
+   "n_projects": 3,
    "related": [
-    "FS-83",
-    "FS-36",
     "FS-86",
-    "FS-70"
+    "FS-39",
+    "FS-81",
+    "FS-53"
    ]
   },
   "FS-21": {
@@ -891,20 +856,13 @@
     "Cap the body size per endpoint before taking any lock, decode bytes strictly, and validate before the first side effect"
    ],
    "portable": true,
-   "count": 63,
+   "count": 7,
    "domains": {
-    "backend": 58,
-    "cross-cutting": 1,
-    "web-frontend": 3,
-    "mobile": 1
+    "backend": 6,
+    "web-frontend": 1
    },
-   "n_projects": 5,
-   "related": [
-    "FS-58",
-    "FS-40",
-    "FS-59",
-    "FS-44"
-   ]
+   "n_projects": 2,
+   "related": []
   },
   "FS-22": {
    "name": "Capability built in one layer but never connected to the next",
@@ -925,20 +883,13 @@
     "Add a render test asserting that the formatted value of every new sort/business field appears on the card"
    ],
    "portable": true,
-   "count": 36,
+   "count": 6,
    "domains": {
-    "web-frontend": 20,
-    "backend": 10,
-    "cross-cutting": 5,
-    "mobile": 1
+    "backend": 4,
+    "web-frontend": 2
    },
-   "n_projects": 3,
-   "related": [
-    "FS-101",
-    "FS-31",
-    "FS-10",
-    "FS-01"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-23": {
    "name": "Shared identifier changed or claimed without enumerating its users",
@@ -964,18 +915,18 @@
     "Before merging a helper contract change, grep every call site across open branches and add a characterization test per consumer"
    ],
    "portable": true,
-   "count": 49,
+   "count": 10,
    "domains": {
-    "web-frontend": 22,
-    "cross-cutting": 13,
-    "backend": 14
+    "cross-cutting": 3,
+    "backend": 4,
+    "web-frontend": 3
    },
-   "n_projects": 5,
+   "n_projects": 3,
    "related": [
-    "FS-86",
-    "FS-40",
     "FS-19",
-    "FS-01"
+    "FS-86",
+    "FS-34",
+    "FS-53"
    ]
   },
   "FS-24": {
@@ -998,18 +949,17 @@
     "Run git branch -r --contains <sha> on every promoted branch; check the environment's CI build history and the deploy system's deployment log, not process uptime"
    ],
    "portable": true,
-   "count": 30,
+   "count": 5,
    "domains": {
-    "cross-cutting": 27,
-    "web-frontend": 2,
+    "cross-cutting": 4,
     "mobile": 1
    },
-   "n_projects": 5,
+   "n_projects": 4,
    "related": [
-    "FS-02",
-    "FS-39",
-    "FS-08",
-    "FS-31"
+    "FS-45",
+    "FS-04",
+    "FS-66",
+    "FS-18"
    ]
   },
   "FS-25": {
@@ -1037,20 +987,12 @@
     "Read and assert every API write response (id, status, changed field) and print it; a write whose response was not read did not happen"
    ],
    "portable": true,
-   "count": 39,
+   "count": 2,
    "domains": {
-    "backend": 20,
-    "cross-cutting": 5,
-    "web-frontend": 12,
-    "mobile": 2
+    "backend": 2
    },
-   "n_projects": 4,
-   "related": [
-    "FS-44",
-    "FS-37",
-    "FS-31",
-    "FS-32"
-   ]
+   "n_projects": 2,
+   "related": []
   },
   "FS-26": {
    "name": "Boundary values and NULL/join semantics not exercised",
@@ -1080,19 +1022,18 @@
     "Redact by secret-marked key with a minimum value length, and test with a 1-character value"
    ],
    "portable": true,
-   "count": 70,
+   "count": 8,
    "domains": {
-    "web-frontend": 19,
-    "backend": 41,
-    "cross-cutting": 5,
-    "mobile": 5
+    "mobile": 3,
+    "backend": 2,
+    "web-frontend": 3
    },
-   "n_projects": 7,
+   "n_projects": 5,
    "related": [
-    "FS-58",
-    "FS-61",
-    "FS-01",
-    "FS-40"
+    "FS-93",
+    "FS-10",
+    "FS-07",
+    "FS-13"
    ]
   },
   "FS-27": {
@@ -1118,19 +1059,14 @@
     "Copy the permissions: block and PR-creation action from sibling workflows; match the non-obvious fields of sibling fixtures, not only the literal expected value"
    ],
    "portable": true,
-   "count": 36,
+   "count": 5,
    "domains": {
-    "backend": 7,
-    "web-frontend": 19,
-    "cross-cutting": 8,
-    "mobile": 2
+    "web-frontend": 4,
+    "mobile": 1
    },
-   "n_projects": 7,
+   "n_projects": 2,
    "related": [
-    "FS-92",
-    "FS-40",
-    "FS-101",
-    "FS-32"
+    "FS-34"
    ]
   },
   "FS-29": {
@@ -1170,19 +1106,16 @@
     "Name the executing runtime, engine and pinned library version before writing code, and run one representative job or query there before handing over"
    ],
    "portable": true,
-   "count": 58,
+   "count": 10,
    "domains": {
-    "cross-cutting": 49,
-    "backend": 6,
-    "web-frontend": 2,
-    "mobile": 1
+    "backend": 1,
+    "cross-cutting": 9
    },
-   "n_projects": 8,
+   "n_projects": 3,
    "related": [
     "FS-84",
-    "FS-21",
-    "FS-40",
-    "FS-86"
+    "L-deploy-script-gate-unreliable",
+    "FS-03"
    ]
   },
   "FS-30": {
@@ -1208,18 +1141,14 @@
     "After any scripted per-hunk ours/theirs resolution run eslint and tsc on every resolved file; prefer whole-file theirs for rewritten specs"
    ],
    "portable": true,
-   "count": 33,
+   "count": 6,
    "domains": {
-    "cross-cutting": 29,
-    "backend": 2,
-    "web-frontend": 1,
+    "cross-cutting": 5,
     "mobile": 1
    },
-   "n_projects": 6,
+   "n_projects": 4,
    "related": [
-    "FS-64",
-    "FS-45",
-    "FS-05",
+    "FS-42",
     "FS-03"
    ]
   },
@@ -1247,50 +1176,16 @@
     "For lists written by other actors, refetch on mount/focus or push invalidation; test by creating a row out-of-band and reopening the page"
    ],
    "portable": true,
-   "count": 34,
+   "count": 4,
    "domains": {
-    "web-frontend": 18,
-    "backend": 10,
-    "cross-cutting": 5,
+    "web-frontend": 2,
+    "backend": 1,
     "mobile": 1
    },
-   "n_projects": 5,
+   "n_projects": 4,
    "related": [
-    "FS-101",
-    "FS-97",
-    "FS-01",
-    "FS-22"
-   ]
-  },
-  "FS-32": {
-   "name": "Side effects not ordered against the commit or outcome they depend on",
-   "family": "contract-logic",
-   "moment": "implement",
-   "mechanism": "Notifications, cache invalidation, external calls, ledger rows and 'added' reports fire before validation/commit or are recorded from intent instead of the confirmed result: cache.delete inside atomic, notify before a later field is validated, a guard appended after side effects, a local record deleted before the remote revoke is confirmed, outbox ops without enforced dependencies, failure counters rolled back with the raise. Success paths look right; rollback and partial-failure paths leak.",
-   "trigger_signals": [
-    "a multi-step create/transition/share method that emits notifications, webhooks or external I/O",
-    "cache invalidation or a signal handler next to a DB write inside transaction.atomic",
-    "an outbox/queue op that needs another op's result (depends_on) or is enqueued inside a loop",
-    "bookkeeping (ledger, result set, local credential record) written next to a call that can fail or no-op"
-   ],
-   "preventive_checks": [
-    "Validate all inputs before any side effect, and fire notifications and cache invalidation via transaction.on_commit",
-    "Record outcomes from what the apply call confirmed per item, not from the precomputed diff",
-    "Enforce op dependencies at the single shared dispatch entry point; test dependent + dependency enqueued together and exact enqueue counts",
-    "Test the failure path: counters persist across a raised exception and nothing is notified when validation fails"
-   ],
-   "portable": true,
-   "count": 23,
-   "domains": {
-    "backend": 20,
-    "web-frontend": 3
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-37",
-    "FS-44",
-    "FS-40",
-    "FS-27"
+    "FS-18",
+    "FS-03"
    ]
   },
   "FS-33": {
@@ -1314,19 +1209,12 @@
     "Make fakes reproduce the real input-dependent behavior; grep the suite for reliance on excluded dirs (git rev-parse) and compare harness pass counts with a full checkout"
    ],
    "portable": true,
-   "count": 27,
+   "count": 3,
    "domains": {
-    "backend": 3,
-    "cross-cutting": 16,
-    "web-frontend": 8
+    "web-frontend": 3
    },
-   "n_projects": 3,
-   "related": [
-    "FS-92",
-    "FS-15",
-    "FS-38",
-    "FS-40"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-34": {
    "name": "Nondeterministic test timing and ordering",
@@ -1357,18 +1245,17 @@
     "Make one untimed warm-up request with the same URL shape on the same data before counting, and run every new test alone in a fresh process as well as in the parallel full run"
    ],
    "portable": true,
-   "count": 64,
+   "count": 14,
    "domains": {
-    "cross-cutting": 31,
-    "web-frontend": 26,
-    "backend": 7
+    "web-frontend": 11,
+    "cross-cutting": 3
    },
-   "n_projects": 5,
+   "n_projects": 3,
    "related": [
-    "FS-97",
-    "FS-102",
+    "FS-23",
+    "FS-27",
     "FS-86",
-    "FS-81"
+    "FS-83"
    ]
   },
   "FS-35": {
@@ -1401,19 +1288,19 @@
     "Create a fresh project per run, or assert the target is empty before starting, and compare the result against the run's own inputs"
    ],
    "portable": true,
-   "count": 42,
+   "count": 7,
    "domains": {
-    "cross-cutting": 27,
-    "backend": 7,
-    "web-frontend": 7,
+    "web-frontend": 2,
+    "cross-cutting": 2,
+    "backend": 2,
     "mobile": 1
    },
-   "n_projects": 6,
+   "n_projects": 4,
    "related": [
-    "FS-102",
-    "FS-97",
-    "FS-91",
-    "FS-101"
+    "FS-15",
+    "FS-11",
+    "FS-19",
+    "FS-13"
    ]
   },
   "FS-36": {
@@ -1440,19 +1327,19 @@
     "Lock design and auth decisions with the user before fanning out lanes; superseded lanes are the cost of skipping this"
    ],
    "portable": true,
-   "count": 43,
+   "count": 15,
    "domains": {
-    "cross-cutting": 25,
-    "web-frontend": 9,
-    "backend": 4,
-    "mobile": 5
+    "cross-cutting": 6,
+    "backend": 3,
+    "web-frontend": 3,
+    "mobile": 3
    },
-   "n_projects": 7,
+   "n_projects": 4,
    "related": [
+    "FS-53",
+    "FS-23",
     "FS-20",
-    "FS-32",
-    "FS-83",
-    "FS-11"
+    "FS-19"
    ]
   },
   "FS-37": {
@@ -1477,17 +1364,12 @@
     "Check high-privilege service tokens against fresh state per request (or invalidate on deactivation) and test that deactivating the account makes the very next request 401"
    ],
    "portable": true,
-   "count": 25,
+   "count": 1,
    "domains": {
-    "backend": 25
+    "backend": 1
    },
-   "n_projects": 3,
-   "related": [
-    "FS-32",
-    "FS-40",
-    "FS-15",
-    "FS-44"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-38": {
    "name": "Soft-deleted and terminal-state rows ignored by constraints and queries",
@@ -1521,17 +1403,12 @@
     "Test each automated assignment with a departed member and decide the fallback (skip, reassign, escalate) instead of letting a validation error roll the transition back"
    ],
    "portable": true,
-   "count": 33,
+   "count": 2,
    "domains": {
-    "backend": 33
+    "backend": 2
    },
-   "n_projects": 3,
-   "related": [
-    "FS-40",
-    "FS-101",
-    "FS-63",
-    "FS-16"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-39": {
    "name": "Parallel agents dispatched onto overlapping files or allocators",
@@ -1564,19 +1441,18 @@
     "Name ONE owner lane for every shared file (shared canvas or layout code, shared test specs and helpers, generated maps) before fan-out; other lanes list their needs instead of editing it. Where several lanes must touch one file, set a merge order and a rule: edit only your own blocks, append helpers at the end, never reformat, so git merges the hunks cleanly"
    ],
    "portable": true,
-   "count": 45,
+   "count": 12,
    "domains": {
-    "cross-cutting": 20,
-    "backend": 20,
-    "web-frontend": 4,
-    "mobile": 1
+    "backend": 5,
+    "cross-cutting": 5,
+    "web-frontend": 2
    },
-   "n_projects": 5,
+   "n_projects": 2,
    "related": [
     "FS-81",
-    "FS-37",
-    "FS-44",
-    "FS-32"
+    "FS-20",
+    "FS-09",
+    "L-deploy-script-gate-unreliable"
    ]
   },
   "FS-40": {
@@ -1606,54 +1482,13 @@
     "Read the rows you will write only after the lock is held; allocate per-parent sequences under a locked counter row or retry on IntegrityError"
    ],
    "portable": true,
-   "count": 43,
+   "count": 2,
    "domains": {
-    "backend": 41,
-    "cross-cutting": 1,
-    "web-frontend": 1
-   },
-   "n_projects": 4,
-   "related": [
-    "FS-101",
-    "FS-38",
-    "FS-37",
-    "FS-16"
-   ]
-  },
-  "FS-41": {
-   "name": "Client derives answers from one page of a paginated list",
-   "family": "fe-state",
-   "moment": "implement",
-   "mechanism": "The FE filters, sorts, groups, counts, slices or resolves labels over whatever rows it happens to have fetched (one page, .results only) instead of asking the backend. Correct on seed data that fits one page; silently wrong once real data spans pages.",
-   "trigger_signals": [
-    "a search box or group/sort option whose query hook has no matching backend param",
-    ".filter/.sort/.slice/.find applied to query results, or a KPI computed from the list held in state",
-    "a label resolved by looking up an id in another cached list, or a :key route resolved via fuzzy search results[0]",
-    "response.results consumed without count/next",
-    "an audit of 'all affected items' built from one page of a CLI/API listing",
-    "a list that combines multi-select or an empty state with infinite-scroll appends"
-   ],
-   "preventive_checks": [
-    "Grep new list code for .filter(/.sort(/.slice( on API results and send search/sort/group as query params",
-    "Denormalize display fields (key/title) onto the serializer and add exact-match lookups",
-    "Back KPIs with server aggregates and run the e2e with more rows than one page",
-    "Reconcile before/after totals exactly when auditing via a paged listing",
-    "e2e: select rows, scroll to append the next page, and assert selection count and empty-state text stay correct"
-   ],
-   "portable": true,
-   "count": 17,
-   "domains": {
-    "web-frontend": 13,
-    "backend": 3,
-    "cross-cutting": 1
+    "web-frontend": 1,
+    "backend": 1
    },
    "n_projects": 2,
-   "related": [
-    "FS-08",
-    "FS-22",
-    "FS-06",
-    "FS-10"
-   ]
+   "related": []
   },
   "FS-42": {
    "name": "Third-party system semantics not honored",
@@ -1685,18 +1520,18 @@
     "Size max_tokens to reasoning budget plus worst-case output per item times items, check finish_reason on a sample run, and use temperature 0 for extraction"
    ],
    "portable": true,
-   "count": 34,
+   "count": 8,
    "domains": {
-    "backend": 15,
-    "cross-cutting": 11,
-    "mobile": 8
+    "cross-cutting": 1,
+    "backend": 3,
+    "mobile": 4
    },
-   "n_projects": 7,
+   "n_projects": 4,
    "related": [
-    "FS-92",
     "FS-73",
-    "FS-93",
-    "FS-76"
+    "FS-71",
+    "FS-30",
+    "FS-09"
    ]
   },
   "FS-44": {
@@ -1718,17 +1553,12 @@
     "Make the deployed code tolerate the new row shape first, or schedule the prod deploy right after staging; test the old code path against new-shape rows"
    ],
    "portable": true,
-   "count": 18,
+   "count": 5,
    "domains": {
-    "backend": 18
+    "backend": 5
    },
-   "n_projects": 3,
-   "related": [
-    "FS-32",
-    "FS-37",
-    "FS-06",
-    "FS-25"
-   ]
+   "n_projects": 2,
+   "related": []
   },
   "FS-45": {
    "name": "Agent turn ends waiting on an unverified async mechanism",
@@ -1770,82 +1600,14 @@
     "Put the dispatch tripwire verbatim in every headless lane prompt: run every validator and test synchronously in the foreground, read the result yourself, never end the turn on a pending background run or watcher; the orchestrator treats an ended run with no test result as failed and resumes it"
    ],
    "portable": true,
-   "count": 55,
+   "count": 10,
    "domains": {
-    "cross-cutting": 53,
-    "mobile": 2
+    "cross-cutting": 10
    },
-   "n_projects": 6,
+   "n_projects": 3,
    "related": [
-    "FS-73",
-    "FS-64",
-    "FS-71",
-    "FS-91"
-   ]
-  },
-  "FS-46": {
-   "name": "Stage branch merged into a feature branch or promotion hop bypassed",
-   "family": "integration-merge",
-   "moment": "merge",
-   "mechanism": "In a multi-stage promotion chain (feature -> test -> dev -> staging -> main, with main backflowed down), a conflict or 'catch up' is resolved by merging a shared stage branch into the feature branch, cutting the branch from a stage, clicking GitHub 'Update branch', or pushing straight to a stage or main. The feature then carries the stage's unmerged backlog, so every later promotion PR drags dozens to hundreds of unrelated commits and conflicts. Separately, an unmerged or silently failed backflow breaks the 'target contains main' invariant, so PRs show phantom conflicts and pollution that get 'fixed' on the wrong branch.",
-   "trigger_signals": [
-    "a promotion PR reports a conflict, or its diff/commit count is far larger than the commits you authored",
-    "about to run git merge origin/test|dev|staging (or GitHub 'Update branch') on a feature branch, or to branch from anything but origin/main",
-    "one feature branch feeds several promotion targets that have diverged from each other",
-    "about to push directly to a shared stage branch or main instead of opening the promotion PR, or to close a hop's PR and rely on backflow",
-    "a backflow PR (main -> dev/test/staging) is open, failed, or blocked by branch protection"
-   ],
-   "preventive_checks": [
-    "Before opening or fixing a promotion PR: git merge-base --is-ancestor origin/main <target> (target contains main) and merge-base(<target>, <feature>) == origin/main tip; if not, merge or escalate the backflow gap instead of touching the feature branch",
-    "Never merge a stage branch into a feature branch; resolve conflicts by rebasing or cherry-picking only your own commits onto the target tip, then compare authored-commit count with git rev-list --count origin/main..HEAD and read git diff --stat main...branch",
-    "Cut every feature/fix branch from fresh origin/main; when a branch feeds several targets, rebase onto their common ancestor and check a clean merge-tree against each target",
-    "Use the promotion PR for every hop (no direct pushes, no skipped hops); after a backflow or force-push, close/reopen open PRs so GitHub recomputes their base",
-    "Add a CI check that fails any feature branch whose history contains a merge commit from a stage branch"
-   ],
-   "portable": true,
-   "count": 28,
-   "domains": {
-    "cross-cutting": 25,
-    "backend": 2,
-    "web-frontend": 1
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-39",
-    "FS-06",
-    "FS-07"
-   ]
-  },
-  "FS-47": {
-   "name": "Double-entry leg posted without its offsetting leg",
-   "family": "contract-logic",
-   "moment": "implement",
-   "mechanism": "The two legs of one accounting entry are produced by different functions, branches, events or entity save() hooks, each with its own guard: a date cutoff, a payee_type/source_type branch with a fallback on one side only, an early return meant for an unrelated sub-feature, an accrual leg deferred to a later payment event, a counter-leg that only another entity's save() creates, or a leg dated by a different rule than its counterpart. Any input that satisfies one side's condition but not the other's lands a lone leg and imbalances the balance sheet, which surfaces only in reconciliation weeks later.",
-   "trigger_signals": [
-    "a ledger-posting function from a per-source-type family branches on payee type, source type, payment method or check type",
-    "one leg of a pair is created by a different entity's save() (Check, CreditPayment) or by a later event (payment of a credit expense)",
-    "a guard (early return, date cutoff, print/status gate, amount < epsilon skip) wraps only one of the legs, or sits above an independent sibling computation",
-    "a payment/clearing entity can have zero line items, or a bank categorization has no recognized transfer link",
-    "a new offsetting/suspense leg must net against an existing leg on the same day, or a bidirectional match writes only the counterpart"
-   ],
-   "preventive_checks": [
-    "Write a balance-invariant test per branch value (each payee_type, source_type, payment linkage, the degenerate empty entity): after posting, debits == credits and both legs share accounting_date and location",
-    "Post both legs from one function under the same guard and the same fallback strategy (both default, or both raise on an unrecognized enum value)",
-    "For accrual-type entities post the payable leg at accrual time and assert a credit expense with no payment yet still balances",
-    "Reject or route to a suspense/clearing account any input with no defined counter-leg (zero-item payment, bank-to-bank without a transfer link) instead of letting it fall through",
-    "Run a periodic audit query for source rows whose expected counterpart (a check record, a ledger entry, a POS purchase entry, a banking ledger entry) is missing, and assert both sides of a bidirectional match end symmetric"
-   ],
-   "portable": true,
-   "count": 18,
-   "domains": {
-    "backend": 18
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-57",
-    "FS-56",
-    "FS-64",
-    "FS-50"
+    "FS-24",
+    "FS-18"
    ]
   },
   "FS-48": {
@@ -1869,145 +1631,9 @@
     "Store and sum money as Decimal (Cast inside the Sum/Window), start accumulators at Decimal('0'), and treat a legacy-matching polarity defect as blocking"
    ],
    "portable": true,
-   "count": 17,
+   "count": 1,
    "domains": {
-    "backend": 17
-   },
-   "n_projects": 2,
-   "related": [
-    "FS-45",
-    "FS-09"
-   ]
-  },
-  "FS-49": {
-   "name": "Delete-then-recreate resubmit strands previously posted rows",
-   "family": "data-query",
-   "moment": "implement",
-   "mechanism": "A resubmit/replace endpoint or rebuild implements 'update' as delete the parent and recreate children from the payload, as QuerySet.set() on an M2M, or as a skip when a value becomes zero. Children linked only by M2M survive as orphans with their posted transaction/ledger-entry legs, prior-version legs stay alive next to the new ones, a classification change leaves the other posting path's legs as zombies, validation runs after the delete, and day rebuilds delete every source type but recreate only some. Single-submit tests pass; the second resubmit, an edit to zero or a moved amount doubles or strands ledger rows.",
-   "trigger_signals": [
-    "a submit/replace endpoint calls .filter(...).delete() on the parent before recreating children or before serializer validation",
-    "children linked to the parent by M2M rather than an owning FK with cascade; QuerySet.set() on a resync/relink path",
-    "a skip guard (if amt < 0.005: return/continue) inside an upsert-on-key writer",
-    "a mutable classification field (payee.is_employee, check trans_type, payment_type) decides which posting path owns a leg",
-    "a day-level delete-then-rebuild that deletes by date for all source types",
-    "a new report aggregates a child table that resubmits are known to orphan"
-   ],
-   "preventive_checks": [
-    "Update children in place by natural key (upsert-no-delete) and delete only rows absent from the payload, together with their posted legs, inside one transaction",
-    "Test resubmitting the same entry 2-3 times (including moving an amount between sibling child rows and editing a value to zero) and assert day_delta == 0 and no Expense/Deposit with an empty M2M still holds a live Transaction",
-    "Validate the whole payload before any delete; test that an invalid resubmit leaves the existing record intact",
-    "On a classification change, re-run every posting function gated by that field and clean up the legs of the path that no longer applies",
-    "Before a delete-then-rebuild, enumerate the source types present on the date and exclude any the rebuild cannot recreate (such as an opening-balance transaction); make each atomic unit one (location, day)",
-    "Aggregate child tables through the live parent link, never the raw child table"
-   ],
-   "portable": true,
-   "count": 16,
-   "domains": {
-    "backend": 16
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-53"
-   ]
-  },
-  "FS-50": {
-   "name": "Live-data fix applied without re-detecting and confirming the exact target rows",
-   "family": "data-query",
-   "moment": "deploy",
-   "mechanism": "Ad hoc cleanup and heal scripts run against production pick their rows with a heuristic (a notes pattern, one negative condition such as 'no CreditPayment linked', all locations and all history, an id read out of an error tuple), from a detection snapshot taken before concurrent resubmits or background jobs changed the data, against a DB target inferred from env vars, with a dry run that doesn't gate every side effect, and without capturing evidence first. Legitimate compensating rows get deleted, material amounts are auto-applied like trivial ones, and forensic questions can no longer be answered.",
-   "trigger_signals": [
-    "a script or --apply flag that deletes, strips or rewrites ledger/financial rows on a live DB",
-    "the row filter is a text pattern, a missing-relation condition, or 'same shape as location X'",
-    "the detection scan ran minutes or hours before the fix step, on a system users and jobs are writing to",
-    "one combined apply spans many locations/entities, or the dry run wraps DB writes in atomic() while an external call (S3) runs regardless",
-    "a 'who/when' forensic question is open about rows the fix will touch",
-    "an irreversible cascade delete previewed from Django's Collector.data"
-   ],
-   "preventive_checks": [
-    "Print and confirm an identifying fact from the connected DB (row counts, a known location name) before any --apply",
-    "Re-run the detector at the start of the fix step, check for concurrently running recon/backfill jobs, and re-query each target's live state (not just its id list)",
-    "Scope the fix to the rows confirmed broken; spot-check known-good locations against the candidate filter and check each row's precondition (is the leg truly one-sided?) before bulk stripping",
-    "Snapshot audit fields and the per-source diagnosis before any destructive step; print each target's business fields (amount, created_at, creator) before a hard delete",
-    "Run per entity/location instead of one opaque batch, route deletions above a materiality threshold to explicit approval, and gate every non-transactional side effect on the same --commit flag as the DB writes",
-    "Cross-check the preview against per-table row counts before and after the delete inside a rolled-back transaction; fast-deleted relations never appear in Collector.data"
-   ],
-   "portable": true,
-   "count": 17,
-   "domains": {
-    "cross-cutting": 6,
-    "backend": 11
-   },
-   "n_projects": 2,
-   "related": [
-    "FS-57",
-    "FS-47",
-    "FS-64",
-    "FS-53"
-   ]
-  },
-  "FS-51": {
-   "name": "Code handles one of several representations of the same fact",
-   "family": "data-query",
-   "moment": "implement",
-   "mechanism": "The same real-world fact is stored or transmitted several ways: a bank match as an FK or a batch M2M, account_type as a slug or a title-cased label, names with case/slug variants, location scope as a query param or a header, a file on the parent M2M or on per-section child fields, an orphan as a null FK or a detached non-null FK, URL scope under several param names. A query, merge key, guard, finder or test is written against the one representation the author saw first and declared exhaustive, so rows in the other representation slip through.",
-   "trigger_signals": [
-    "a guard, finder or 'is matched/reconciled' check follows one relation path between two models",
-    "a grouping/merge key uses a raw type or name field that other code canonicalizes",
-    "request scope can arrive via query param or header; a guard allow-lists known URL param names",
-    "a cleanup is verified by searching for the exact string or anomaly signature named in the ticket",
-    "a cross-cutting feature (file tracking, audit) wired to the first model found carrying the field",
-    "a stored-file URL field can hold several URI schemes (s3://, gs://, https) and presigning is wired for only one; the field is rendered as an href in more than one component",
-    "an exclude/ignore list names one build-output dir (.next) in a repo that also holds suffixed variants (.next-live, .next-e2e, .next-verify)",
-    "comparing file paths that come from different producers (absolute vs repo-relative, ./ prefixes)"
-   ],
-   "preventive_checks": [
-    "Grep the schema for every FK/M2M/through relation linking the two models and every model carrying the field type; cover and test each path",
-    "SELECT DISTINCT the stored values of every key component org-wide before writing a merge key, and reuse the canonicalization the bucket router already uses",
-    "Resolve scope through the existing helper that honors every input channel (scope_to_locations / effective_location_ids) and test the header-only entry point",
-    "Verify cleanups with a broader case-insensitive/pattern search and check the sibling signature (null FK vs detached FK) before declaring done",
-    "Enumerate every link builder that targets a guarded route and test each param variant",
-    "Contract-test that every URL field in API responses starts with https:// for each configured storage backend, and grep every component that renders the field",
-    "Exclude by glob (.next*), then du -sh the staged context and compare it with the source size before shipping",
-    "Normalize both sides to resolved repo-relative paths before comparing, and test absolute, ./-prefixed and relative inputs"
-   ],
-   "portable": true,
-   "count": 15,
-   "domains": {
-    "backend": 11,
-    "web-frontend": 3,
-    "cross-cutting": 1
-   },
-   "n_projects": 4,
-   "related": [
-    "FS-55",
-    "FS-14",
-    "FS-09",
-    "FS-03"
-   ]
-  },
-  "FS-52": {
-   "name": "Named-account get_or_create keyed on account_type forks duplicates as type strings drift",
-   "family": "data-query",
-   "moment": "implement",
-   "mechanism": "Chart-of-account rows are resolved or auto-created by get_or_create/update_or_create on (name, organization, location, account_type[, is_department]). When code changes the account_type a posting constant selects, a sibling caller omits account_type, legacy rows carry another spelling, or a merge leaves the keeper with a different type, the lookup misses and forks a live duplicate (or fails NOT NULL on create). Imports without dedupe and create/restore/replication paths recreate merged-away accounts, and retyping an account silently reclassifies every historical leg.",
-   "trigger_signals": [
-    "get_or_create/update_or_create on a chart-of-accounts model whose lookup kwargs include account_type or other classification flags",
-    "changing the account_type string a posting constant, service or verify command uses",
-    "sibling posting functions calling the same account lookup helper with different parameters",
-    "merging or retyping accounts, or a bulk update into a column that is part of a unique constraint",
-    "a create/restore or corp-replication path that matches by (name, type)"
-   ],
-   "preventive_checks": [
-    "Put only identity fields (organization, location, name) in the lookup and classification in defaults=; test with a pre-existing same-name row of another type and assert no second live account",
-    "Pair every account_type constant change with a data migration that retypes existing same-name rows across every location tier, and patch recurring jobs' lookup keys together with any merge",
-    "Dry-run a collision query before bulk updates into unique-constrained fields and route twins to a merge path",
-    "Block or warn on account_type changes for accounts with posted legs (use a dated reclass entry); before merging across types, confirm both map to the same report bucket and polarity",
-    "Route create/restore/replication through one merge-aware helper that checks the account merge log"
-   ],
-   "portable": true,
-   "count": 12,
-   "domains": {
-    "backend": 12
+    "backend": 1
    },
    "n_projects": 1,
    "related": []
@@ -2037,48 +1663,18 @@
     "Add the learned step to every remaining brief and reviewer checklist in the batch immediately"
    ],
    "portable": true,
-   "count": 29,
+   "count": 9,
    "domains": {
-    "backend": 4,
-    "cross-cutting": 14,
-    "mobile": 5,
-    "web-frontend": 6
+    "cross-cutting": 2,
+    "web-frontend": 4,
+    "mobile": 3
    },
-   "n_projects": 5,
+   "n_projects": 3,
    "related": [
-    "FS-62",
-    "FS-63",
-    "FS-64",
-    "FS-86"
-   ]
-  },
-  "FS-54": {
-   "name": "Stored copy of a financial figure not re-derived when its source changes",
-   "family": "data-query",
-   "moment": "implement",
-   "mechanism": "Figures are persisted as copies of their sources: a header total (total_deposit, credit_card_total, purchase cost) beside its line items, a daily entry's stored total_in/total_out shown on the calendar, a leg's accounting_date copied from a CreditPayment, posted ledger rows the balance sheet reads instead of recomputing, M2M mirrors keyed on the old (org, location, date). Only some write paths re-derive the copy (an entity's own save() re-posts only its own legs), so edits, re-keys and merges leave copies stale; consumers reading the copy and consumers recomputing live disagree, and 'balanced after rebuild' decays.",
-   "trigger_signals": [
-    "a denormalized header/total field coexists with the child rows it summarizes, and different consumers read different ones",
-    "a leg's date/account/amount is copied from a related object at creation time",
-    "an edit to an entity drives legs that another process posted (no FK back to the entity)",
-    "an update can change the key (org, location, date) a derived mirror or M2M link is keyed on",
-    "a fix lives in save() and existing rows are expected to self-heal on the next rebuild; a merge edits posted legs but not the source pointer"
-   ],
-   "preventive_checks": [
-    "Derive totals from live child rows everywhere, or assert header == sum(lines) on save and run a periodic divergence query",
-    "For every stored copy list each writer of its inputs and each leg it drives; re-derive on every path or recompute on read; test edit-source-then-read-ledger",
-    "On key changes capture the old key before save and re-link/unlink both the old and the new key",
-    "Fix the upstream source pointer (the FKs that regenerate legs), not only posted legs, and ship an explicit backfill when a save()-time fix must apply to existing rows",
-    "Treat 'balanced' as a snapshot: schedule full-rebuild diffs for locations with ongoing edits"
-   ],
-   "portable": true,
-   "count": 11,
-   "domains": {
-    "backend": 11
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-04"
+    "FS-19",
+    "FS-86",
+    "FS-23",
+    "FS-20"
    ]
   },
   "FS-55": {
@@ -2107,163 +1703,12 @@
     "Key self-trigger suppression on the actor of the triggering event, not the record's author; test a bot-filed item woken by a human"
    ],
    "portable": true,
-   "count": 30,
+   "count": 5,
    "domains": {
-    "backend": 23,
-    "mobile": 1,
-    "cross-cutting": 6
-   },
-   "n_projects": 6,
-   "related": [
-    "FS-101",
-    "FS-97",
-    "FS-63",
-    "FS-85"
-   ]
-  },
-  "FS-56": {
-   "name": "Ledger-wide change verified only where it was aimed",
-   "family": "verification-claims",
-   "moment": "verify",
-   "mechanism": "A posting-rule, polarity, exclusion or account_type change, or a rebuild/cleanup run, is checked only on the day, location or report that motivated it. The same computation feeds other days, periods, the balance-sheet footing and closed fiscal years; cleanup flags without date scoping, single-day rebuilds of multi-day entities, and recipes reused on a structurally different entity regress previously balanced data outside the target, which is found later as a 'new' imbalance.",
-   "trigger_signals": [
-    "changing an account/polarity mapping, an exclusion from net income, or an account_type on existing data",
-    "running a rebuild/resync/--clean-dangling over a subset of days, or reusing a script validated on another entity",
-    "a rebuild range that includes closed periods or unverified/junk entities",
-    "the flagged day involves a cross-location bank transfer or another entity a generic rebuild doesn't handle"
-   ],
-   "preventive_checks": [
-    "Snapshot per-day balances (day_delta walk) and period-end totals for the whole affected range plus adjacent and closed periods, apply, then diff against the snapshot before calling it done",
-    "Measure balance-sheet footing on a couple of real locations with data in the category before changing a shared aggregate",
-    "Read the tool's documented scope and each flag's implementation (is it date-scoped?) before running; rebuild contiguously from a known-balanced opening date",
-    "Gate posting of unverified/junk entries and closed periods behind explicit checks; re-check day_delta immediately after each rebuild"
-   ],
-   "portable": true,
-   "count": 10,
-   "domains": {
-    "backend": 10
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-47",
-    "FS-14",
-    "FS-09"
-   ]
-  },
-  "FS-57": {
-   "name": "Reconciliation tooling re-implements production posting logic and drifts",
-   "family": "contract-logic",
-   "moment": "implement",
-   "mechanism": "Verify, resync, drift-detection and fast-check commands carry their own copy of which entities post which legs: a filter narrower than save()'s dispatch conditions, a step list missing helper calls the real view makes, a sync wired to one of two models behind a UI bucket, a mirror query without the reference's organization filter, counterpart lookups limited to the audited subset, exclusions encoding a rule a later feature changed, a rebuild that posts directly instead of calling save(). The tool's output then disagrees with production and is misread as a production bug or as a clean bill of health.",
-   "trigger_signals": [
-    "writing or extending a verify/resync/detector command, or a 'fast' helper meant to mirror an authoritative computation",
-    "the tool calls service posting functions directly instead of the entity's save()/view flow",
-    "a feature changes what a source_type posts while detectors special-case that type",
-    "a detector resolves relationships from within its own filtered queryset"
-   ],
-   "preventive_checks": [
-    "Diff the tool's step and filter list against every ledger-posting call reachable from the entity's save()/view flow; reuse save() or the same service entry point instead of a partial copy",
-    "Assert equality with the reference computation over a swept historical range (including foreign-org and duplicate-leg data), not a hand-picked sample",
-    "Resolve counterparts against the full table, not the audited subset",
-    "When shipping a posting change, grep every reconciliation predicate that special-cases the source_type and add a regression test"
-   ],
-   "portable": true,
-   "count": 9,
-   "domains": {
-    "backend": 9
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-47",
-    "FS-50",
-    "FS-06",
-    "FS-07"
-   ]
-  },
-  "FS-58": {
-   "name": "One financial total computed by independent code paths that disagree",
-   "family": "contract-logic",
-   "moment": "implement",
-   "mechanism": "The same number is computed separately for different consumers: balance sheet vs P&L (only one applies the cross-location suspense adjustment), statement subtotals vs grand total (abs per leaf vs signed sum), the over/short plug vs the ledger writer (different filters for negative rows or disabled entity types), a 'Cash Purchase' from two different models, a reconcile gate vs the apply step's persisted cost. Each path is internally consistent and tested alone; any input the paths treat differently makes the books or screens disagree.",
-   "trigger_signals": [
-    "a report, plug or summary computes a figure that another report, poster or screen also computes",
-    "adding an adjustment, exclusion or new entity type to one computation of a shared total",
-    "a new cash-movement entity wired into the ledger but not into daily-entry derived totals (over/short, register)",
-    "a delta reported from two totals of the same metric"
-   ],
-   "preventive_checks": [
-    "Factor the figure into one shared function consumed by every path; derive grand totals from the displayed subtotal lines",
-    "Write a reconciliation test on fixtures containing negative corrections and every contributing entity: sum(posted legs) == stored daily-entry total, subtotals sum to net income, BS and P&L agree",
-    "When adding an entity or adjustment, list every derived total and decide explicitly whether each must include it",
-    "Label every reported total with its source query and assert both bases match before publishing a delta"
-   ],
-   "portable": true,
-   "count": 8,
-   "domains": {
-    "backend": 6,
-    "cross-cutting": 2
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-21",
-    "FS-26",
-    "FS-16",
-    "FS-23"
-   ]
-  },
-  "FS-59": {
-   "name": "Model save() side effects unknown to the caller",
-   "family": "contract-logic",
-   "moment": "implement",
-   "mechanism": "Domain models override save() to auto-create or recompute related rows (Check.save() creates an Expense when expense is None and recomputes a linked purchase entry, Transaction.save() syncs the ledger entry, hooks re-query relations through custom managers). Callers that haven't read save() double-create rows in fixtures, spawn duplicates when linking FKs via save(), treat re-save as an idempotent restore, trigger the same recompute three times, assume an invariant the hook breaks, compare against an in-memory instance the update already mutated, or pass _id so the hook's re-query misses an uncommitted parent.",
-   "trigger_signals": [
-    "calling .save() on a model with an overridden save() or signals from a script, fixture, rebuild or relink step",
-    "designing a match/link rule that assumes a related object is usually absent",
-    "a save()-time guard that inspects a field the same update may change",
-    "creating parent and child in one atomic block and assigning the FK by _id",
-    "adding a hook that calls a function other hooks already call"
-   ],
-   "preventive_checks": [
-    "Read the model's save()/signal chain before writing fixtures, rules, scripts or hooks that touch it, and assert related-table row counts before/after a dry run",
-    "Link FKs with queryset.update() when save() side effects are unwanted; assign the related object, not _id, when save() re-reads the relation",
-    "Capture previous values from the DB (not the mutated instance) for save()-time cleanup guards",
-    "Don't use re-save as a restore unless save() replays stored values; add a call-count test for recomputes per save"
-   ],
-   "portable": true,
-   "count": 9,
-   "domains": {
-    "backend": 9
+    "cross-cutting": 3,
+    "backend": 2
    },
    "n_projects": 2,
-   "related": [
-    "FS-21",
-    "FS-06",
-    "FS-03",
-    "FS-07"
-   ]
-  },
-  "FS-60": {
-   "name": "Read after write or guard read routed to a lagging replica",
-   "family": "data-query",
-   "moment": "implement",
-   "mechanism": "Production routes ORM reads to a read replica (ReplicaRouter/PinningReplicaRouter, USE_REPLICA=1) while tests and dev run one database. A read of a row just written in the same request or script, a lazy FK re-query, a soft-delete cascade walker, a bulk sync re-reading its output, or a guard feeding a permission/delete/merge decision hits the replica before replication, so it sees stale or missing rows, raises false integrity errors or makes a stale decision. Fixes pin the quoted line but not the other reads feeding the same decision.",
-   "trigger_signals": [
-    "a handler, script or bulk sync writes and then reads the same or related rows",
-    "a read feeds a permission check, lock, delete/merge guard, or the verification of a write",
-    "the file already uses .using('default') on neighbouring reads",
-    "third-party code (soft-delete cascade, related managers) reads without the router hint"
-   ],
-   "preventive_checks": [
-    "Pin every read that follows a write or gates an irreversible decision to primary (.using('default'), select_related on the write connection), tracing the full data flow into the guard",
-    "Run delete/merge/permission tests with USE_REPLICA=1 or a replica-simulating router, and assert the active router class in ops scripts before trusting a verification read",
-    "When fixing one replica-lag finding, grep for the same write-then-read pattern org-wide instead of patching one call site"
-   ],
-   "portable": true,
-   "count": 8,
-   "domains": {
-    "backend": 8
-   },
-   "n_projects": 1,
    "related": []
   },
   "FS-61": {
@@ -2282,18 +1727,12 @@
     "Track the leak as a blocking ops item, not a memory note, and scrub secret-shaped strings from output before surfacing it"
    ],
    "portable": true,
-   "count": 9,
+   "count": 1,
    "domains": {
-    "backend": 3,
-    "cross-cutting": 6
+    "cross-cutting": 1
    },
-   "n_projects": 2,
-   "related": [
-    "FS-26",
-    "FS-16",
-    "FS-12",
-    "FS-01"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-62": {
    "name": "Bug class fixed in one template-copied sibling survives in the others",
@@ -2311,18 +1750,12 @@
     "Add one regression test per sibling or subtype, and extract the shared piece into a helper"
    ],
    "portable": true,
-   "count": 11,
+   "count": 3,
    "domains": {
-    "backend": 7,
-    "web-frontend": 4
+    "web-frontend": 3
    },
-   "n_projects": 3,
-   "related": [
-    "FS-53",
-    "FS-23",
-    "FS-03",
-    "FS-11"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-63": {
    "name": "Entity identity matched on a non-identifying attribute",
@@ -2348,19 +1781,12 @@
     "Persist ids once into the source records and key outputs on (source, id)"
    ],
    "portable": true,
-   "count": 23,
+   "count": 2,
    "domains": {
-    "backend": 16,
-    "web-frontend": 2,
-    "cross-cutting": 5
+    "cross-cutting": 2
    },
-   "n_projects": 3,
-   "related": [
-    "FS-101",
-    "FS-64",
-    "FS-55",
-    "FS-53"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-64": {
    "name": "Destructive or prod-wide write started without an explicit go-ahead for that scope",
@@ -2381,18 +1807,12 @@
     "Make write queues stoppable per item"
    ],
    "portable": true,
-   "count": 8,
+   "count": 1,
    "domains": {
-    "cross-cutting": 7,
-    "backend": 1
+    "cross-cutting": 1
    },
-   "n_projects": 2,
-   "related": [
-    "FS-47",
-    "FS-50",
-    "FS-63",
-    "FS-53"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-65": {
    "name": "Which host, checkout or branch serves an environment assumed",
@@ -2413,17 +1833,14 @@
     "Pass --settings explicitly and print the resolved settings module and DB host as the first output line of any prod ops command"
    ],
    "portable": true,
-   "count": 12,
+   "count": 5,
    "domains": {
-    "cross-cutting": 7,
-    "backend": 5
+    "cross-cutting": 2,
+    "backend": 3
    },
-   "n_projects": 4,
+   "n_projects": 3,
    "related": [
-    "FS-66",
-    "FS-36",
-    "FS-05",
-    "FS-29"
+    "FS-66"
    ]
   },
   "FS-66": {
@@ -2448,17 +1865,17 @@
     "Run gcloud auth print-access-token right before any queued deploy step and use a deploy-scoped service account instead of a personal OAuth session for automated deploys"
    ],
    "portable": true,
-   "count": 21,
+   "count": 12,
    "domains": {
-    "cross-cutting": 16,
-    "backend": 5
+    "cross-cutting": 10,
+    "backend": 2
    },
-   "n_projects": 4,
+   "n_projects": 3,
    "related": [
     "FS-65",
-    "FS-39",
-    "FS-90",
-    "FS-45"
+    "FS-24",
+    "FS-04",
+    "FS-18"
    ]
   },
   "FS-67": {
@@ -2485,17 +1902,12 @@
     "Show a build/commit freshness marker in the UI (or check Metro's request log for this device) as step 1 whenever two edits look identical"
    ],
    "portable": true,
-   "count": 12,
+   "count": 3,
    "domains": {
-    "mobile": 11,
-    "cross-cutting": 1
+    "mobile": 3
    },
-   "n_projects": 2,
-   "related": [
-    "FS-79",
-    "FS-70",
-    "FS-13"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-68": {
    "name": "User-facing copy, enum labels or digits bypass the localization layer",
@@ -2518,15 +1930,12 @@
     "Assert rendered label text, not only testid presence, and lint for translation namespaces with zero matching keys"
    ],
    "portable": true,
-   "count": 10,
+   "count": 1,
    "domains": {
-    "mobile": 7,
-    "web-frontend": 3
+    "web-frontend": 1
    },
-   "n_projects": 3,
-   "related": [
-    "FS-08"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-69": {
    "name": "Store purchase, offer or redemption flow built on assumed platform semantics",
@@ -2550,10 +1959,10 @@
     "Ask for a screenshot or WebFetch the platform's current docs before giving console navigation steps; flag region- or config-gated options as unverified"
    ],
    "portable": true,
-   "count": 13,
+   "count": 6,
    "domains": {
-    "mobile": 8,
-    "cross-cutting": 4,
+    "cross-cutting": 3,
+    "mobile": 2,
     "backend": 1
    },
    "n_projects": 1,
@@ -2581,18 +1990,12 @@
     "Make 'Connect Hardware Keyboard off' step 0 of any keyboard bug checklist; if keyboardDidShow never fires, check the setting before changing code"
    ],
    "portable": true,
-   "count": 10,
+   "count": 2,
    "domains": {
-    "mobile": 7,
-    "cross-cutting": 3
+    "mobile": 2
    },
-   "n_projects": 2,
-   "related": [
-    "FS-67",
-    "FS-71",
-    "FS-13",
-    "FS-20"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-71": {
    "name": "Store build inputs taken from local state instead of asserted against the release target",
@@ -2616,16 +2019,14 @@
     "Source the full env file in release scripts and assert after the build that the bundle contains every required EXPO_PUBLIC_* key"
    ],
    "portable": true,
-   "count": 14,
+   "count": 6,
    "domains": {
-    "mobile": 14
+    "mobile": 6
    },
    "n_projects": 2,
    "related": [
-    "FS-72",
     "FS-73",
-    "L-store-submission-state-unchecked",
-    "FS-70"
+    "FS-42"
    ]
   },
   "FS-72": {
@@ -2648,15 +2049,12 @@
     "Top-align input forms (top-aligned ScrollView plus KeyboardAvoidingView); a centred layout has no overflow for any avoidance technique to reveal"
    ],
    "portable": true,
-   "count": 7,
+   "count": 1,
    "domains": {
-    "mobile": 7
+    "mobile": 1
    },
-   "n_projects": 2,
-   "related": [
-    "FS-73",
-    "FS-71"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-73": {
    "name": "Native build started without a host preflight (SDK path, UTF-8 locale, disk, gitignored config)",
@@ -2678,16 +2076,14 @@
     "Run df -h before each rebuild and clear regenerable caches (DerivedData, Gradle build outputs) between builds, not after a failure"
    ],
    "portable": true,
-   "count": 11,
+   "count": 5,
    "domains": {
-    "mobile": 8,
-    "cross-cutting": 3
+    "mobile": 4,
+    "cross-cutting": 1
    },
    "n_projects": 2,
    "related": [
-    "FS-72",
     "FS-71",
-    "FS-75",
     "FS-42"
    ]
   },
@@ -2707,9 +2103,9 @@
     "Before changing layout for 'clipping', zoom into the glyphs in Arabic on device to tell vertical font clipping from overflow"
    ],
    "portable": true,
-   "count": 5,
+   "count": 1,
    "domains": {
-    "mobile": 5
+    "mobile": 1
    },
    "n_projects": 1,
    "related": []
@@ -2731,15 +2127,12 @@
     "Read a release helper's actual body before relying on a runbook's description of it, and correct the runbook"
    ],
    "portable": true,
-   "count": 6,
+   "count": 2,
    "domains": {
-    "mobile": 6
+    "mobile": 2
    },
    "n_projects": 1,
-   "related": [
-    "FS-73",
-    "FS-45"
-   ]
+   "related": []
   },
   "FS-76": {
    "name": "Native capability added without its signing, entitlement, packaging or store-policy counterpart",
@@ -2761,18 +2154,12 @@
     "Before every submission diff the live App Store Connect App Privacy labels against the repo's privacy doc field by field and remove declared-but-unused data types"
    ],
    "portable": true,
-   "count": 9,
+   "count": 3,
    "domains": {
-    "mobile": 8,
-    "cross-cutting": 1
+    "mobile": 3
    },
-   "n_projects": 3,
-   "related": [
-    "L-store-submission-state-unchecked",
-    "FS-42",
-    "FS-13",
-    "FS-18"
-   ]
+   "n_projects": 2,
+   "related": []
   },
   "FS-77": {
    "name": "Gated app flow (onboarding, paywall, restore) kept consistent only by navigation order",
@@ -2792,32 +2179,9 @@
     "Cap restored navigation to [tab, leaf] and suppress persistence listeners while a restore replay runs; test the back-press count after a cold start"
    ],
    "portable": true,
-   "count": 6,
+   "count": 2,
    "domains": {
-    "mobile": 6
-   },
-   "n_projects": 1,
-   "related": []
-  },
-  "FS-78": {
-   "name": "Manual RTL flip stacked on a layer that already auto-mirrors",
-   "family": "fe-render-interaction",
-   "moment": "implement",
-   "mechanism": "Under I18nManager RTL, Yoga mirrors left/right and absolute positions, React Navigation's native header back button and some icon sets mirror themselves, and custom icon components do not. Code adds scaleX(-1) or I18nManager.isRTL left/right swaps on top of an auto-mirroring layer, which double-flips back to the wrong direction; a fix that then removes the flip everywhere breaks the path that doesn't mirror. Each render path behaves differently and only an RTL device check shows it.",
-   "trigger_signals": [
-    "a style checks I18nManager.isRTL to swap left/right, borderLeft/borderRight or margins",
-    "a directional icon (chevron, arrow, back) wrapped in scaleX(-1) or an rtlFlip helper",
-    "the same glyph rendered through a native navigation header and through a custom shared icon component"
-   ],
-   "preventive_checks": [
-    "Use logical start/end properties (marginStart, borderStartWidth, start) instead of manual isRTL swaps",
-    "Before adding a manual flip, check on device in RTL whether that exact render path already mirrors",
-    "When fixing one RTL direction bug, grep every render path of that icon and verify each one on device"
-   ],
-   "portable": true,
-   "count": 3,
-   "domains": {
-    "mobile": 3
+    "mobile": 2
    },
    "n_projects": 1,
    "related": []
@@ -2842,17 +2206,12 @@
     "Parse strictly (invalid input raises, never returns empty) and refuse a destructive sync on empty input unless it is explicitly confirmed"
    ],
    "portable": true,
-   "count": 6,
+   "count": 1,
    "domains": {
-    "mobile": 5,
-    "backend": 1
+    "mobile": 1
    },
-   "n_projects": 3,
-   "related": [
-    "FS-67",
-    "FS-13",
-    "FS-08"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-80": {
    "name": "Temporary debug bypass or backdoor left in a shipped auth path",
@@ -2870,9 +2229,9 @@
     "Keep a test asserting the security gate rejects the unverified/unauthorized case"
    ],
    "portable": true,
-   "count": 3,
+   "count": 1,
    "domains": {
-    "mobile": 3
+    "mobile": 1
    },
    "n_projects": 1,
    "related": []
@@ -2896,17 +2255,16 @@
     "Before blaming the bundler for MODULE_NOT_FOUND/ENOENT, check .next artifact mtimes and which process last wrote them"
    ],
    "portable": true,
-   "count": 11,
+   "count": 7,
    "domains": {
-    "web-frontend": 2,
-    "cross-cutting": 9
+    "cross-cutting": 7
    },
    "n_projects": 1,
    "related": [
-    "L-deploy-script-gate-unreliable",
     "FS-83",
     "FS-39",
-    "FS-34"
+    "L-deploy-script-gate-unreliable",
+    "FS-20"
    ]
   },
   "FS-82": {
@@ -2925,11 +2283,11 @@
     "Write a mass-assignment test per PATCH endpoint that tries every server-managed/read-only field and asserts it is ignored or rejected; declare read_only_fields explicitly"
    ],
    "portable": true,
-   "count": 4,
+   "count": 1,
    "domains": {
-    "backend": 4
+    "backend": 1
    },
-   "n_projects": 2,
+   "n_projects": 1,
    "related": []
   },
   "FS-83": {
@@ -2951,16 +2309,15 @@
     "Set align-self or width explicitly for controls inside flex-column rows, and add position/size assertions (not only presence) for ported headers and action rows"
    ],
    "portable": true,
-   "count": 12,
+   "count": 5,
    "domains": {
-    "web-frontend": 12
+    "web-frontend": 5
    },
    "n_projects": 1,
    "related": [
     "FS-81",
-    "FS-20",
     "FS-34",
-    "FS-36"
+    "FS-03"
    ]
   },
   "FS-84": {
@@ -2984,18 +2341,15 @@
     "After removing a dependency, pip show / pip list inside the built image to confirm it is gone and run a bare import smoke test in a throwaway container on the target arch"
    ],
    "portable": true,
-   "count": 16,
+   "count": 7,
    "domains": {
-    "cross-cutting": 11,
-    "backend": 4,
-    "web-frontend": 1
+    "backend": 2,
+    "web-frontend": 1,
+    "cross-cutting": 4
    },
-   "n_projects": 5,
+   "n_projects": 3,
    "related": [
-    "FS-29",
-    "FS-42",
-    "FS-35",
-    "FS-90"
+    "FS-29"
    ]
   },
   "FS-85": {
@@ -3021,19 +2375,14 @@
     "For each new variant, walk every generic handler of the enum (watchdog timeouts, stale rules, retry budgets, recovery predicates, reverse transitions such as orphaned -> live) and test the variant through each"
    ],
    "portable": true,
-   "count": 22,
+   "count": 5,
    "domains": {
-    "web-frontend": 9,
-    "backend": 11,
-    "mobile": 2
+    "web-frontend": 3,
+    "backend": 1,
+    "mobile": 1
    },
-   "n_projects": 3,
-   "related": [
-    "FS-101",
-    "FS-93",
-    "FS-63",
-    "FS-55"
-   ]
+   "n_projects": 2,
+   "related": []
   },
   "FS-86": {
    "name": "Hand-rolled CSS geometry trusted without a real render",
@@ -3054,16 +2403,16 @@
     "When one pseudo-element draws two lines, override only the specific side (border-top: 0), never the border shorthand"
    ],
    "portable": true,
-   "count": 14,
+   "count": 10,
    "domains": {
-    "web-frontend": 14
+    "web-frontend": 10
    },
    "n_projects": 3,
    "related": [
     "FS-97",
-    "FS-23",
     "FS-53",
-    "FS-90"
+    "FS-23",
+    "FS-20"
    ]
   },
   "FS-87": {
@@ -3084,10 +2433,10 @@
     "Before every store submission walk the login flow on a fresh device as a user with no SSO account and confirm the fallback path is visible without prior knowledge"
    ],
    "portable": true,
-   "count": 5,
+   "count": 2,
    "domains": {
-    "backend": 3,
-    "mobile": 2
+    "backend": 1,
+    "mobile": 1
    },
    "n_projects": 1,
    "related": []
@@ -3108,9 +2457,9 @@
     "Test sign-in on a build installed from the Play internal track, not only a sideloaded APK, before promoting"
    ],
    "portable": true,
-   "count": 5,
+   "count": 3,
    "domains": {
-    "mobile": 5
+    "mobile": 3
    },
    "n_projects": 2,
    "related": []
@@ -3133,19 +2482,12 @@
     "Put a local, no-DB check over every derived artifact (pre-push or unit test) so drift fails before CI"
    ],
    "portable": true,
-   "count": 6,
+   "count": 1,
    "domains": {
-    "cross-cutting": 3,
-    "backend": 2,
     "web-frontend": 1
    },
-   "n_projects": 2,
-   "related": [
-    "FS-91",
-    "FS-92",
-    "FS-45",
-    "FS-18"
-   ]
+   "n_projects": 1,
+   "related": []
   },
   "FS-90": {
    "name": "Repo tooling bound to one machine's interpreter or to an unprovisioned worktree",
@@ -3171,48 +2513,15 @@
     "At dispatch, have the orchestrator write every git-ignored runtime file the hooks read (e.g. a hook mode file set to unattended) into each lane worktree at creation, and assert it exists before starting the lane"
    ],
    "portable": true,
-   "count": 29,
+   "count": 15,
    "domains": {
-    "cross-cutting": 29
+    "cross-cutting": 15
    },
-   "n_projects": 6,
+   "n_projects": 4,
    "related": [
     "FS-97",
-    "FS-101",
-    "FS-86",
-    "L-run-dirties-tracked-tree"
-   ]
-  },
-  "FS-91": {
-   "name": "Written claim in docs, comments or commit prose not re-derived from what it cites",
-   "family": "verification-claims",
-   "moment": "verify",
-   "mechanism": "Docstrings, whitepaper paragraphs, case source fields, adjudications and commit bodies state facts from the plan's prediction, from memory or from a copied note, not from a fresh run or a read of the source. Examples: 'this case now passes', 'this case proves end-to-end routing', a precedent's numbers, another file's note on wiring status. Reviewers catch the mismatch late, or it misdirects later planning.",
-   "trigger_signals": [
-    "writing a docstring, comment or doc sentence saying a named test or case passes or proves a behavior",
-    "quoting another file's descriptive note (catalog notes, scope or wiring status) into new docs or a case's source field",
-    "a commit body, adjudication or PR description citing numbers, thresholds or commit history from another document",
-    "prose written in the same session as the plan that predicted the outcome",
-    "a hand-assembled .patch file or apply instruction committed into a report"
-   ],
-   "preventive_checks": [
-    "Run the exact test or case and cite its result next to any 'now passes' claim; if it still fails, write the outcome as expected, not achieved",
-    "Before describing what a case proves, trace the runner function it actually invokes and name that code path",
-    "Re-verify any quoted state note against current code instead of copying it",
-    "Open the cited document and quote its exact numbers and SHAs instead of paraphrasing from memory",
-    "Produce patch notes with git diff from a scratch branch and run git apply --check on a clean checkout before committing"
-   ],
-   "portable": true,
-   "count": 6,
-   "domains": {
-    "backend": 3,
-    "cross-cutting": 3
-   },
-   "n_projects": 2,
-   "related": [
-    "FS-89",
-    "FS-35",
-    "FS-45",
+    "FS-14",
+    "FS-02",
     "FS-04"
    ]
   },
@@ -3234,19 +2543,13 @@
     "When extending a hashed model, follow the existing empty-value-drop convention and run the hash-stability regression tests"
    ],
    "portable": true,
-   "count": 6,
+   "count": 2,
    "domains": {
-    "backend": 4,
     "cross-cutting": 1,
     "mobile": 1
    },
-   "n_projects": 3,
-   "related": [
-    "FS-89",
-    "FS-93",
-    "FS-42",
-    "FS-33"
-   ]
+   "n_projects": 2,
+   "related": []
   },
   "FS-93": {
    "name": "Live service config edited without a parse check and a post-restart re-read",
@@ -3267,17 +2570,15 @@
     "Assert each loaded secret's length/prefix at startup (log the length, never the value) and lint .env files for text after the value before deploying"
    ],
    "portable": true,
-   "count": 10,
+   "count": 5,
    "domains": {
-    "backend": 5,
-    "cross-cutting": 5
+    "cross-cutting": 3,
+    "backend": 2
    },
-   "n_projects": 6,
+   "n_projects": 4,
    "related": [
-    "FS-92",
-    "FS-85",
-    "FS-42",
-    "FS-12"
+    "FS-18",
+    "FS-26"
    ]
   },
   "FS-94": {
@@ -3297,55 +2598,9 @@
     "At each concurrency increase, re-run the scenario that flaked before, and prefer removing the network dependency (a host-provisioned tool) over tuning action inputs"
    ],
    "portable": true,
-   "count": 4,
+   "count": 1,
    "domains": {
-    "cross-cutting": 4
-   },
-   "n_projects": 2,
-   "related": []
-  },
-  "FS-95": {
-   "name": "Worker-pool early-abort semantics assumed from the context manager",
-   "family": "contract-logic",
-   "moment": "implement",
-   "mechanism": "All work is submitted up front to a `with ThreadPoolExecutor(...)` block, and the code or a comment says a failure aborts the rest. But `__exit__` calls shutdown(wait=True) without cancel_futures, so every queued future still runs. Even with cancel_futures, a freed worker can grab one more queued item, so a test pinning an exact started-count flakes or fails deterministically.",
-   "trigger_signals": [
-    "all work submitted to a `with ThreadPoolExecutor`/ProcessPoolExecutor block while a requirement says the first failure should stop the remaining work",
-    "a test or brief specifying an exact count of tasks started before cancellation",
-    "replacing a sequential loop that stopped at the first error with a pool"
-   ],
-   "preventive_checks": [
-    "Call pool.shutdown(wait=True, cancel_futures=True) in a finally (or submit lazily), and test with more tasks than workers where task 0 raises, asserting started < total",
-    "Assert the guaranteed invariant (max in flight, started < total) rather than an exact count, and run the test 20+ times before trusting it",
-    "Compare how many tasks run on failure with the sequential loop being replaced"
-   ],
-   "portable": true,
-   "count": 2,
-   "domains": {
-    "backend": 2
-   },
-   "n_projects": 1,
-   "related": []
-  },
-  "FS-96": {
-   "name": "Extracted document value trusted without a field-format check and an independent control total",
-   "family": "contract-logic",
-   "moment": "implement",
-   "mechanism": "OCR, vision or text extraction assigns a value to a field from a low-fidelity read (a downscaled multi-row tile) or from its position on the line (the leading numeric token) rather than from the field's defining format. Visually similar digits (33.00 vs 30.00) and neighbouring numeric fields (a 3-decimal pack size in the retail slot) are substituted silently. Only a reconciliation against a printed control total that happens to cover that field exposes it, and net-only checks miss gross or retail errors.",
-   "trigger_signals": [
-    "a price, amount or quantity is read off a full-page or multi-row tile instead of a native-resolution crop of that single cell",
-    "a field is taken as 'the leading/Nth numeric token on the line' without checking its format (a currency slot showing 3 decimals)",
-    "the only reconciliation planned is against the net total while the document also prints gross, retail or group subtotals"
-   ],
-   "preventive_checks": [
-    "Re-read every extracted price/amount from a targeted native-resolution crop of its cell before accepting it",
-    "Validate each field's format before assigning it (currency has exactly 2 decimals; pack-size and quantity patterns differ) and send an explicit unknown (unit_retail: 0 for price-book resolution) instead of a guess",
-    "Reconcile every extracted column against each printed control it feeds: qty x price against gross and group subtotals, retail against the retail-dollar total, not only net"
-   ],
-   "portable": true,
-   "count": 2,
-   "domains": {
-    "cross-cutting": 2
+    "cross-cutting": 1
    },
    "n_projects": 1,
    "related": []
@@ -3373,18 +2628,16 @@
     "After the last lane of a wave merges, re-run every touched e2e spec on the merged tree, with layout overflow assertions at the target widths (e.g. 1280), before reporting the build done"
    ],
    "portable": true,
-   "count": 17,
+   "count": 6,
    "domains": {
-    "cross-cutting": 6,
-    "backend": 3,
-    "web-frontend": 8
+    "web-frontend": 6
    },
-   "n_projects": 4,
+   "n_projects": 3,
    "related": [
     "FS-86",
+    "FS-04",
     "FS-90",
-    "FS-55",
-    "FS-34"
+    "FS-14"
    ]
   },
   "FS-98": {
@@ -3408,32 +2661,9 @@
     "For cross-window sync, list every piece of state the secondary window derives from the main one (auth, workspace, dependent pickers) and decide per piece when it follows (sign-in only vs every switch); e2e sign-out/sign-in in window A and assert window B"
    ],
    "portable": true,
-   "count": 15,
+   "count": 2,
    "domains": {
-    "web-frontend": 15
-   },
-   "n_projects": 1,
-   "related": []
-  },
-  "FS-99": {
-   "name": "Document-parsing heuristic tuned on synthetic or single sample documents",
-   "family": "contract-logic",
-   "moment": "plan",
-   "mechanism": "Parsers and change detectors for real-world documents (Word BRDs through pandoc, meeting transcripts, minutes) are built against synthetic fixtures or tuned from one real sample: a colon-prefix speaker rule, a TOC line pattern, a heading-level rule, a noise-suppression skip rule. The next document differs (heading style != numbering, TOC kept as content, requirements authored as tables, a body that is all front matter, 'Action items:' headings), and the heuristic misreads or deletes real content. The real-document gate runs last, so the misfit surfaces at the end of the build.",
-   "trigger_signals": [
-    "a spec names real-document risk for an import/parse feature while all fixtures are synthetic",
-    "changing a parsing heuristic because of one real document",
-    "a skip or strip rule keyed on a loose line pattern or an absence condition (no anchors, colon prefix, TOC-shaped line)"
-   ],
-   "preventive_checks": [
-    "Get several real documents at plan time (ask the user for customer samples) and run the real-document import gate from the first parser task, not in a final lane",
-    "Keep a corpus of edge-shaped fixtures (style != numbering, TOC, table-authored requirements, doc-control tables, an all-front-matter body, 'Heading:' lines) and run every heuristic change against all of them",
-    "Give every removal or skip heuristic a negative example, confirm matches against structure (TOC entries map to real headings) before deleting content, and guard a generalized fix with the condition of the sample it came from"
-   ],
-   "portable": true,
-   "count": 6,
-   "domains": {
-    "backend": 6
+    "web-frontend": 2
    },
    "n_projects": 1,
    "related": []
@@ -3456,11 +2686,9 @@
     "Store the base version with a draft and warn or drop it when the server version moved; key trackers by entity id so a resume event applies idempotently"
    ],
    "portable": true,
-   "count": 9,
+   "count": 3,
    "domains": {
-    "backend": 7,
-    "cross-cutting": 1,
-    "web-frontend": 1
+    "backend": 3
    },
    "n_projects": 1,
    "related": []
@@ -3483,92 +2711,11 @@
     "Split the merge gate in two tiers: BLOCKING = typecheck, lint, repo guards, unit tests, the lane's own specs and the lane's own screens in wide specs (a few minutes); NON-BLOCKING post-merge sweep on the integration tip = every broad spec the change reaches, with an alert naming the merge on red; one full scoped run at the end. A change to generated or shared UI files must not widen the blocking tier to every screen"
    ],
    "portable": true,
-   "count": 14,
-   "domains": {
-    "cross-cutting": 11,
-    "web-frontend": 2,
-    "backend": 1
-   },
-   "n_projects": 2,
-   "related": [
-    "FS-85",
-    "FS-63",
-    "FS-55",
-    "FS-40"
-   ]
-  },
-  "FS-102": {
-   "name": "Performance lever chosen or credited without profiling, mechanism check or a controlled quiet-host A/B",
-   "family": "verification-claims",
-   "moment": "plan",
-   "mechanism": "Speed-up work picks a lever from a plan's premise (backend cost dominates, per-worker servers cap width, CONN_MAX_AGE pools connections, prepare_threshold caches plans) without a per-component time breakdown or a check that the mechanism is actually active at runtime, then judges it from single-shot wall-clock runs on a host shared with other lanes (load average 20-142). Inert levers get credited, real ones look like regressions, and ms budgets asserted inside a parallel suite fail by load, not code.",
-   "trigger_signals": [
-    "a perf lane or brief assigns a lever to a layer (backend, DB driver, server count) before a per-test or per-request time breakdown exists",
-    "a settings comment or plan claims a driver/runtime option speeds things up (CONN_MAX_AGE under ASGI/Daphne, psycopg prepare_threshold, statement cache)",
-    "a before/after timing claim from one run each, on a machine where other agents, lanes or suites are running",
-    "several parallel lanes each asked to prove a speed-up with wall-clock benches on the same host",
-    "a test asserting a p95/ms budget that runs inside the default xdist/parallel suite or on shared CI hardware"
-   ],
-   "preventive_checks": [
-    "Profile one representative test or request first (API wall vs render/Vite vs setup, CPU per component at target width) and size the lever's ceiling before dispatching work on it",
-    "Prove the lever's mechanism is live before crediting it: pg_stat_database.sessions before/after N requests for connection reuse, pg_prepared_statements and EXPLAIN planning time for plan caching, the resolved settings module for config levers",
-    "Run A/B as interleaved pairs (ABBA/BAAB) from the same DB state under a host-wide bench lock, record load average per run, never run your own probes during a bench, and require the delta to exceed the spread of repeats",
-    "Gate perf in the main suite on query counts or other load-independent measures; move wall-clock ms budgets behind a marker run serially on a quiet host"
-   ],
-   "portable": true,
    "count": 8,
    "domains": {
     "cross-cutting": 5,
-    "backend": 3
-   },
-   "n_projects": 1,
-   "related": [
-    "FS-35",
-    "FS-34",
-    "FS-07",
-    "FS-09"
-   ]
-  },
-  "FS-103": {
-   "name": "Column or renderer definitions rebuilt from volatile inputs remount the subtree",
-   "family": "fe-render-interaction",
-   "moment": "implement",
-   "mechanism": "A table or list derives its column definitions, cell renderers or component types from volatile inputs (viewport width read in JS, a timer or flash state, inline handlers). When an input changes, even transiently, the UI framework sees new definition identities and remounts every cell, so local state inside them (an open menu, focus, an edit in progress) is dropped. Human testing at one stable width passes; resize events, transient layout values or a parallel suite surface it.",
-   "trigger_signals": [
-    "column defs, cell renderers or component types computed inside render or memoized on viewport width, flash/timer state or inline callbacks",
-    "a JS width or matchMedia check choosing which columns or layout a table renders",
-    "an open menu, popover or inline editor that lives inside a table cell"
-   ],
-   "preventive_checks": [
-    "Switch layouts with CSS breakpoints instead of JS-chosen column sets",
-    "Keep column and renderer definitions identity-stable (module scope or memo with stable deps) and pass volatile values and handlers through context, table meta or refs",
-    "E2E: open the in-cell menu, fire a resize (including a transient tiny width) or the data/timer change, and assert the menu stays open"
-   ],
-   "portable": true,
-   "count": 2,
-   "domains": {
-    "web-frontend": 2
-   },
-   "n_projects": 1,
-   "related": []
-  },
-  "FS-104": {
-   "name": "Smoke or verification write run against a live production target",
-   "family": "deploy-infra",
-   "moment": "deploy",
-   "mechanism": "A smoke test or verification step performs a real write (deploy, publish, send) against a live production site or tenant because it is the closest real target. The write has side effects beyond the test itself, such as moving a public 'latest' alias or notifying users, so real visitors see test content. Read-only probes would not have changed anything; the side effect is noticed only by a later sweep or a user.",
-   "trigger_signals": [
-    "a smoke, canary or go-live check that deploys, publishes or sends against an existing live site, tenant or channel",
-    "an operation that updates a shared pointer as a side effect (latest alias, default version, pinned release)"
-   ],
-   "preventive_checks": [
-    "Smoke-test writes against a dedicated throwaway target; use read-only probes on live targets",
-    "Before any write on a live target list its side effects (aliases, pointers, notifications) and diff the public state before and after"
-   ],
-   "portable": true,
-   "count": 1,
-   "domains": {
-    "cross-cutting": 1
+    "web-frontend": 2,
+    "backend": 1
    },
    "n_projects": 1,
    "related": []
@@ -3595,9 +2742,9 @@
     "Run one supervision loop on a schedule (launchd/systemd or a scheduled agent) that checks every lane's state, heartbeat age and queue, instead of hand-written watchers per incident"
    ],
    "portable": true,
-   "count": 8,
+   "count": 2,
    "domains": {
-    "cross-cutting": 8
+    "cross-cutting": 2
    },
    "n_projects": 1,
    "related": []
@@ -3623,33 +2770,9 @@
     "After a push, read the run back: totals, executed vs skipped, evidence count, and compare them with the runner's own summary"
    ],
    "portable": true,
-   "count": 5,
+   "count": 1,
    "domains": {
-    "backend": 1,
-    "cross-cutting": 4
-   },
-   "n_projects": 1,
-   "related": []
-  },
-  "FS-107": {
-   "name": "New obligation or notification enabled by default for existing callers",
-   "family": "contract-logic",
-   "moment": "plan",
-   "mechanism": "A finalize step, a new notification type or a new background check becomes active by default for every caller or existing user: a pending obligation (an expected upload, an acknowledgement) that a timer later escalates, or a new event that a stored wildcard preference or master switch opts everyone into. Callers that never intended to take part create stalled records, false alarms and auto-filed tickets, or existing users start receiving messages they never asked for. Opt-out defaults hide it until the timer fires or the deploy reaches production.",
-   "trigger_signals": [
-    "a finalize, close or submit step that creates a pending record a sweeper later escalates or notifies on",
-    "a boolean like *_expected / *_required defaulting to true, or inferred from weak signals",
-    "a new notification or event type evaluated against stored wildcard or master-switch preferences ({*: true})"
-   ],
-   "preventive_checks": [
-    "Make the obligation opt-in by the caller that will fulfil it; default off",
-    "Test that the plain path (no opt-in) creates nothing pending and never escalates; a late fulfilment may reopen it",
-    "Test an existing user's stored preferences (wildcards, master switch) against the new event and assert the documented default wins"
-   ],
-   "portable": true,
-   "count": 2,
-   "domains": {
-    "backend": 2
+    "cross-cutting": 1
    },
    "n_projects": 1,
    "related": []
@@ -3669,9 +2792,9 @@
     "Bound the first run: dry-run count the rows it would act on, skip items older than a cutoff, and release any backlog deliberately"
    ],
    "portable": true,
-   "count": 2,
+   "count": 1,
    "domains": {
-    "backend": 2
+    "backend": 1
    },
    "n_projects": 1,
    "related": []
@@ -3691,9 +2814,8 @@
     "Test the resolver never arriving: kill the watcher or drop the callback, advance the clock past the deadline, and assert the state ends and liveness resumes"
    ],
    "portable": true,
-   "count": 2,
+   "count": 1,
    "domains": {
-    "backend": 1,
     "cross-cutting": 1
    },
    "n_projects": 1,
@@ -3714,9 +2836,9 @@
     "Admit one job at a time with a cooldown about as long as a job's ramp, decide on a sampled window rather than one reading, and keep a hard cap on concurrent heavy jobs"
    ],
    "portable": true,
-   "count": 3,
+   "count": 2,
    "domains": {
-    "cross-cutting": 3
+    "cross-cutting": 2
    },
    "n_projects": 1,
    "related": []
@@ -3775,10 +2897,10 @@
    },
    "n_projects": 3,
    "related": [
-    "FS-90",
-    "FS-20",
-    "FS-23",
-    "FS-09"
+    "FS-05",
+    "FS-02",
+    "FS-09",
+    "FS-90"
    ]
   },
   "L-loose-selector-destructive-op": {
@@ -3833,9 +2955,9 @@
    "n_projects": 2,
    "related": [
     "FS-81",
+    "FS-08",
     "FS-39",
-    "FS-34",
-    "FS-03"
+    "FS-23"
    ]
   },
   "L-store-submission-state-unchecked": {
@@ -3863,9 +2985,6 @@
    },
    "n_projects": 2,
    "related": [
-    "FS-76",
-    "FS-71",
-    "FS-45",
     "FS-11"
    ]
   },
@@ -3946,25 +3065,9 @@
    ],
    "description": "Read-side API work: list or detail serializers with per-row fields, counts/sums/rollups, dashboard metrics, new filter dimensions on a scoped list, tree/hierarchy payloads, and query-count or perf tuning of those reads.",
    "predicts": {
-    "FS-06": 27,
-    "FS-07": 6,
-    "FS-03": 4,
-    "FS-26": 12,
-    "FS-02": 2,
-    "FS-38": 5,
-    "FS-15": 1,
-    "FS-21": 1,
-    "FS-41": 2,
-    "FS-22": 1,
-    "FS-19": 2,
-    "FS-16": 2,
-    "FS-60": 1,
-    "FS-55": 3,
-    "FS-23": 1,
-    "FS-31": 1,
-    "FS-63": 1,
-    "FS-97": 1,
-    "FS-42": 1
+    "FS-06": 4,
+    "FS-19": 1,
+    "FS-55": 1
    }
   },
   "write-endpoint": {
@@ -3988,31 +3091,13 @@
    ],
    "description": "Write-side API work: create/PATCH/upsert handlers, bulk or batch variants of a single-row action, sync/apply services, error-to-HTTP mapping, and read-after-write paths.",
    "predicts": {
-    "FS-25": 5,
-    "FS-32": 3,
-    "FS-06": 5,
-    "FS-82": 3,
-    "FS-60": 3,
-    "FS-49": 7,
-    "FS-54": 1,
-    "FS-07": 14,
-    "FS-26": 5,
-    "FS-40": 6,
-    "FS-04": 2,
-    "FS-16": 1,
-    "FS-03": 3,
-    "FS-22": 2,
-    "FS-57": 1,
-    "FS-21": 3,
-    "FS-59": 2,
-    "FS-52": 1,
-    "FS-47": 1,
-    "FS-51": 1,
-    "FS-23": 1,
-    "FS-55": 2,
-    "FS-15": 1,
     "FS-100": 1,
+    "FS-22": 1,
+    "FS-82": 1,
     "FS-48": 1,
+    "FS-07": 1,
+    "FS-26": 1,
+    "FS-21": 1,
     "FS-69": 1
    }
   },
@@ -4037,17 +3122,9 @@
    ],
    "description": "Any view, nested sub-route, relation/linking endpoint, move/reparent or list-of-ids write that accepts an id from the client and must resolve it inside the caller's workspace/org/location scope.",
    "predicts": {
-    "FS-16": 39,
-    "FS-25": 1,
-    "FS-41": 1,
-    "FS-37": 1,
-    "FS-06": 1,
-    "FS-51": 1,
-    "FS-63": 2,
-    "FS-38": 4,
-    "FS-07": 1,
     "FS-04": 1,
-    "FS-55": 1
+    "FS-55": 1,
+    "FS-16": 1
    }
   },
   "permissions-auth": {
@@ -4071,29 +3148,15 @@
    ],
    "description": "Adding or narrowing a permission gate, changing a role's codename set, RLS policies, login/session/token-mint endpoints, permission-gated UI, and the tests that enforce them.",
    "predicts": {
-    "FS-37": 20,
-    "FS-25": 2,
-    "FS-21": 1,
-    "FS-04": 5,
-    "FS-26": 1,
-    "FS-23": 3,
-    "FS-36": 1,
-    "FS-35": 2,
-    "FS-01": 1,
-    "FS-31": 4,
-    "FS-19": 3,
-    "FS-07": 4,
-    "FS-16": 1,
-    "FS-80": 1,
-    "FS-12": 1,
-    "FS-22": 1,
-    "FS-32": 1,
-    "FS-15": 2,
     "FS-03": 2,
     "FS-38": 2,
     "FS-101": 1,
+    "FS-07": 1,
+    "FS-37": 1,
+    "FS-31": 1,
     "FS-87": 1,
     "FS-06": 1,
+    "FS-23": 1,
     "FS-11": 1
    }
   },
@@ -4118,16 +3181,7 @@
    ],
    "description": "Serializer validators or parsers that ingest client, bot, CSV, HTML or free-form input: type guards, bounds, max_length, sanitization, date sanity checks.",
    "predicts": {
-    "FS-21": 34,
-    "FS-15": 3,
-    "FS-26": 4,
-    "FS-03": 1,
-    "FS-48": 1,
-    "FS-25": 1,
-    "FS-82": 1,
-    "FS-04": 1,
-    "FS-63": 1,
-    "FS-51": 1
+    "FS-21": 6
    }
   },
   "third-party-integration": {
@@ -4151,21 +3205,12 @@
    ],
    "description": "Building or changing a client for an external system (chat platform, email/SMS provider, payment rail, HR system, AI vendor): pagination, idempotency, None bodies, trigger conditions, per-entity vs bulk calls, revoke flows.",
    "predicts": {
-    "FS-32": 2,
-    "FS-06": 4,
-    "FS-42": 17,
-    "FS-55": 2,
-    "FS-26": 1,
-    "FS-15": 4,
-    "FS-40": 1,
-    "FS-37": 3,
-    "FS-25": 4,
-    "FS-33": 1,
-    "FS-03": 10,
-    "FS-09": 1,
-    "FS-22": 3,
+    "FS-03": 7,
     "FS-29": 1,
+    "FS-22": 1,
+    "FS-15": 1,
     "FS-36": 1,
+    "FS-42": 2,
     "FS-14": 2
    }
   },
@@ -4190,26 +3235,9 @@
    ],
    "description": "Side effects that must be ordered against a DB commit or delivery outcome: cache deletes, provisioning chains, notification/email sends, outbox dispatch paths, sent-ledgers and alerting.",
    "predicts": {
-    "FS-32": 11,
-    "FS-15": 1,
-    "FS-07": 5,
-    "FS-27": 1,
-    "FS-25": 3,
-    "FS-40": 2,
-    "FS-23": 1,
-    "FS-06": 2,
-    "FS-31": 5,
-    "FS-95": 1,
-    "FS-09": 1,
-    "FS-59": 2,
-    "FS-03": 2,
-    "FS-18": 1,
-    "FS-19": 1,
-    "FS-85": 1,
-    "FS-107": 2,
-    "FS-108": 1,
-    "FS-12": 1,
-    "FS-100": 1
+    "FS-100": 1,
+    "FS-03": 1,
+    "FS-25": 1
    }
   },
   "schema-model-change": {
@@ -4233,23 +3261,8 @@
    ],
    "description": "Schema-level work: new models or fields, NOT NULL/defaults on a shared DB, uniqueness constraints, soft-delete managers, cascade/restore on self-referential trees.",
    "predicts": {
-    "FS-44": 14,
-    "FS-38": 13,
-    "FS-40": 3,
-    "FS-07": 1,
-    "FS-27": 2,
-    "FS-36": 1,
-    "FS-92": 1,
-    "FS-52": 3,
-    "FS-48": 1,
-    "FS-51": 1,
-    "FS-53": 2,
-    "FS-39": 5,
-    "FS-21": 2,
-    "FS-23": 1,
-    "FS-06": 1,
-    "FS-84": 1,
     "FS-05": 1,
+    "FS-44": 4,
     "FS-15": 1
    }
   },
@@ -4274,62 +3287,8 @@
    ],
    "description": "State machines and guards: allowed-transition tables, blocked/paused flags, undo/retry windows, review locks, status-gated actions spanning several enum values, concurrency locks.",
    "predicts": {
-    "FS-07": 5,
-    "FS-40": 7,
-    "FS-36": 2,
-    "FS-85": 11,
-    "FS-62": 1,
-    "FS-11": 1,
-    "FS-22": 1,
-    "FS-03": 3,
-    "FS-26": 3,
-    "FS-32": 2,
-    "FS-55": 3,
-    "FS-47": 1,
-    "FS-92": 1,
-    "FS-38": 4,
-    "FS-100": 4,
-    "FS-19": 2,
-    "FS-109": 1
-   }
-  },
-  "merge-clone-dedup": {
-   "title": "Write a merge, dedup, clone or copy routine over related records",
-   "domain": "backend",
-   "keywords": [
-    "merge",
-    "dedup",
-    "duplicate",
-    "clone",
-    "copy",
-    "consolidate",
-    "remap",
-    "heal",
-    "group",
-    "key",
-    "normalize",
-    "identity",
-    "survivor",
-    "rename"
-   ],
-   "description": "Routines that combine, duplicate or re-identify records: user/account merges, org clone engines, merge-candidate detection, dedup heuristics, rename/merge sweeps and the FKs they repoint.",
-   "predicts": {
-    "FS-23": 2,
-    "FS-55": 1,
-    "FS-03": 1,
-    "FS-52": 3,
-    "FS-63": 2,
-    "FS-51": 2,
-    "FS-26": 3,
-    "FS-38": 3,
-    "FS-21": 1,
-    "FS-60": 2,
-    "FS-25": 1,
-    "FS-54": 1,
-    "FS-07": 2,
-    "FS-27": 1,
-    "FS-50": 1,
-    "FS-39": 1
+    "FS-85": 2,
+    "FS-07": 1
    }
   },
   "seed-import-backfill": {
@@ -4352,106 +3311,14 @@
    ],
    "description": "Scripts and data migrations that populate or transform rows: seed/demo commands, external-system imports (Jira), backfills, delete-then-recreate migrations, create-or-reuse scripts.",
    "predicts": {
-    "FS-40": 4,
-    "FS-07": 8,
-    "FS-03": 2,
-    "FS-15": 7,
-    "FS-21": 6,
-    "FS-25": 2,
-    "FS-49": 1,
-    "FS-38": 1,
-    "FS-44": 2,
-    "FS-19": 1,
-    "FS-35": 5,
-    "FS-26": 4,
-    "FS-32": 1,
-    "FS-62": 1,
-    "FS-52": 2,
-    "FS-63": 2,
-    "FS-48": 1,
-    "FS-55": 1,
-    "FS-53": 1,
+    "FS-26": 1,
     "FS-108": 1,
+    "FS-15": 1,
+    "FS-35": 2,
     "FS-36": 1,
-    "FS-09": 1
-   }
-  },
-  "ledger-posting": {
-   "title": "Edit ledger / money posting logic (double-entry legs, credit polarity, amounts)",
-   "domain": "backend",
-   "keywords": [
-    "ledger",
-    "posting",
-    "debit",
-    "credit",
-    "leg",
-    "account",
-    "transaction",
-    "expense",
-    "check",
-    "deposit",
-    "payment",
-    "amount",
-    "sign",
-    "loan"
-   ],
-   "description": "Accounting write paths: posting and offsetting ledger legs, credit flags and signs, account_type resolution, denormalized totals, save() side effects, clearing/transfer links, payment validation.",
-   "predicts": {
-    "FS-54": 5,
-    "FS-57": 3,
-    "FS-48": 7,
-    "FS-47": 15,
-    "FS-62": 4,
-    "FS-03": 2,
-    "FS-59": 2,
-    "FS-49": 5,
-    "FS-26": 4,
-    "FS-06": 2,
-    "FS-40": 1,
-    "FS-55": 4,
-    "FS-52": 3,
-    "FS-07": 4,
-    "FS-11": 1,
-    "FS-21": 1,
-    "FS-58": 3,
-    "FS-14": 1,
-    "FS-25": 1
-   }
-  },
-  "financial-report": {
-   "title": "Build or change a financial report or total (P&L, balance sheet, statement)",
-   "domain": "backend",
-   "keywords": [
-    "report",
-    "pnl",
-    "profit",
-    "loss",
-    "balance",
-    "sheet",
-    "total",
-    "subtotal",
-    "statement",
-    "bucket",
-    "aggregate",
-    "account",
-    "net",
-    "income"
-   ],
-   "description": "Report-side accounting: P&L and balance-sheet views, subtotal vs grand-total paths, report grouping/merge keys, shared net-income helpers, monitors that read report figures.",
-   "predicts": {
-    "FS-56": 1,
-    "FS-51": 2,
-    "FS-58": 3,
-    "FS-06": 1,
-    "FS-62": 1,
-    "FS-48": 2,
-    "FS-26": 2,
     "FS-09": 1,
-    "FS-14": 1,
-    "FS-54": 2,
-    "FS-27": 1,
-    "FS-49": 1,
-    "FS-55": 1
+    "FS-40": 1,
+    "FS-25": 1
    }
   },
   "live-data-fix-reconcile": {
@@ -4475,36 +3342,12 @@
    ],
    "description": "Operating on real data: one-off cleanup or bulk delete scripts, balance-sheet reconcile and day rebuilds, drift/violation scanners, audit reports over many locations, manage.py against prod.",
    "predicts": {
-    "FS-36": 2,
-    "FS-65": 2,
-    "FS-09": 7,
-    "FS-59": 2,
-    "FS-06": 4,
-    "FS-56": 9,
-    "FS-14": 10,
-    "FS-50": 16,
-    "FS-57": 5,
-    "FS-03": 5,
-    "FS-64": 2,
-    "FS-27": 1,
-    "FS-11": 2,
-    "FS-58": 1,
-    "FS-63": 2,
-    "FS-26": 2,
-    "FS-49": 1,
-    "FS-53": 3,
-    "FS-55": 4,
-    "FS-54": 2,
-    "FS-51": 2,
-    "FS-48": 2,
-    "FS-30": 1,
-    "FS-41": 1,
-    "FS-47": 1,
-    "FS-60": 2,
-    "FS-21": 1,
     "L-loose-selector-destructive-op": 1,
     "FS-42": 1,
-    "FS-66": 5
+    "FS-66": 5,
+    "FS-36": 1,
+    "FS-03": 1,
+    "FS-55": 1
    }
   },
   "llm-extraction-pipeline": {
@@ -4527,16 +3370,7 @@
    ],
    "description": "Agentic document pipelines: rasterizing PDFs, OCR/vision reads, barcode decoding, LLM-authored callback payloads, reconciliation gates before apply, retry/timeout loops.",
    "predicts": {
-    "FS-29": 8,
-    "FS-21": 3,
-    "FS-58": 1,
-    "FS-25": 1,
-    "FS-96": 1,
-    "FS-15": 2,
-    "FS-26": 1,
-    "FS-55": 1,
-    "FS-11": 1,
-    "FS-35": 1
+    "FS-15": 1
    }
   },
   "fe-state-hooks": {
@@ -4559,21 +3393,11 @@
    ],
    "description": "Client state plumbing in React: useState seeded from async data, useEffect resets, refs and one-shot flags, URL query-state patches, module-level external stores, selection registries.",
    "predicts": {
-    "FS-03": 2,
-    "FS-01": 28,
-    "FS-22": 2,
-    "FS-07": 1,
-    "FS-13": 1,
-    "FS-11": 1,
-    "FS-23": 2,
-    "FS-32": 1,
-    "FS-62": 1,
-    "FS-100": 1,
-    "FS-103": 1,
     "FS-40": 1,
     "FS-10": 1,
     "FS-68": 1,
-    "FS-26": 2
+    "FS-26": 2,
+    "FS-01": 2
    }
   },
   "fe-rtk-query": {
@@ -4596,20 +3420,11 @@
    ],
    "description": "Frontend data layer: injectEndpoints, tag wiring and invalidation, paginated-envelope transforms, query-arg key names, data vs currentData on arg changes, mutation error toasts.",
    "predicts": {
-    "FS-25": 10,
-    "FS-15": 2,
-    "FS-27": 2,
-    "FS-03": 2,
-    "FS-31": 17,
-    "FS-01": 11,
-    "FS-23": 4,
-    "FS-19": 2,
-    "FS-22": 4,
-    "FS-10": 2,
-    "FS-41": 1,
-    "FS-07": 2,
-    "FS-32": 2,
-    "FS-09": 1
+    "FS-31": 2,
+    "FS-09": 1,
+    "FS-19": 1,
+    "FS-15": 1,
+    "FS-01": 1
    }
   },
   "fe-list-page": {
@@ -4632,24 +3447,11 @@
    ],
    "description": "List/table screens: server round-trip filtering/sorting, pagination controls, infinite scroll, empty states, column rendering of API fields.",
    "predicts": {
-    "FS-41": 12,
-    "FS-22": 4,
-    "FS-03": 1,
-    "FS-10": 3,
-    "FS-26": 3,
-    "FS-19": 1,
-    "FS-23": 1,
-    "FS-11": 2,
-    "FS-06": 3,
-    "FS-07": 1,
-    "FS-85": 2,
-    "FS-04": 2,
-    "FS-27": 2,
-    "FS-01": 1,
-    "FS-103": 1,
-    "FS-68": 1,
-    "FS-25": 1,
-    "FS-101": 1
+    "FS-101": 1,
+    "FS-06": 1,
+    "FS-27": 1,
+    "FS-11": 1,
+    "FS-85": 1
    }
   },
   "fe-interactive-component": {
@@ -4673,26 +3475,17 @@
    ],
    "description": "Interactive UI: overlays and focus management, pickers/multi-selects, form inputs, drag-and-drop, clickable SVG/chart/timeline elements, keyboard activation and accessibility.",
    "predicts": {
-    "FS-37": 1,
-    "FS-10": 55,
-    "FS-13": 8,
-    "FS-03": 4,
-    "FS-01": 9,
-    "FS-25": 1,
-    "FS-26": 7,
-    "FS-27": 10,
-    "FS-36": 4,
-    "FS-22": 4,
-    "FS-15": 6,
-    "FS-04": 3,
-    "FS-07": 1,
-    "FS-08": 2,
-    "FS-11": 4,
-    "FS-85": 3,
-    "FS-19": 2,
-    "FS-23": 2,
-    "FS-53": 1,
-    "FS-34": 1
+    "FS-10": 11,
+    "FS-04": 2,
+    "FS-11": 2,
+    "FS-34": 1,
+    "FS-15": 2,
+    "FS-27": 2,
+    "FS-85": 1,
+    "FS-36": 1,
+    "FS-03": 1,
+    "FS-26": 1,
+    "FS-01": 1
    }
   },
   "fe-styling-layout": {
@@ -4716,20 +3509,16 @@
    ],
    "description": "Visual work: CSS cascade and shared classes, dark-mode tokens, overlays' stacking, master-detail layouts, hand-rolled CSS geometry, print/PDF layouts, number/date display formatting.",
    "predicts": {
-    "FS-27": 3,
-    "FS-13": 44,
-    "FS-10": 5,
-    "FS-83": 12,
-    "FS-86": 14,
-    "FS-04": 2,
-    "FS-11": 3,
-    "FS-07": 1,
-    "FS-53": 1,
-    "FS-06": 1,
-    "FS-85": 1,
+    "FS-13": 10,
+    "FS-86": 10,
+    "FS-11": 1,
     "FS-19": 1,
+    "FS-83": 5,
     "FS-62": 3,
-    "FS-36": 1
+    "FS-36": 1,
+    "FS-10": 1,
+    "FS-27": 1,
+    "FS-04": 1
    }
   },
   "fe-routing-navigation": {
@@ -4751,18 +3540,7 @@
    ],
    "description": "Router and navigation work: new routes and their path ownership, guards/redirects, production menu allowlists, view-mode resolution from URL, link builders that carry scope params.",
    "predicts": {
-    "FS-23": 3,
-    "FS-26": 1,
-    "FS-04": 1,
-    "FS-09": 1,
-    "FS-51": 2,
-    "FS-22": 3,
-    "FS-03": 2,
-    "FS-11": 1,
-    "FS-10": 2,
-    "FS-77": 1,
-    "FS-01": 2,
-    "FS-85": 1,
+    "FS-22": 1,
     "FS-15": 1
    }
   },
@@ -4785,20 +3563,7 @@
    ],
    "description": "Desktop wrapper features: global shortcuts, native callback APIs, window positioning, capture flows, Electron build dirs in worktrees and isolated user-data profiles.",
    "predicts": {
-    "FS-01": 7,
-    "FS-26": 5,
-    "FS-02": 1,
-    "FS-35": 1,
-    "FS-98": 15,
-    "FS-19": 1,
-    "FS-29": 2,
-    "FS-63": 2,
-    "FS-76": 1,
-    "FS-13": 1,
-    "FS-07": 1,
-    "FS-42": 1,
-    "FS-21": 1,
-    "FS-03": 1
+    "FS-98": 2
    }
   },
   "mobile-screen": {
@@ -4822,24 +3587,18 @@
    ],
    "description": "React Native screen work: flex sizing, keyboard avoidance, tab-bar and safe-area clearance, focus-advance chains, loading states on slow taps, retry cards, boot gates, feed ordering, and localized/RTL/Arabic rendering (digits, lineHeight, mirroring).",
    "predicts": {
-    "FS-85": 2,
-    "FS-10": 3,
-    "FS-68": 6,
-    "FS-74": 4,
-    "FS-72": 7,
-    "FS-36": 3,
-    "FS-03": 1,
-    "FS-25": 1,
-    "FS-78": 3,
-    "FS-13": 4,
-    "FS-77": 4,
-    "FS-14": 1,
-    "FS-70": 3,
-    "FS-26": 4,
-    "FS-08": 1,
+    "FS-26": 3,
+    "FS-10": 1,
     "FS-01": 1,
+    "FS-13": 1,
+    "FS-85": 1,
     "FS-27": 1,
-    "FS-07": 2
+    "FS-72": 1,
+    "FS-36": 2,
+    "FS-77": 2,
+    "FS-07": 2,
+    "FS-74": 1,
+    "FS-70": 1
    }
   },
   "mobile-offline-sync": {
@@ -4861,9 +3620,7 @@
    ],
    "description": "Offline-first plumbing: reachability signals, offline banners, pull/prune guards, local SQLite schema versioning across branches.",
    "predicts": {
-    "FS-79": 5,
-    "FS-39": 1,
-    "FS-26": 1,
+    "FS-79": 1,
     "FS-35": 1
    }
   },
@@ -4887,13 +3644,10 @@
    ],
    "description": "Local native builds: expo prebuild, pod install, Gradle/Xcode builds, cache wipes, SDK env preflight, disk headroom, regenerating native projects after asset/config changes.",
    "predicts": {
-    "FS-73": 8,
-    "FS-05": 1,
-    "FS-75": 5,
-    "FS-76": 1,
-    "FS-55": 1,
-    "FS-09": 2,
+    "FS-09": 1,
     "FS-71": 1,
+    "FS-73": 3,
+    "FS-75": 2,
     "FS-45": 2
    }
   },
@@ -4918,25 +3672,20 @@
    ],
    "description": "Anything that goes through App Store Connect / Play Console: store uploads and release scripts, build numbers, signing keys and OAuth SHA-1s, listing assets and privacy labels, offer-code/promo redemption and sandbox vs production purchases.",
    "predicts": {
-    "FS-88": 5,
-    "FS-76": 6,
-    "FS-71": 10,
-    "FS-11": 3,
-    "FS-53": 5,
-    "FS-42": 8,
-    "FS-69": 11,
-    "FS-18": 2,
-    "FS-27": 1,
-    "FS-45": 2,
-    "FS-77": 1,
-    "FS-75": 1,
-    "FS-87": 2,
     "FS-90": 1,
     "FS-92": 1,
     "FS-73": 1,
+    "FS-76": 3,
+    "FS-71": 5,
+    "FS-88": 3,
     "FS-67": 1,
+    "FS-42": 4,
     "L-store-submission-state-unchecked": 7,
+    "FS-87": 1,
+    "FS-53": 3,
     "FS-80": 1,
+    "FS-11": 2,
+    "FS-69": 5,
     "FS-03": 1,
     "FS-24": 1
    }
@@ -4960,16 +3709,13 @@
    ],
    "description": "Checking a mobile fix: simulator vs real device, both OSes, cold vs warm deep links, Metro fast-refresh staleness, simulator keyboard settings.",
    "predicts": {
-    "FS-70": 5,
-    "FS-67": 9,
-    "FS-76": 1,
-    "FS-13": 1,
-    "FS-09": 1,
+    "FS-67": 2,
     "FS-73": 1,
     "FS-14": 1,
     "FS-08": 1,
     "FS-30": 1,
     "FS-03": 3,
+    "FS-70": 1,
     "FS-31": 1
    }
   },
@@ -4994,18 +3740,10 @@
    ],
    "description": "Cross-tier work where producer and consumer must agree: payload field names, list filter params, response shapes, duplicated business rules, UI built for backend capability (or vice versa), markup through sanitizers.",
    "predicts": {
-    "FS-15": 25,
-    "FS-22": 5,
-    "FS-19": 8,
-    "FS-03": 3,
-    "FS-51": 2,
-    "FS-11": 2,
-    "FS-33": 1,
-    "FS-68": 1,
-    "FS-26": 1,
-    "FS-23": 2,
-    "FS-07": 1,
-    "FS-36": 1
+    "FS-15": 3,
+    "FS-23": 1,
+    "FS-36": 1,
+    "FS-19": 1
    }
   },
   "refactor-rename-shared": {
@@ -5028,17 +3766,11 @@
    ],
    "description": "Changes to something many callers depend on: renaming exports, redesigning a shared component's DOM, adding required fields to shared types, copy/format swaps, extracting modules - and the tests/drivers/mocks that assert the old shape.",
    "predicts": {
-    "FS-19": 19,
-    "FS-23": 10,
-    "FS-27": 1,
-    "FS-07": 4,
-    "FS-09": 1,
-    "FS-11": 3,
-    "FS-14": 1,
-    "FS-03": 2,
-    "FS-13": 1,
+    "FS-19": 2,
     "FS-97": 3,
-    "FS-15": 1
+    "FS-23": 3,
+    "FS-15": 1,
+    "FS-11": 1
    }
   },
   "write-e2e-spec": {
@@ -5061,35 +3793,21 @@
    ],
    "description": "Browser test authoring: locators and testids, driver classes, persistence assertions, stubbed responses and timing, seeded data dependencies, proof screenshots.",
    "predicts": {
-    "FS-08": 43,
-    "FS-34": 41,
-    "FS-14": 1,
-    "FS-26": 2,
-    "FS-35": 25,
-    "FS-27": 2,
-    "FS-03": 16,
-    "FS-09": 13,
-    "FS-04": 23,
-    "FS-23": 10,
-    "FS-29": 1,
-    "FS-33": 7,
-    "FS-19": 17,
-    "FS-02": 3,
-    "FS-15": 1,
-    "FS-05": 3,
-    "FS-70": 1,
-    "FS-69": 1,
-    "FS-30": 1,
-    "FS-11": 1,
-    "FS-97": 2,
-    "FS-90": 1,
-    "FS-07": 3,
-    "FS-55": 1,
+    "FS-34": 10,
+    "FS-33": 3,
+    "FS-35": 4,
     "L-run-dirties-tracked-tree": 1,
+    "FS-19": 11,
+    "FS-09": 2,
+    "FS-08": 3,
     "FS-39": 1,
     "FS-13": 1,
+    "FS-03": 3,
     "FS-81": 1,
     "FS-53": 4,
+    "FS-23": 1,
+    "FS-97": 1,
+    "FS-04": 3,
     "L-harness-resources-never-reaped": 1
    }
   },
@@ -5113,32 +3831,14 @@
    ],
    "description": "Backend and FE unit/integration tests: fixtures that reach the branch under test, independent expected values, mocks that match the real call, suite isolation, benchmark cases.",
    "predicts": {
-    "FS-06": 4,
-    "FS-04": 38,
-    "FS-34": 12,
-    "FS-33": 15,
-    "FS-15": 3,
-    "FS-29": 1,
-    "FS-03": 5,
-    "FS-19": 6,
-    "FS-08": 4,
-    "FS-59": 1,
-    "FS-68": 1,
-    "FS-89": 3,
-    "FS-53": 1,
-    "FS-14": 1,
-    "FS-35": 2,
-    "FS-27": 1,
-    "FS-95": 1,
-    "FS-96": 1,
-    "FS-48": 1,
-    "FS-09": 1,
-    "FS-40": 1,
-    "FS-102": 1,
-    "FS-26": 1,
+    "FS-15": 1,
+    "FS-04": 6,
+    "FS-19": 3,
     "FS-23": 1,
     "FS-11": 1,
-    "FS-22": 1
+    "FS-22": 1,
+    "FS-34": 2,
+    "FS-03": 3
    }
   },
   "run-local-verification": {
@@ -5162,31 +3862,15 @@
    ],
    "description": "Standing up or reusing a local environment for verification: dev servers and autoreload, shared ports/DBs between sessions, health checks, host/IPv6/CORS bindings, test DB lifecycle.",
    "predicts": {
-    "FS-05": 37,
-    "FS-18": 8,
-    "FS-02": 34,
-    "FS-29": 8,
-    "FS-20": 3,
-    "FS-35": 5,
-    "FS-81": 10,
-    "FS-31": 2,
-    "FS-34": 5,
-    "FS-14": 3,
-    "FS-45": 8,
-    "FS-09": 2,
-    "FS-70": 1,
-    "FS-67": 2,
-    "FS-55": 1,
-    "FS-33": 1,
-    "FS-94": 1,
-    "FS-04": 1,
-    "FS-66": 1,
-    "FS-19": 1,
-    "FS-101": 1,
-    "FS-102": 2,
-    "FS-90": 11,
     "L-harness-resources-never-reaped": 6,
+    "FS-05": 4,
+    "FS-29": 1,
+    "FS-34": 1,
     "FS-106": 1,
+    "FS-02": 4,
+    "FS-90": 10,
+    "FS-81": 6,
+    "FS-20": 1,
     "L-loose-selector-destructive-op": 1
    }
   },
@@ -5210,18 +3894,7 @@
    ],
    "description": "Diagnosing: attributing red tests to the diff vs a pre-existing baseline, confirming root causes with direct evidence, reproducing reported bugs.",
    "predicts": {
-    "FS-14": 43,
-    "FS-09": 1,
-    "FS-49": 1,
-    "FS-34": 5,
-    "FS-15": 1,
-    "FS-02": 1,
-    "FS-48": 1,
-    "FS-94": 1,
-    "FS-30": 1,
-    "FS-04": 1,
-    "FS-18": 1,
-    "FS-19": 1,
+    "FS-14": 9,
     "FS-36": 1,
     "FS-03": 1,
     "FS-90": 1
@@ -5247,16 +3920,9 @@
    ],
    "description": "The opening move of a task: choosing an isolated worktree vs the shared checkout, syncing with the latest base, checking whether the work already exists elsewhere, provisioning deps in a fresh worktree.",
    "predicts": {
-    "FS-30": 8,
-    "FS-20": 18,
-    "FS-02": 6,
-    "FS-90": 4,
-    "FS-05": 1,
-    "FS-71": 1,
-    "FS-25": 1,
-    "FS-46": 2,
     "L-harness-resources-never-reaped": 2,
     "FS-14": 1,
+    "FS-20": 3,
     "FS-36": 1,
     "L-run-dirties-tracked-tree": 1
    }
@@ -5280,24 +3946,9 @@
    ],
    "description": "Orchestration: fanning work out to agents/worktrees, allocating shared ids and files, pinning base SHAs, liveness checks on background agents, resuming vs re-dispatching, cleanup.",
    "predicts": {
-    "FS-39": 17,
-    "FS-45": 34,
-    "FS-05": 15,
-    "FS-20": 3,
-    "FS-30": 5,
-    "FS-66": 1,
-    "FS-11": 2,
-    "FS-18": 2,
-    "FS-14": 1,
-    "FS-64": 4,
-    "FS-36": 3,
-    "FS-22": 1,
-    "FS-101": 3,
-    "FS-07": 1,
-    "FS-102": 1,
-    "FS-91": 2,
-    "FS-110": 1,
     "L-lane-plan-shape": 2,
+    "FS-39": 1,
+    "FS-45": 3,
     "L-orchestrator-daemon-lifecycle": 1,
     "FS-03": 1
    }
@@ -5322,14 +3973,9 @@
    ],
    "description": "Getting work into git: pre-commit/commit-msg hooks, repo size and style rules caught at commit, staging only this session's files, pushes that are expected to trigger automerge/CI.",
    "predicts": {
-    "FS-20": 10,
-    "FS-24": 7,
-    "FS-09": 4,
-    "FS-18": 6,
-    "FS-90": 3,
-    "FS-14": 1,
-    "FS-64": 1,
-    "L-run-dirties-tracked-tree": 3
+    "FS-09": 1,
+    "L-run-dirties-tracked-tree": 3,
+    "FS-90": 1
    }
   },
   "merge-promote-branch": {
@@ -5352,21 +3998,16 @@
    ],
    "description": "Moving work between branches: merging or rebasing onto a moved base, promotion hops (feature to dev/test/staging/main), migration-graph collisions, phantom conflicts, reverts and cherry-picks on shared branches.",
    "predicts": {
-    "FS-39": 17,
-    "FS-30": 14,
-    "FS-09": 5,
-    "FS-20": 3,
-    "FS-53": 6,
-    "FS-24": 4,
-    "FS-46": 26,
-    "FS-97": 9,
-    "FS-07": 1,
-    "FS-18": 1,
     "FS-04": 1,
+    "FS-39": 7,
     "FS-101": 2,
     "FS-44": 1,
+    "FS-24": 2,
     "FS-03": 1,
-    "FS-19": 1
+    "FS-19": 1,
+    "FS-30": 3,
+    "FS-09": 1,
+    "FS-20": 1
    }
   },
   "deploy-release": {
@@ -5389,30 +4030,19 @@
    ],
    "description": "Running or changing a deploy: deploy scripts and CI deploy workflows, where the build happens, what the pipeline carries, which checkout it deploys from, and checking the environment actually serves the change.",
    "predicts": {
-    "FS-18": 5,
-    "FS-12": 32,
-    "FS-24": 6,
-    "FS-09": 5,
-    "FS-66": 7,
-    "FS-14": 1,
-    "FS-25": 1,
-    "FS-29": 7,
-    "FS-71": 1,
-    "FS-23": 1,
-    "FS-73": 1,
-    "FS-45": 1,
-    "FS-65": 4,
-    "FS-05": 1,
-    "FS-44": 1,
-    "FS-104": 1,
-    "FS-02": 1,
+    "FS-12": 5,
     "FS-42": 1,
+    "FS-24": 1,
     "L-deploy-script-gate-unreliable": 10,
+    "FS-09": 2,
+    "FS-29": 6,
     "FS-36": 2,
     "FS-84": 1,
+    "FS-66": 6,
     "FS-53": 1,
     "FS-03": 1,
     "FS-30": 1,
+    "FS-65": 1,
     "L-run-dirties-tracked-tree": 1
    }
   },
@@ -5437,30 +4067,15 @@
    ],
    "description": "Configuring where code runs: settings that read env/.env files or secret stores, host-dependent URLs and addresses, live service config (Postgres, nginx, systemd), containers/clusters, SSH sessions and cloud CLI credentials on remote boxes.",
    "predicts": {
-    "FS-29": 14,
-    "FS-12": 18,
-    "FS-93": 9,
-    "FS-66": 7,
-    "FS-61": 9,
-    "FS-65": 6,
-    "FS-42": 2,
-    "FS-51": 1,
-    "FS-27": 1,
-    "FS-14": 2,
-    "FS-06": 1,
-    "FS-03": 3,
-    "FS-21": 2,
-    "FS-80": 1,
-    "FS-25": 1,
-    "FS-71": 1,
-    "FS-20": 1,
-    "FS-05": 1,
-    "FS-102": 2,
-    "FS-07": 2,
-    "FS-18": 4,
-    "FS-26": 1,
+    "FS-61": 1,
     "FS-100": 1,
-    "FS-22": 1
+    "FS-93": 5,
+    "FS-22": 1,
+    "FS-03": 2,
+    "FS-29": 1,
+    "FS-65": 4,
+    "FS-18": 3,
+    "FS-66": 1
    }
   },
   "ci-pipeline": {
@@ -5483,27 +4098,16 @@
    ],
    "description": "CI configuration: what jobs actually run, sharding and result aggregation, pipefail, queued pipelines, schema/cache snapshots, secret scanning, typecheck coverage.",
    "predicts": {
-    "FS-09": 17,
-    "FS-18": 1,
-    "FS-92": 3,
-    "FS-53": 1,
-    "FS-12": 1,
-    "FS-31": 3,
-    "FS-24": 2,
-    "FS-14": 3,
-    "FS-89": 1,
-    "FS-42": 1,
-    "FS-27": 1,
-    "FS-94": 2,
-    "FS-25": 1,
-    "FS-29": 1,
     "L-harness-resources-never-reaped": 1,
     "FS-23": 1,
     "FS-04": 1,
     "FS-30": 1,
+    "FS-09": 5,
     "FS-90": 1,
     "FS-05": 1,
+    "FS-94": 1,
     "FS-101": 1,
+    "FS-92": 1,
     "FS-97": 1,
     "FS-84": 1,
     "L-lane-plan-shape": 1
@@ -5530,17 +4134,10 @@
    ],
    "description": "Shell mechanics: exit codes through pipes, pkill/pgrep self-matches, cwd and relative paths, quoting and word-splitting, bash versions, inline code in commands, gitignore/pathspec semantics.",
    "predicts": {
-    "FS-18": 74,
-    "FS-20": 1,
-    "FS-06": 1,
-    "FS-29": 6,
-    "FS-05": 3,
-    "FS-74": 1,
-    "FS-07": 1,
-    "FS-63": 2,
-    "FS-55": 1,
+    "FS-18": 17,
     "L-loose-selector-destructive-op": 3,
-    "FS-09": 1
+    "FS-09": 1,
+    "FS-29": 1
    }
   },
   "wrap-up-report": {
@@ -5564,19 +4161,12 @@
    ],
    "description": "Closing a task and anything that asserts facts: done/deployed reports, TDD evidence, build checks before claiming green, reference docs and commit prose that cite other artifacts, follow-ups for held-back fixes.",
    "predicts": {
-    "FS-03": 1,
-    "FS-24": 10,
-    "FS-09": 12,
-    "FS-91": 4,
-    "FS-89": 1,
-    "FS-53": 2,
-    "FS-11": 4,
-    "FS-14": 3,
-    "FS-04": 2,
-    "FS-18": 4,
-    "FS-45": 1,
     "FS-36": 1,
-    "FS-22": 1
+    "FS-22": 1,
+    "FS-09": 1,
+    "FS-14": 1,
+    "FS-18": 3,
+    "FS-24": 1
    }
   },
   "plan-scope": {
@@ -5599,18 +4189,10 @@
    ],
    "description": "Before building: enumerating the full scope, resolving ambiguous terms or targets by asking, matching a mockup/reference product, modelling unusual personas (review/demo accounts).",
    "predicts": {
-    "FS-36": 16,
-    "FS-11": 27,
-    "FS-07": 1,
-    "FS-87": 2,
-    "FS-27": 4,
-    "FS-22": 1,
-    "FS-03": 5,
-    "FS-42": 1,
-    "FS-18": 3,
-    "FS-102": 2,
     "FS-63": 2,
     "L-lane-plan-shape": 1,
+    "FS-11": 6,
+    "FS-36": 2,
     "FS-13": 2
    }
   },
@@ -5633,87 +4215,11 @@
    ],
    "description": "Toolchain changes: adding/removing packages and transitive deps, major tool bumps, git/agent hooks, interpreter pinning, shared memory/config files, heavy local tooling jobs.",
    "predicts": {
-    "FS-21": 1,
-    "FS-05": 1,
-    "FS-90": 3,
-    "FS-12": 1,
-    "FS-02": 7,
-    "FS-20": 2,
-    "FS-84": 13,
-    "FS-29": 8,
-    "FS-36": 1,
-    "FS-100": 1,
     "L-loose-selector-destructive-op": 1,
+    "FS-84": 5,
+    "FS-02": 3,
+    "FS-20": 1,
     "FS-23": 1
-   }
-  },
-  "other": {
-   "title": "Other / uncategorized work",
-   "domain": "cross-cutting",
-   "keywords": [
-    "other",
-    "misc",
-    "general",
-    "change",
-    "fix",
-    "task",
-    "code",
-    "update"
-   ],
-   "description": "Incidents that fit no defined task.",
-   "predicts": {
-    "FS-23": 1
-   }
-  },
-  "concurrent-write-locking": {
-   "title": "Add or change row locking / concurrent write paths (lock order, select_for_update, advisory locks)",
-   "domain": "backend",
-   "keywords": [
-    "lock",
-    "locking",
-    "deadlock",
-    "select_for_update",
-    "concurrent",
-    "race",
-    "advisory",
-    "transaction",
-    "lock order",
-    "atomic",
-    "undo",
-    "retry"
-   ],
-   "description": "Any write path that takes row, parent-row, counter or advisory locks, or that must stay correct under concurrent requests, workers or bot callbacks: adding a lock, reordering locks, or adding a new operation to an entity family that other paths already lock.",
-   "predicts": {
-    "FS-33": 2,
-    "FS-40": 17,
-    "FS-07": 2
-   }
-  },
-  "document-parser-import": {
-   "title": "Build or change a document parser / converter / importer (HTML, Word, Markdown, transcript to blocks; re-index or align versions)",
-   "domain": "backend",
-   "keywords": [
-    "parser",
-    "parse",
-    "converter",
-    "import",
-    "upload",
-    "docx",
-    "markdown",
-    "html",
-    "transcript",
-    "heading",
-    "section",
-    "align",
-    "reindex",
-    "document"
-   ],
-   "description": "Turning uploaded or converted documents into structured sections/blocks, re-aligning a new version against an old one, or extracting speakers/labels from text; the work is heuristic and must hold across real documents, not one sample.",
-   "predicts": {
-    "FS-21": 6,
-    "FS-63": 6,
-    "FS-99": 6,
-    "FS-79": 1
    }
   },
   "agent-fleet-lanes": {
@@ -5735,66 +4241,28 @@
     "merge"
    ],
    "predicts": {
-    "FS-105": 8,
-    "FS-63": 1,
-    "FS-25": 1,
-    "FS-27": 1,
-    "FS-101": 5,
-    "FS-93": 1,
-    "FS-19": 1,
-    "FS-45": 7,
-    "FS-03": 4,
-    "FS-36": 1,
-    "FS-55": 3,
-    "FS-85": 1,
-    "FS-38": 1,
-    "FS-20": 1,
-    "FS-42": 1,
-    "FS-07": 1,
-    "FS-29": 1,
-    "FS-18": 3,
-    "FS-90": 2,
     "L-harness-resources-never-reaped": 2,
+    "FS-45": 5,
+    "FS-105": 2,
     "L-orchestrator-daemon-lifecycle": 11,
     "FS-110": 2,
     "L-run-dirties-tracked-tree": 2,
+    "FS-101": 3,
     "L-loose-selector-destructive-op": 1,
+    "FS-55": 2,
     "FS-05": 1,
     "L-lane-plan-shape": 4,
+    "FS-18": 2,
     "FS-11": 1,
     "FS-89": 1,
     "FS-97": 1,
+    "FS-03": 1,
     "FS-64": 1,
     "FS-23": 1,
+    "FS-90": 1,
     "FS-39": 3,
     "FS-109": 1,
     "FS-53": 1
-   }
-  },
-  "test-result-reporting": {
-   "title": "Run QA tests and push results (JUnit, evidence) into test management; ingest and report results per case",
-   "domain": "cross-cutting",
-   "description": "A QA bot or CI job runs scoped or full tests, pushes JUnit/Playwright results and evidence through a CLI, and a test-management ingest maps results to cases, runs and requirement coverage.",
-   "keywords": [
-    "qa",
-    "bot",
-    "scoped",
-    "pushes",
-    "runs",
-    "result",
-    "ingest",
-    "junit",
-    "evidence",
-    "coverage",
-    "case",
-    "test"
-   ],
-   "predicts": {
-    "FS-106": 4,
-    "FS-31": 1,
-    "FS-22": 1,
-    "FS-18": 1,
-    "FS-90": 2
    }
   }
  }

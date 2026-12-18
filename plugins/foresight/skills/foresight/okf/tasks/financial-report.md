@@ -2,6 +2,7 @@
 type: task
 title: Build or change a financial report or total (P&L, balance sheet, statement)
 tags: [backend, report, pnl, profit, loss, balance, sheet, total, subtotal, statement, bucket]
+domains: [accounting]
 resource: financial-report
 timestamp: 2026-10-14
 ---

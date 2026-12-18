@@ -2,6 +2,7 @@
 type: task
 title: Run a data fix, reconcile, rebuild or audit against live prod / staging data
 tags: [backend, prod, live, data, fix, cleanup, delete, rebuild, reconcile, audit, verify]
+domains: [accounting]
 resource: live-data-fix-reconcile
 timestamp: 2026-10-14
 ---
@@ -20,6 +21,6 @@ predicts (incidents while doing this task):
 - [FS-56](../patterns/fs-56.md) Ledger-wide change verified only where it was aimed (9)
 - [FS-09](../patterns/fs-09.md) Green signal whose scope doesn't cover the claim (7)
 - [FS-06](../patterns/fs-06.md) Per-row queries and unbounded fetches invisible at seed scale (7)
-- [FS-55](../patterns/fs-55.md) Rule keyed on a proxy signal instead of the defining type, status or link (6)
+- [FS-55](../patterns/fs-55.md) Rule keyed on a proxy signal instead of the defining type, status or link (7)
+- [FS-42](../patterns/fs-42.md) Third-party system semantics not honored (6)
 - [FS-57](../patterns/fs-57.md) Reconciliation tooling re-implements production posting logic and drifts (5)
-- [FS-26](../patterns/fs-26.md) Boundary values and NULL/join semantics not exercised (5)

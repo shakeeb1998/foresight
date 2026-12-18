@@ -2,6 +2,7 @@
 type: task
 title: Write or change unit / integration tests (pytest, vitest)
 tags: [cross-cutting, test, pytest, vitest, unit, fixture, mock, assert, coverage, tdd, factory]
+domains: [cross-cutting]
 resource: write-unit-tests
 timestamp: 2026-10-14
 ---
@@ -13,13 +14,13 @@ Backend and FE unit/integration tests: fixtures that reach the branch under test
 in-domain: [cross-cutting](../domains/cross-cutting.md)
 
 predicts (incidents while doing this task):
-- [FS-04](../patterns/fs-04.md) Tests pass without proving the requirement (37)
+- [FS-04](../patterns/fs-04.md) Tests pass without proving the requirement (43)
 - [FS-33](../patterns/fs-33.md) Test double or harness silently diverges from the real runtime (19)
-- [FS-34](../patterns/fs-34.md) Nondeterministic test timing and ordering (11)
-- [FS-19](../patterns/fs-19.md) Behavior change leaves dependent tests, drivers and mocks stale (5)
+- [FS-34](../patterns/fs-34.md) Nondeterministic test timing and ordering (13)
+- [FS-19](../patterns/fs-19.md) Behavior change leaves dependent tests, drivers and mocks stale (8)
+- [FS-03](../patterns/fs-03.md) Code written against an assumed interface instead of the real one (5)
 - [FS-06](../patterns/fs-06.md) Per-row queries and unbounded fetches invisible at seed scale (4)
 - [FS-08](../patterns/fs-08.md) E2E locator or assertion coupled to incidental page content (4)
+- [FS-15](../patterns/fs-15.md) Producer and consumer of the same data disagree (3)
 - [FS-89](../patterns/fs-89.md) Derived counts, id lists and census docs not updated with their source collection (3)
 - [FS-35](../patterns/fs-35.md) Test depends on uncontrolled shared data or unrealistic setup (3)
-- [FS-09](../patterns/fs-09.md) Green signal whose scope doesn't cover the claim (3)
-- [FS-15](../patterns/fs-15.md) Producer and consumer of the same data disagree (2)
