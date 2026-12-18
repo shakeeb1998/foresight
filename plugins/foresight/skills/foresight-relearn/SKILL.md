@@ -26,6 +26,7 @@ searches both private graphs.
 | `briefs/CLUSTER_BRIEF.md` | clusterer-agent instructions |
 | `briefs/TASKMAP_BRIEF.md` | task-mapper instructions |
 | `scripts/build_okf.py` | incidents → stats → OKF bundle (`--public` strips quotes and projects) |
+| `scripts/metrics.py` | read-only effectiveness and cost report: ledgers, catches.log, incidents, `--bench` |
 | `scripts/merge_contrib.py` | maintainer: fold contribution stats into `base/` |
 | `base/` | the shared taxonomy: `clusters.json` definitions, `tasks.json`, `stats.json` |
 
@@ -69,7 +70,17 @@ transcripts you are mining.
      repos can use `<repo>/.claude/foresight/okf`; Cursor-only repos can use
      `<repo>/.cursor/foresight/okf`.
      `python3 scripts/build_okf.py --data $W --project <slug> --out <overlay dir>`
-9. **Report per project:**
+9. **Measure** (whenever the user asks how well foresight works, and at the end of each run):
+   ```bash
+   python3 scripts/metrics.py --since <last run date> --catches <repo>/.claude/foresight/catches.log \
+       --incidents $W/incidents --bench
+   ```
+   Report: tasks and `match` calls; dispositions and the n/a share (noise); guard notes that
+   found something before done (have an agent label them; keyword counts over-count); late
+   catches and the share the brief had named; median rework minutes per late catch; the share
+   caught by the user or later; and `--bench` ms per call. Time saved = labelled finds x median
+   rework minutes; overhead = foresight tool calls x one agent turn. State both as estimates.
+10. **Report per project:**
    - the incident count;
    - the new `L-` clusters, each with a one-line mechanism;
    - the top 5 patterns for that project;
@@ -118,6 +129,10 @@ code-level grounding.
   people's or clients' projects may be off-limits.
 - Nothing from `$W` or the private graph (`~/.claude/foresight/okf` or `~/.cursor/foresight/okf`)
   leaves the machine. Only Flow B output can, and only after the user has looked at it.
+- Never run `fs.py match` or `fs.py moment` without `--no-record` while measuring or mining: they
+  write to the ledger of the checkout you stand in, which may be another session's live task.
+- Keep any per-session summaries a miner writes outside `$W/incidents/`: `aggregate.py number`
+  numbers every `*.jsonl` there as incidents.
 - Miners log only defects that surfaced after "done", plus repeated time sinks. Feature
   work is not an incident. Spot-read 10 random incidents against their digests before
   trusting a batch.

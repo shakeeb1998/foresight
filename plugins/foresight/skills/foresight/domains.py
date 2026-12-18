@@ -52,10 +52,21 @@ def parse(spec: str) -> set[str]:
     return out
 
 
+# Niche domains filter out most of the graph, so everyday words ("ledger" of a tool, "parse" JSON,
+# "balance" load, "credit" card) only pick one when two of them appear; STRONG words pick it alone.
+NICHE = {"accounting", "doc-parsing"}
+STRONG = {"accounting", "bookkeeping", "pnl", "reconciliation", "docx", "pdf", "ocr"}
+
+
 def infer(query: str) -> set[str]:
     q = re.sub(r"react[\s-]+native", "reactnative", query.lower())
     ws = set(re.findall(r"[a-z0-9]+", q))
-    return {d for d, vocab in WORDS.items() if ws & vocab}
+    out = set()
+    for d, vocab in WORDS.items():
+        hits = ws & vocab
+        if hits and (d not in NICHE or hits & STRONG or len(hits) >= 2):
+            out.add(d)
+    return out
 
 
 def _map() -> dict:
